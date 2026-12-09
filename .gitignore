@@ -1,0 +1,29 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.listing
+*.log
+*.out
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+*.run.xml
+*.bcf
+
+# Compiled paper (figures/*.pdf are sources and stay tracked)
+/main.pdf
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
