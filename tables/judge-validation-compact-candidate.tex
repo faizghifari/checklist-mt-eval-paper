@@ -1,0 +1,22 @@
+% [rev 2026-10-16 v5] Table 4: adversarial tests (Human agr. column is now Unan. in tables/judge_reliability.tex)
+\begin{table}[t]
+  \centering
+  \caption{Adversarial judge tests. Shaded cells mark the weakest aspects of the usable judges, and the red cell marks the weakness that rules a judge out.}
+  \label{tab:judge-validation-compact-candidate}
+  \setlength{\tabcolsep}{4pt}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Judge} & \textbf{\shortstack{Dropout\\$\uparrow$}} & \textbf{\shortstack{Reword\\flip $\downarrow$}}
+      & \textbf{\shortstack{Polarity\\drop $\downarrow$}} & \textbf{\shortstack{Planted\\sens.\ $\uparrow$}} \\
+    \midrule
+    % [rev 2026-11-25] replaced ar-bn records dropped (research/bengali_fix/34_validation_v4.py,
+    % outputs/bengali_fix/validation_v4/judge_validation). Old: Clef 26.7/7.2/6.7/0.71, Gemini 3.9/2.2/6.1/0.81,
+    % GPT 15.6/3.0/23.7/0.90 (3.0 did not match para1 2.7 in the old summary), DeepSeek 11.1/2.7/58.0/0.81.
+    Clef 27B & 26.3 & \weak{7.1\%} & 6.7 & \weak{0.72} \\
+    Gemini 3.1 Pro  & \weak{4.2}  & 2.2\% & 5.5  & 0.82 \\
+    GPT-5.4         & 14.5 & 2.7\% & \weak{22.8} & 0.90 \\
+    DeepSeek V4 Pro & 12.5 & 2.7\% & \bad{60.1} & 0.81 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

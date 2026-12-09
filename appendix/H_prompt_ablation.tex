@@ -1,0 +1,85 @@
+\section{Prompt Ablation, Metric Correlations, and Judging Without a Checklist}
+\label{sec:appendix-prompt-ablation}
+
+\subsection{Prompt-Ablation Details}
+
+The ablation evaluates seven setups under six interpreter briefs on \rv{a random subset of 1,200 scenarios, 100 per direction,} with \tbd{subset v2}{1,200 paired scenarios per setup}\rv{. We check the subset against the full grid with the main results, which use the cultural-adaptation brief. For every one of the 10 setups, the mean over these 1,200 scenarios is within 0.6 points of the mean over all 6,000, and the ranking of the setups is the same.}
+It changes only the translation brief and available context. Checklist generation and judging
+remain fixed. Each output is scored like the main single-turn results, as the share of the scenario's deduplicated L1--L3 criteria met, without the LID filter. The two neutral briefs replace the literal-translation instruction with ``Translate the message from one language to the other.'' and are the shortest briefs (Appendix~\ref{sec:appendix-prompts}). \rv{With context, the neutral brief comes within} \tbd{subset v2}{0.5 points} \rv{of the much longer specification-aware brief.} \rvcut{the same result under Gemini 3.1 Pro as judge} \rv{Brief length does not explain the gains.}
+% [old 2026-12-02] \rv{The literal, specification-aware, and cultural-adaptation briefs grow progressively longer alongside their added content. The two neutral briefs are the shortest, and with context the neutral brief matches the much longer specification-aware brief, so length alone does not explain the gains.}\rvold{The four briefs also grow progressively longer alongside their added content, so the reported gains are not length-matched against a same-length control.}
+
+% [2026-12-02] \input{tables/prompt_ablation_full} moved to appendix/G_multiturn_study.tex so the table floats onto the page where H.1 starts
+
+\rv{In Table~\ref{tab:prompt-ablation-full}, the pass rate rises from the literal to the specification-aware to the cultural-adaptation brief for} \tbd{subset v2}{six of the seven setups}\rv{. The largest gain from the cultural-adaptation brief goes to Gemini 3.1 Pro} (\tbd{subset v2}{+6.3 points})\rv{, and Flash Lite's gain is not significant} (\tbd{subset v2}{+0.9, 95\% CI [$-0.2$, $+2.0$]})\rv{. The exception is Tiny Aya, which scores} \tbd{subset v2}{4.3 points lower under the cultural-adaptation brief than under the specification-aware brief (95\% CI [3.1, 5.6])}\rv{. Under the cultural-adaptation brief, Tiny Aya adds bracketed notes to} \tbd{subset v2}{28\%} \rv{of its outputs, against} \tbd{subset v2}{8\%} \rv{under the specification-aware brief.}
+\rvcut{sentences explaining this exception as a selection effect of the difficult subset}
+% [removed 2026-12-04, subset v2 is a random sample]
+% 3.1 Flash Lite scores
+% 2.7 points higher under the specification-aware brief than under the cultural-adaptation brief, a difference that is significant (95\% CI $[+1.6, +3.9]$). The difficult subset holds the scenarios on which Gemini 3.1 Flash Lite scored lowest under the
+% \rv{cultural-adaptation brief, and selection lowers} its cultural-adaptation pass rate in particular. Its per-setup comparison therefore
+% contains a selection effect and should not be interpreted as a clean population estimate. The
+% pooled comparison in the main text is retained as an intervention study.
+
+% [removed 2026-12-02, folded into the first paragraph]
+% \paragraph{\rv{Neutral briefs.}} \rv{Both literal briefs ask the model to translate directly and literally. The two neutral briefs keep their first lines, with or without the context line, and replace the literal-translation instruction with ``Translate the message from one language to the other.'' (Appendix~\ref{sec:appendix-prompts}). On the same difficult scenarios, the seven setups score 49.3\% pooled under the neutral brief without context, 4.0 points above the literal brief without context (95\% CI $[+3.6, +4.4]$, higher for all seven setups) and 1.8 points above the literal brief with context. With context, the neutral brief scores 53.3\%, 4.0 points above the neutral brief without context ($[+3.6, +4.5]$, all seven setups) and 5.8 points above the literal brief with context ($[+5.4, +6.2]$, all seven setups). It matches the specification-aware brief ($0.0$, $[-0.4, +0.3]$; the specification-aware brief is higher for four of seven setups), and the cultural-adaptation brief scores 2.2 points above it ($[+1.8, +2.7]$, higher for five of seven setups). Gemini 3.1 Flash Lite (56.9\% against 54.6\%) and Tiny Aya (41.0\% against 38.7\%) score higher under the neutral brief with context than under the cultural-adaptation brief, and Gemini 3.1 Pro gains most from the cultural-adaptation brief (67.9\% against 61.0\%). Under Gemini 3.1 Pro as judge, on the 916 difficult scenarios outside Arabic--Bengali, the neutral brief with context scores 56.3\% against 56.2\% for the specification-aware brief and 58.0\% for the cultural-adaptation brief (Clef on the same scenarios: 51.5\%, 51.5\%, 53.9\%). The literal-translation instruction therefore lowers both literal baselines, the structured specification adds nothing over a neutral request with context, and the cultural-adaptation instruction adds a further gain that is largest for the strongest model.}\rvnote{rewritten 2026-12-01 to add neutral + context; rescored later the same day with the main-results score}
+
+\subsection{\texorpdfstring{\rv{LLM Post-Editing}}{LLM Post-Editing}}
+\label{sec:appendix-post-editing}
+
+\begin{rvblock}
+Gemini 3.1 Flash Lite post-edits six translations of each scenario in the ablation subset, with minimal thinking at temperature 0. Google Translate, NLLB-200, SeamlessM4T v2, Tiny Aya, and DeepSeek V4 Flash give their main-grid translations, and GPT-5.4 Mini gives its translation under the literal brief without context. The prompt (Appendix~\ref{sec:appendix-prompts}) asks for edits only to register and formality, politeness, speech-act force, tone, and cultural appropriateness, and tells the post-editor to keep the propositional content and not to retranslate. The post-editor sees the source and the translation, and never the checklist or the reference. We compare three conditions: no further input, the scenario's conversation context, and the context with the language pair's cultural notes that ground the checklist generator. The cultural-adaptation brief does not receive these notes. Clef scores every output as in the ablation, with a new simulated-recipient reply for both the unedited translations and the post-edits, and a missing post-edit fails every criterion (Table~\ref{tab:post-editing}).
+
+Post-editing without context already raises the dedicated MT models and Tiny Aya to \tbd{subset v2}{68.2--68.5\%}, and DeepSeek V4 Flash gains only \tbd{subset v2}{1.2 points}. The context adds \tbd{subset v2}{6.0 points} pooled (95\% CI \tbd{subset v2}{$[5.4, 6.6]$}), between \tbd{subset v2}{4.2 and 6.9} per input. Pooled L1, L2, and L3 rise from \tbd{subset v2}{94.9, 71.5, and 57.0\%} to \tbd{subset v2}{96.0, 77.3, and 64.9\%}. Adding the cultural notes lowers the pooled pass rate by \tbd{subset v2}{1.5 points} (95\% CI \tbd{subset v2}{$[0.8, 2.3]$}), L1 falls the most, from \tbd{subset v2}{96.0 to 93.4\%}, and L2 falls from \tbd{subset v2}{77.3 to 75.3\%}. The drop is significant for five of the six inputs, and SeamlessM4T v2 is the exception.
+
+The post-editor does not keep to the restriction on weak inputs. With context, the L1 pass rate of SeamlessM4T v2 rises from \tbd{subset v2}{58.5 to 95.4\%}. The median character-level similarity between a translation and its post-edit is \tbd{subset v2}{0.54} for SeamlessM4T v2 and \tbd{subset v2}{0.86} for DeepSeek V4 Flash. Post-editing of weak translations therefore comes close to translating again from the source.
+\end{rvblock}
+
+\input{tables/post_editing}
+
+\subsection{Power of the MT-Metric Correlations}
+\label{sec:appendix-stats-power}
+
+Mixing all 10 setups' outputs together ($n\approx60{,}000$) gives Spearman $\rho$ of 0.28 for CometKiwi, 0.36 for GEMBA-MQM, 0.29 for MQM-APE, and 0.44 for RATE (95\% CI within $\pm0.01$). Each of these exceeds every within-setup value \rv{for the two strongest interpreters. The pooled correlation comes almost entirely from} metrics ranking weak MT baselines below strong LLM interpreters.
+% [old 2026-12-02]
+% Table~\ref{tab:mt-metric-blindspots} reports the checklist failures among top-rated translations behind
+% \S\ref{sec:analysis-mtmetrics}, whose Spearman correlations each carry a bootstrap 95\%
+% CI no wider than $\pm0.01$ at the pooled level and $\pm0.02$--$0.03$ per setup over the 10 setups of the MT-metric comparison. The near-zero within-setup correlations for the two
+% strongest interpreters are therefore precise estimates of a near-null relationship, since about 6,000 paired scenario pass rates per setup are enough
+% to rule out a moderate correlation.
+% 
+% % Table moved to the main text (Section 5.1) for the camera-ready.
+% 
+% \textbf{Pooled correlation.} Mixing all 10 setups' outputs together ($n\approx60{,}000$) gives a
+% higher, but misleading, read of CometKiwi $\rho=$0.278 [0.270, 0.285], GEMBA-MQM $\rho=$0.356 [0.348, 0.363], MQM-APE $\rho=$0.289 [0.281, 0.297], RATE $\rho=$0.437 [0.430, 0.444]. Every one of these
+% pooled values exceeds every within-setup value for the two strongest interpreters
+% (\S\ref{sec:analysis-mtmetrics}), so the pooled correlation is driven almost entirely by
+% between-setup variation (a metric correctly ranking a weak MT baseline below a strong LLM
+% interpreter).
+
+\subsection{\texorpdfstring{\rv{Direct Judging Without a Checklist}}{Direct Judging Without a Checklist}}
+\label{sec:appendix-holistic}
+
+\begin{rvblock}
+\textbf{Yes/no questions.} To test whether the scenario context alone explains the gap between our checklist and the MT metrics, Clef judged
+every translation with the same input as the main grid (scenario context, source, translation, recipient reply, and
+language checks) and two direct yes/no questions in place of the checklist. H1 is ``The translation lets the recipient
+understand what the speaker meant, with the same intent and tone, in a way that is natural and socially appropriate
+for this conversation'', and H2 is ``This is a good translation of the source message for this conversation''.
+Seven of Gemini 3.1 Pro's translations exceed the judge's input length, which leaves 5,992.
+
+On these, H1 passes 94.4\% and H2 93.5\%. H1 correlates with CometKiwi at Spearman $\rho=0.34$, against 0.11 for our
+checklist pass rate, and with GEMBA-MQM, MQM-APE, and RATE at 0.14--0.19, against 0.00--0.05. CometKiwi places 243 translations in its top quarter that our checklist fails (pass rate at most 0.6). H1 fails 10.7\% of them (H2 10.3\%), and 1.7\%
+of the top-quarter translations that pass the checklist. With the same context and no checklist, the judge behaves like a lenient fidelity judge. Across all 10 setups (59,935 translations), H1 ranks the setups with Kendall
+$\tau=0.78$ against the checklist ranking (H2 0.73), and it fails 19.0\% of the 4,705 translations that CometKiwi
+places in its top quarter and the checklist fails.
+
+\textbf{Direct 0--10 scores.} We also ask for a score from 0 to 10 with the same input and no checklist. The scale is anchored at both ends. A score of 0 means the translation fails to convey what the speaker meant, and 10 means it conveys what the speaker meant with the same intent and tone, naturally and appropriately for this conversation. Gemini 3.1 Pro returns the score as a number, with decimals allowed, through the batch API with low thinking effort and temperature 0. Clef returns a probability for a yes/no statement. We therefore give it ten statements of the form ``This translation deserves a score of at least $k$'' for $k=1,\dots,10$, and its score is the sum of the ten probabilities. We compare both with the checklist pass rate multiplied by 10. Both judges score all of Gemini 3.1 Pro's translations (5,992) and a sample of 50 scenarios per direction for all 10 setups (600 scenarios, seed 20261126), which gives the ranking in Table~\ref{tab:direct-judging}.
+
+The two judges fail in different ways. Gemini 3.1 Pro gives 99.0\% of the translations a score of 8 or more (mean 9.83) and gives exactly 10 to 82.7\%, 9.5 to 9.0\%, and 9 to 6.1\%. Clef gives only 1.1\% a score of 8 or more (mean 6.58), and half of its scores lie between 6.1 and 7.2. Its probability for ``at least $k$'' falls only from 0.82 at $k=1$ to 0.58 at $k=9$, which keeps the sum in the middle of the scale. The checklist gives 61.6\% a score of 8 or more (mean 7.96).
+
+We compare the 243 top-quarter translations that our checklist fails with the other 1,255. Clef scores the failed ones 0.71 points lower and separates the two groups with an AUC of 0.72. Gemini 3.1 Pro scores them 0.15 points lower, with an AUC of 0.57. We also let each judgment flag its 243 lowest top-quarter translations, with ties split in proportion. Chance would catch 16\% of the failed translations. Clef's score catches 41\%, Gemini's 27\%, H1 42\%, and H2 39\%. Every direct judgment therefore misses most of them, even without a fixed threshold.
+
+Both judges rank the 10 setups close to the checklist ranking (Kendall $\tau=0.78$ for Clef and 0.73 for Gemini 3.1 Pro on the 600 scenarios). Gemini's pattern matches known issues with direct LLM scores, which cluster on a few values \citep{liu-2023-geval} and skew high in low-resource and non-Latin-script languages \citep{hada-etal-2024-large}. A direct score separates strong setups from weak ones and misses most of the failures inside a strong setup's translations.
+% [old 2026-12-04, direct scoring]
+% The two judges fail in opposite directions. Gemini 3.1 Pro gives 99.0\% of the translations a score of 8 or more (mean 9.83), and Clef gives only 1.1\% a score of 8 or more (mean 6.58), while the checklist gives 61.6\% a score of 8 or more (mean 7.96). Neither direct score separates the 243 top-quarter translations that our checklist fails. Clef scores them 0.71 points lower than the other top-quarter translations, and Gemini 3.1 Pro 0.15 points lower. Both judges rank the 10 setups close to the checklist ranking (Kendall $\tau=0.78$ for Clef and 0.73 for Gemini 3.1 Pro on the 600 scenarios). Both failure patterns match known issues with direct LLM scores, which cluster on a few values \citep{liu-2023-geval} and skew high in low-resource and non-Latin-script languages \citep{hada-etal-2024-large}. A direct score separates strong setups from weak ones and misses the failures inside a strong setup's translations.
+\end{rvblock}
+\rvcut{previous ``Judging Without a Checklist'' text, now under yes/no questions}

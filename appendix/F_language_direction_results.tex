@@ -1,0 +1,132 @@
+\section{Language, LID, and Function-Level Results}
+\label{sec:appendix-language-results}
+
+\subsection{Target- and Source-Language Effects}
+\label{sec:appendix-stats-lid-lang}
+\label{sec:appendix-stats-source-lang}
+We run one Friedman test per role over the 10 setups' mean pass rate in each language. The language effect is large in both roles (target $\chi^2(3)=21.96$, Kendall's $W=0.73$; source $\chi^2(3)=22.56$, $W=0.75$; both $p<0.001$)\rv{, which means the setups largely agree on which languages are hard.} Compared with each setup's own mean, Indonesian is easier and Korean harder as target in all 10 setups. As source, Arabic, Indonesian, and Korean differ significantly from the setup mean while Bengali does not. Arabic is harder as target and easier as source, which points to a problem of adapting into Arabic. Under Gemini 3.1 Pro as judge, Korean is also the hardest and Indonesian the easiest language in both roles.
+
+\subsection{LID Acceptance and Filter}
+\label{sec:appendix-lid}
+GlotLID \citep{glotlid-2023} runs on every translation. Because automatic LID can
+misidentify a correct translation as a related dialect or macrolanguage, an exact-code
+match is not required for every target. For an Arabic target, detection is accepted if it lands in
+a curated set of ISO 639-3 codes covering the Arabic macrolanguage, Modern Standard Arabic, and its
+regional dialects (Egyptian, Levantine, Gulf, Moroccan, Najdi, Iraqi, Tunisian, and others). For an
+Indonesian target, a ``Malay-cluster'' set (standard Malay, Betawi, and several Malay varieties) is
+accepted outright, since these are mutually intelligible with Indonesian.
+Bengali and Korean targets use a single-code match, since GlotLID's label set has no such dialect ambiguity for them.
+
+The main results do not filter by LID. The strict filter, which gives a pass rate of zero to every translation LID rejects, lowers each setup's pass rate by 0.9 to 2.1 points, significant for every setup. The drop depends on both how often a setup is rejected and how well its rejected translations \rv{would have scored. SeamlessM4T v2,} rejected most often, loses only 1.1 points. Most of the drop falls on Indonesian targets (4.9 points against 0.1--0.6 for the other languages), where GlotLID's confidence threshold rejects many correct translations. The hatched end of each bar in Figure~\ref{fig:central-results} shows the pass rate each setup loses to the filter.
+
+\subsection{Function-Level Results}
+\label{sec:appendix-function-results}
+To show what the layer averages hide, we pool the criteria of each target language by function. For each function we compute its pass rate within each setup and average it over the 10 setups, which gives pass rates for 159 active functions. Figure~\ref{fig:function-ranked-bars} ranks the 39--41 functions of each target language. Weak functions differ by language, such as casual register in Arabic and speech-level formality and \rv{emotion-marking endings in Korean. The same layer can fail} for different reasons in each language. Function labels are short descriptions.
+
+% Figure 9 (fig:function-ranked-bars) is input at the end of appendix E so it floats to the page where F starts
+
+
+% [old 2026-12-02: previous Appendix F, kept for reference]
+% \section{Function, Language, and LID-Gating Diagnostics}
+% \label{sec:appendix-language-results}
+% 
+% % This appendix gives the full breakdown behind \S\ref{sec:results-layers}'s function-level claim and
+% % \S\ref{sec:results-languages}'s language-effect claims: complete per-function results and the
+% % significance tests backing the target-/source-language and LID-gating findings already summarized
+% % in the main text.
+% 
+% \subsection{Function-Level Results}
+% \label{sec:appendix-function-results}
+% 
+% To show what the layer averages hide, we pool retained criteria by target-language function. For
+% each function, we calculate its criterion pass rate within each setup and then macro-average
+% equally across the 10 interpreter setups, giving diagnostic rates for 159 active canonical functions. Mean
+% function pass rates decline from L1 to L2 to L3 in every target language, at Arabic 88.7/58.2/50.3,
+% Bengali 90.4/65.7/58.5, Indonesian 86.4/70.4/60.0, and Korean 85.9/62.1/48.0.
+% 
+% Figure~\ref{fig:function-ranked-bars} ranks all 39--41 functions per target language by pass rate
+% and colors them by layer, exposing language-specific weaknesses beyond the layer averages, such as casual/informal register in Arabic and speech-level formality and emotion-marking endings in Korean.
+% Function labels are short diagnostic tags.
+% 
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=0.78\textwidth]{figures/fig-function-ranked-bars.pdf}
+% \caption{\rv{Every function's macro-averaged pass rate, ranked within each target language and colored
+% by layer. Dashed line marks that language's mean.}}
+% \label{fig:function-ranked-bars}
+% \end{figure*}
+% 
+% \subsection{Target- and Source-Language Significance}
+% \label{sec:appendix-stats-lid-lang}
+% 
+% % \S\ref{sec:results-languages} already summarizes which language is hardest in which role and why;
+% % this section gives the significance tests behind that summary.
+% 
+% \textbf{Language effects.} We pool all four languages in one test per role (Friedman test over the 10
+% setups' per-language mean canonical pass rate, one block per setup). Target language is
+% significant ($\chi^2(3)=$21.96, $p<0.001$, Kendall's $W=$0.73, 95\% CI $[0.58,0.93]$,
+% 5,000-resample bootstrap over setups) and so is source language ($\chi^2(3)=$22.56, $p<0.001$, $W=$0.75, 95\% CI $[0.59,0.92]$). Both effects are large (\rv{$W$ of 0.73 and 0.75 indicates strong}\rvold{$W$ close to 1 indicates near-total}
+% agreement across setups on the language ranking).
+% 
+% \textbf{Per-language deviation.} We report each language's per-setup deviation from that setup's
+% own overall mean (bootstrap over the 10 setups, 5,000 resamples).
+% % as \emph{target} (Figure~\ref{fig:language-effects-appendix}),
+% \rv{Indonesian ($+4.56$ [$3.3$,$5.7$]) and Korean ($-4.81$ [$-7.1$,$-2.8$]) have the same sign in all 10 setups, Bengali is positive in 9 of 10 ($+2.85$ [$1.4$,$4.4$]), and Arabic is mixed (4/10 positive, $-2.60$ [$-4.5$,$-0.6$]).}\rvold{Arabic ($-10.02$ [$-11.4$,$-8.6$]), Bengali ($+4.81$ [$3.2$,$6.4$]), and Indonesian ($+7.29$ [$6.3$,$8.2$]) all have the same sign in all 10 systems, while Korean is mixed (4/10 positive, $-2.08$ [$-4.0$,$-0.5$]).} As \emph{source},\label{sec:appendix-stats-source-lang}
+% % (Figure~\ref{fig:source-language-effects-appendix}),
+% \rv{Arabic ($+2.12$ [$+0.4$,$+3.6$]), Indonesian ($+3.40$ [$+2.1$,$+5.0$]), and Korean ($-5.03$ [$-6.7$,$-3.6$]) are significant, while Bengali is not ($-0.50$ [$-3.8$,$+2.1$]), so Arabic changes sign between target and source (\S\ref{sec:results-languages}). Under Gemini 3.1 Pro, Korean is also hardest and Indonesian easiest in both roles, while Arabic's deviations ($-0.42$ as target, $+0.72$ as source) and Bengali's as source ($-0.87$) are not significant.}\rvold{Arabic ($+4.09$ [$+2.4$,$+5.7$]), Bengali ($-7.92$ [$-11.6$,$-4.9$]), and Indonesian ($+6.13$ [$+4.4$,$+8.0$]) are significant, and so is Korean with the smallest deviation ($-2.30$ [$-3.9$,$-0.9$]), confirming the target/source sign reversal for Arabic and Bengali that \S\ref{sec:results-languages} discusses.}
+% 
+% % \begin{figure}[htbp]
+% %   \centering
+% %   \includegraphics[width=\columnwidth]{figures/fig-language-effects-candidate.pdf}
+% %   \caption{Per-system target-language deviation from that system's own overall mean. Dots are
+% %   individual systems, red bars are the cross-system mean. Arabic, Bengali, and Indonesian are
+% %   consistent in sign across all 10 systems; Korean is mixed.}
+% %   \label{fig:language-effects-appendix}
+% % \end{figure}
+% 
+% % \begin{figure}[htbp]
+% %   \centering
+% %   \includegraphics[width=\columnwidth]{figures/fig-source-language-effects-appendix.pdf}
+% %   \caption{Per-system source-language deviation from that system's own overall mean, mirroring
+% %   Figure~\ref{fig:language-effects-appendix}'s target-language version. Arabic, Bengali, and
+% %   Indonesian are significant; Korean is not.}
+% %   \label{fig:source-language-effects-appendix}
+% % \end{figure}
+% 
+% \subsection{LID Acceptance and Gating}
+% \label{sec:appendix-lid}
+% 
+% GlotLID \citep{glotlid-2023} runs on every translation as a diagnostic. Because automatic LID can
+% misidentify a genuinely correct translation as a related dialect or macrolanguage, an exact-code
+% match is not required for every target. For an Arabic target, detection is accepted if it lands in
+% a curated set of ISO 639-3 codes covering the Arabic macrolanguage, Modern Standard Arabic, and its
+% regional dialects (Egyptian, Levantine, Gulf, Moroccan, Najdi, Iraqi, Tunisian, and others). For an
+% Indonesian target, a ``Malay-cluster'' set (standard Malay, Betawi, and several Malay varieties) is
+% accepted outright, since these are mutually intelligible with Indonesian. 
+% Bengali and Korean targets use a single-code match, 
+% since they do not have the same macrolanguage/dialect ambiguity in GlotLID's
+% label set.
+% % A separate set of
+% % genuinely distinct regional languages of Indonesia (Javanese, Sundanese, Batak, Minangkabau,
+% % Banjar, and others) is accepted as long as Indonesian also in the top-3 predictions and have confidence
+% % level comparable to the top-1. 
+% % Canonical results treat LID as diagnostic-only (\S\ref{sec:method-judge}); the strict
+% % sensitivity analysis that zeroes out LID-rejected translations applies this same accept-list logic
+% % before rejecting.
+% 
+% 
+% Strict LID gating lowers setup pass rates by 0.91--2.06 points, significant for every setup, from $0.91$ [$0.74$,$1.12$] (Google Translate) up to
+% $2.06$ [$1.74$,$2.40$] (DeepSeek V4 Pro). The drop does not
+% track the raw flag rate, because it is the product of flag rate and the
+% setup's own pass rate, so SeamlessM4T v2, with the highest raw flag rate, has one of the smallest drops (1.14). By target language, the mean reduction is 4.93 points for Indonesian (a
+% confidence-threshold artifact) versus 0.08--0.56 for the other three.
+% 
+% % \begin{figure}[htbp]
+% %   \centering
+% %   \includegraphics[width=\columnwidth]{figures/fig-lid-effect-candidate.pdf}
+% %   \caption{Per-system canonical-minus-strict pass-rate gap (the source data behind
+% %   Figure~\ref{fig:central-results}'s Overall panel bar pairs). Every gap is statistically
+% %   significant, per the model-level drops above.}
+% %   \label{fig:lid-effect-appendix}
+% % \end{figure}
+% 

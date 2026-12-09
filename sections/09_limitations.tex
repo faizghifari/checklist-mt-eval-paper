@@ -1,0 +1,75 @@
+\section*{Limitations}
+\label{sec:limitations}
+
+\textbf{Human validation.} Our main limitation is that the annotators are not bilingual. We could not find annotators \rv{fluent in both languages of a pair. Each annotator therefore judges} the translation against the checklist in the target language only, without the source. This lowers human--human and human--judge agreement, and annotators who cannot see the source credit criteria more often than the judge does. Calibrating Clef with their agreement to the full dataset raises Clef's pass rates by up to 24.7 points (Appendix~\ref{sec:appendix-cascade}). An evaluation by bilingual annotators who see the source would separate judge strictness from this missing information, and we leave it to future work.
+% [old 2026-12-02]
+% \textbf{Human calibration.} Our main limitation is the human calibration, since we could
+% not find annotators fluent in both source and target language who could evaluate holistically. 
+% Therefore,
+% we restricted annotation to the checklist and target language only, which lowered human--human and 
+% human--judge agreement. Furthermore, although all of our extensive reference-free validation
+% tests showed that our judge is reliable enough, the human calibration shows this reliability is relative. Cascading human--judge agreement to the full dataset shows Clef under-scores by up to 24.7 points in all four languages (Table~\ref{tab:cascade-shift}; Appendix~\ref{sec:appendix-cascade}).
+% \rv{Calibration also narrows the layer gaps, since annotators who cannot see the source credit L2 and L3 criteria more often. After calibration L1 and L2 are level, and L3 stays the lowest layer for 9 of the 10 interpreter setups. With checklists written by GPT-5.4, L2 and L3 are level and both stay below L1 (Appendix~\ref{sec:appendix-generator-layers}). The generator is also instructed to write at least as many L3 as L2 criteria, and at least as many L2 as L1 criteria, because existing MT metrics already cover most L1 content, and the checklist is meant to complement them. Weighting the three layers equally leaves the 10-setup ranking unchanged (Appendix~\ref{sec:appendix-criteria-weighting}). Regenerating the checklists of 593 scenarios without the step that grounds L3 criteria in predicted cultural failure points keeps L1 > L2 > L3 for all 10 setups under Clef, and the L1--L3 gap changes by $-0.8$ points (95\% CI $[-2.7, +1.1]$) with an unchanged ranking (Appendix~\ref{sec:appendix-layer-ablation}).}\rvold{Calibration also narrows the decline from L1 to L3, since annotators who cannot see the source credit L2 and L3 criteria more often, so the layer ordering is a finding of the automatic judges, which hold it in all four cases. The generator is also instructed to write at least as many L3 as L2 criteria, and at least as many L2 as L1 criteria.}
+% \rv{A source-aware evaluation by bilingual annotators would separate judge strictness from the credit that target-only annotators give, and we leave it to future work.}
+% Despite this limitation, we still take the calibration as a useful validation alongside our other checks.
+
+\begin{rvblock}
+\textbf{Context-aware metrics.} The context-aware COMET variants use the released checkpoints with concatenated context and no training on context. Cont-COMET \citep{hu-etal-2023-exploring} trains on context but was unavailable, since its code and checkpoint were never released, and its correlation with the checklist may differ from the variants we report.
+\end{rvblock}
+
+\textbf{Data contamination.} OpenSubtitles is a common component \rv{of LLM pretraining corpora. Every model, including the judge, may have seen} this exact corpus during pretraining. A model that memorized subtitle translation patterns could therefore score well without reasoning about pragmatics or culture. Since our approach does not
+rely on a single reference translation and decomposes the evaluation into criteria, we expect a limited contamination effect. 
+
+\textbf{Scripted OpenSubtitles dialogue.} Scripted OpenSubtitles dialogue is another limitation. Despite our alignment checks and filtering
+heuristics, some segments remain imperfectly aligned, and since most films originate outside these
+4 languages, many subtitles are themselves third-language translations, making dialogue less
+natural than spontaneous speech. We take this as the best available data for this work, but do not
+claim our results generalize beyond scripted dialogue to natural conversation. The framework
+scores the text of each turn, so spoken interpreting requires an ASR step, and we
+have not tested it on live speech.
+
+% \textbf{Context asymmetry.} \begin{revblock}The three MT-specific systems, Google Translate,
+% NLLB-200, and SeamlessM4T v2, cannot take scenario context, so they receive only the raw source
+% text, while every LLM interpreter receives the scenario context and the translation brief by
+% default. Our L2 and L3 criteria test tone, register, and honorifics, which are hard to satisfy
+% without that context. In the prompt ablation (\S\ref{sec:analysis-prompting}), the LLMs receive the
+% same raw-text input and score close to Google Translate and NLLB-200, so the default-setup gap
+% measures the value of context and brief together with model capability. This matched comparison
+% covers only the difficult subset and seven LLM setups.\end{revblock}
+
+% [removed 2026-12-02, user] \rv{\textbf{Dedicated MT models without context.} Dedicated MT models receive only the source text. Context-aware MT pipelines, such as LLM post-editing of MT output, are further systems to evaluate in future work.}
+
+\textbf{Simulated users.} Simulated-user replies come from 7--9B monolingual models
+served locally, one per target language, and the judge uses these replies as evidence for
+some checklists related to pragmatic and cultural-social success. 
+We validate their language fidelity and context adherence
+(Appendix~\ref{sec:appendix-simuser-validation}). Some of their turns break character with a safety refusal, and excluding these turns barely changes pass rates. We still have not compared their replies with those of real native-speaker recipients, 
+so the pragmatic and cultural-social verdicts depend on how a small model reacts to each translation.
+Therefore, we do not claim that the simulated users are a perfect proxy for real users. A user study with real cross-lingual participants is the direct test of communicative success and our main next step.
+
+% \rv{\textbf{Judge threshold.} Clef runs zero-shot with one threshold $\tau$, and pass rates shift with $\tau$ while the
+% ranking holds except for one adjacent pair (Appendix~\ref{sec:appendix-clef}).}
+
+% \textbf{Multi-turn checklists.} The multi-turn study uses a different checklist-generation
+% procedure from the single-turn grid. A paired pilot on Indonesian--Korean
+% (Appendix~\ref{sec:appendix-multiturn-checklist-caveat}) attributes most of the $+15.6$ to $+16.1$
+% point multi-turn rise for Flash-Lite and Qwen3.5-Flash to this procedure, so we compare systems
+% within each setting only. In dynamic-free mode the checklist is written after the conversation,
+% which accounts for part of its higher scores relative to guided mode.
+
+% A proxy-gold Rogan--Gladen correction \citep{rogan-gladen-1978,lee-2025-correctly-report} offers a
+% separate uncertainty check: it moves both baseline estimates upward by about 10 points while
+% preserving their order, but saturates at one for the frontier setup, and now for every checked
+% setup under the current human sample, so we do not report corrected accuracy as a better headline
+% estimate. Corrected sensitivity/specificity remain comfortably better than chance
+% ($\hat q_0+\hat q_1-1=0.79$) -- evidence the judge is usable for ranking even though its absolute
+% accuracy is not yet human-calibrated (Appendix~\ref{sec:appendix-stats-judge-certainty}): judge
+% error widens uncertainty while the checked ranking remains stable.
+
+% Our multi-turn study also uses a different checklist-generation procedure from the single-turn
+% grid, which by itself raises Flash-Lite and Qwen3.5-Flash's multi-turn scores well above their
+% single-turn scores while lowering NLLB's. A paired pilot on Indonesian--Korean
+% (Appendix~\ref{sec:appendix-multiturn-checklist-caveat}) attributes most of this rise to the
+% checklist procedure rather than to the multi-turn setting itself, and a deeper checklist prompt
+% narrows it further, but the pilot covers one pair and does not include NLLB, so the full-grid
+% multi-turn comparison should still be read with this procedural difference in mind.

@@ -1,0 +1,22 @@
+% [rev 2026-11-25] v4: single-turn kappa 0.616 (singleturn_agreement.json, AUROC 0.906); ablation on 6,384 paired non-ar-bn model-records, kappa 0.624, AUROC 0.897, Gemini 51.53->53.79, Clef 47.59->50.48 (old .63/.63, +2.2/+2.8). Multi-turn rows checked unchanged (stage4_judge_compare/report.md). L1>L2>L3 10/10 both judges (staging/before_after.md).
+% [rev 2026-10-16] table for Clef against Gemini 3.1 Pro in every experiment (moved from §7.1 to App D in v4)
+% sources: single-turn interpreter-agent-eval/outputs/analysis/paper_canonical_clef/singleturn_agreement.json;
+% multi-turn outputs/multiturn/stage4_judge_compare/{report.md,summary.csv};
+% ablation outputs/analysis/paper_canonical_clef/prompt_ablation{,_gemini}/summary.json + prompt_ablation_gemini/agreement.json
+\begin{table}[htbp]
+  \centering
+  \caption{Clef 27B against Gemini 3.1 Pro \rv{in the single-turn and multi-turn experiments, with criterion-level} $\kappa$ and AUROC, and one effect under each judge (points). Multi-turn $\kappa$ and AUROC cover L1--L3 criteria. $^\dagger$Flash Lite with history. \rvcut{ablation row}}
+  \label{tab:clef-vs-llm}
+  \setlength{\tabcolsep}{2pt}
+  \small
+  \begin{tabular}{@{}lcclcc@{}}
+    \toprule
+    \textbf{Experiment} & \textbf{Kappa} & \textbf{AUC} & \textbf{Effect} & \textbf{Gem.} & \textbf{Clef} \\
+    \midrule
+    Single-turn & .62 & .91 & L1$>$L2$>$L3 & 10/10 & 10/10 \\
+    Multi-turn (turn) & .60 & .90 & History & $+5.1$ & $+4.2$ \\
+    Multi-turn (conv.) & .46 & .84 & Conv.$-$turn$^\dagger$ & $+8.3$ & $+3.8$ \\
+    % [removed 2026-12-04] ablation row (old subset, no Gemini re-judge)
+    \bottomrule
+  \end{tabular}
+\end{table}

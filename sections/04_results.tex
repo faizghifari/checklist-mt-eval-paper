@@ -1,0 +1,124 @@
+\section{Results}
+\label{sec:results}
+\input{sections/04b_main_results_figure}
+
+\subsection{Conversation Success Across Setups}
+\label{sec:results-headline}
+
+Figure~\ref{fig:central-results} reports the single-turn scenario pass rate for all 10 interpreter
+setups by language and checklist layer, from 81.6\% for Gemini 3.1 Pro to 32.3\% for SeamlessM4T v2. Under their default setups, most LLM interpreters,
+except the smallest, Tiny Aya, significantly outperform the dedicated MT models. 
+% \rvold{Within LLMs the efficient flash/lite models are statistically indistinguishable, while frontier models are stronger but costlier.}
+Every pair of setups differs significantly except Flash Lite and Qwen3.5 Flash, and efficient LLMs sit within 3.8 points of each other, while frontier models are stronger but considerably more expensive.
+However, LLMs use the scenario context and the cultural-adaptation brief, while the dedicated MT
+models get only the source text, which we discuss further in \S\ref{sec:analysis-prompting}.
+
+\label{sec:results-languages}%
+Language effect is significant in both roles (target $p<0.001$, source $p<0.001$). Indonesian is easiest and Korean hardest in both roles, and Arabic is harder to translate \emph{into} than \emph{from}, which we hypothesize as an adaptation problem (Appendix~\ref{sec:appendix-stats-source-lang}).
+
+\subsection{\texorpdfstring{\rv{Multi-Turn Evaluation}}{Multi-Turn Evaluation}}
+\label{sec:results-multiturn}
+
+\begin{rvblock}
+We also run the framework over six-turn conversations and score every turn with the single-turn checklist template (\S\ref{sec:method-multiturn}, with full results in Figure~\ref{fig:multiturn-combined} of Appendix~\ref{sec:appendix-multiturn-pilot}). On real scripted dialogue, the LLMs stay within $-0.6$ to $+3.6$ points of their single-turn pass rate, while NLLB-200 and Tiny Aya rise by 7.9 and 8.3 points. Conversation-level pass rates are similar to or higher than turn-level ones for the LLMs and drop slightly for NLLB-200 and Tiny Aya. The LLMs keep the conversational function and social fit of the messages across turns, and the dedicated MT models do not. Conversation history raises Flash Lite's turn-level pass rate by 4.2 [3.6, 4.9] points over 3,600 matched turns, and the gain is significant in all 6 pairs ($+3.5$ to $+5.3$).
+In dynamic mode, turns have no reference translation, and we compare scores only within this mode. Both setups score 4.4 and 4.6 points higher at conversation level than at turn level. Guided and free conversations differ by at most 1.6 points pooled, and no single pair shows a significant difference (Appendix~\ref{sec:appendix-multiturn-dynamic}).
+\end{rvblock}
+\rvcut{Section ``Interactive Multi-Turn Evaluation'' (conversation memory and dynamic paragraphs) condensed into the paragraph above; the full-width multi-turn figure moved to Appendix~\ref{sec:appendix-multiturn-pilot}}
+
+\rvnote{moved from old \S6.2 (Analysis), prompt-ablation text and Table 1}
+\subsection{Context and Briefs}
+\label{sec:analysis-prompting}
+
+We compare six interpreter briefs on \rv{a random subset of 1,200 scenarios (100 per direction),} \tbd{subset v2}{all of them paired} for seven LLM setups (Table~\ref{tab:prompt-ablation}).
+With a literal brief and no context, the LLMs perform close to dedicated MT (\tbd{subset v2}{51.4--63.7\% against 53.6--57.0\%} for Google Translate and NLLB-200), and removing the literal instruction gains \tbd{subset v2}{3.9} points pooled.
+Scenario context adds another \tbd{subset v2}{4.5} points, after which the neutral brief \rv{comes within} \tbd{subset v2}{0.5 points} \rv{of the specification-aware brief. The cultural-adaptation brief adds} \tbd{subset v2}{$+2.2$} \rv{points over the specification-aware brief.}
+Context and cultural adaptation therefore drive most of the LLM advantage over dedicated MT.
+% [old 2026-12-02]
+% We compare six interpreter briefs on 1,108--1,113 paired difficult scenarios per setup for seven
+% setups as shown in Table~\ref{tab:prompt-ablation}. 
+% With this input, LLMs score 35.9--48.9\% under a literal brief and 39.0--54.2\% under a neutral one 
+% against 44.0\% for Google Translate and 41.4\% for NLLB-200.
+% The LLM interpreters are
+% sensitive to the brief and context. When instructed to translate literally, they perform
+% similarly to dedicated MT, but get further gains when the literal instruction is removed.
+% Providing scenario context and cultural information further improves translation quality.
+% A literal instruction without context scores 45.3\% pooled, scenario context raises this to
+% 47.5\%, a specification-aware brief reaches 53.3\%, and the cultural-adaptation brief reaches
+% 55.6\% (Table~\ref{tab:prompt-ablation}). 
+% Both literal briefs ask the model to translate directly and literally. Two neutral briefs replace that instruction with ``Translate the message from one language to the other.'' and score 49.3\% without context and 53.3\% with it, 4.0 and 5.8 points above the matching literal brief (95\% CI $[+3.6, +4.4]$ and $[+5.4, +6.2]$). With context, the neutral brief matches the specification-aware brief ($0.0$, $[-0.4, +0.3]$), and the cultural-adaptation brief adds 2.2 points $[+1.8, +2.7]$ over it. Scenario context and the instruction to adapt to the target culture therefore drive the gains, and the structured specification adds nothing over a neutral request.
+% The gain is largest for Gemini 3.1 Pro, from 47.1\% to 67.9\%, and smallest for Tiny Aya, from 35.9\% to 38.7\% (Appendix~\ref{sec:appendix-prompt-ablation}).
+% Scenario context alone adds about four points, structured
+% pragmatic analysis roughly nine more, and pair-specific cultural elaboration about two, largest for
+% the strongest setups. 
+% The literal, no-context brief gives the LLMs only the same raw-text input as the dedicated MT systems. 
+% On the same scenarios the LLMs score 35.9--48.9\%, close to Google Translate (44.0\%) and
+% NLLB-200 (41.4\%) and above SeamlessM4T v2 (25.4\%). The neutral, no-context brief gives the same input without the literal instruction, and the LLMs score 39.0--54.2\%.
+% Gemini 3.1 Pro leads Google Translate by 39.8
+% points with its default brief and by 4.9 points with the direct, no-context brief, so context and
+% brief account for most of the gap between LLM and MT interpreters. 
+% [rev v12] cut for space: Measured interpreter performance therefore depends on context and elicitation, so prompt design is part of the evaluated interpreter setup.
+
+\begin{rvblock}
+\textbf{Post-editing.} Gemini 3.1 Flash Lite also post-edits the finished translations of six setups on the same subset (Appendix~\ref{sec:appendix-post-editing}). Without context, the post-edits reach \tbd{subset v2}{69.2\%} pooled, and the scenario context raises this to \tbd{subset v2}{75.2\%}, mostly on L2 and L3. With context, every input ends at \tbd{subset v2}{74.1--76.7\%}, even SeamlessM4T v2, which starts at \tbd{subset v2}{32.6\%}. This matches Flash Lite translating on its own (\tbd{subset v2}{74.5\%}) and stays below Gemini 3.1 Pro (\tbd{subset v2}{82.2\%}). The post-editor reaches these levels by also correcting meaning, which often means rewriting weak translations.
+\end{rvblock}
+
+\input{tables/prompt_ablation}
+
+\rvcut{subsection ``Layer and Function Findings'', moved to \S\ref{sec:analysis-layers}}
+
+% [rev 2026-12-04] figure input moved to right after the section heading
+
+% ===== [removed 2026-12-04] old commented figure block, old Layer and Function Findings subsection, and old section 04c =====
+% --- old Layer and Function Findings (now \S5.3) ---
+% \subsection{Layer and Function Findings}
+% \label{sec:results-layers}
+%
+% L2 and L3 are harder than L1 for every setup, which also holds under Gemini 3.1 Pro as judge, with GPT-5.4 checklists, and without the generator's cultural failure-point grounding (Appendices~\ref{sec:appendix-judge-choice} and~\ref{sec:appendix-layer-ablation}). 
+% Which of L2 and L3 is lower depends on the generator, and after calibration to the target-only 
+% annotators L1 and L2 are level while L3 stays below L1 for 9 of 10 setups (Appendix~\ref{sec:appendix-cascade}). 
+% Preserving propositional content does not guarantee that an
+% interpreted utterance also preserves its conversational function or social fit, and setups
+% finishing close together overall can still get there through different layer profiles, so we compare
+% setups by layer. Function pass rates also fall from L1 to L3 in every target language, and individual functions
+% % [2026-12-02] old: which is why we treat the layer decomposition as the more informative unit of comparison. Mean function pass rates also decline from L1 to L3 in every target language, at 88.7/58.2/50.3 in Arabic, 90.4/65.7/58.5 in Bengali, 86.4/70.4/60.0 in Indonesian, and 85.9/62.1/48.0 in Korean. Individual functions
+%  expose language-specific weaknesses, such as casual register in Arabic and speech-level formality and emotion-marking endings in Korean (Appendix~\ref{sec:appendix-function-results}).
+% --- old sections/04c_multiturn.tex (now condensed into 4.2; figure in Appendix G) ---
+% \section{Interactive Multi-Turn Evaluation}
+% \label{sec:results-multiturn}
+%
+% We run the framework over six-turn conversations to evaluate interpreter agents in actual conversation
+% (\S\ref{sec:method-multiturn}). 
+% % scoring every turn with the single-turn checklist template.
+% Pooled across pairs (Figure~\ref{fig:multiturn-main}), we observe similar performance compared to 
+% single-turn results on real scripted dialogue for LLMs ($-0.6$ to $+3.6$ differences),
+% but improvements for NLLB-200 and Tiny Aya ($+7.9$ and $+8.3$ points). However, conversation-level pass rates
+% for LLMs are similar to or higher than turn-level pass rates, while they drop slightly for NLLB-200 and Tiny Aya.
+% This suggests that LLMs maintain conversational function and social appropriateness across turns
+% and adjust the translation to fit the direction of the conversation, while dedicated MT models are unable to do so because of their limitations.
+% % The three LLM configurations score
+% % 73.5--77.7\% on real scripted dialogue and NLLB and Tiny Aya 60.9\% and 57.8\%. Against the single-turn
+% % results in the same directions, turn-level scores change by $-0.6$ to $+3.6$ points for the LLM configurations and
+% % rise by 7.9 and 8.3 points for NLLB and Tiny Aya. Flash Lite with history rises from 73.5\% on the first turn to 79.3\% on the sixth, while without history it stays between 71.2\% and 75.0\%. 
+% % LLM-written conversations
+% % scored with a separate multi-turn checklist prompt raise LLM scores 13 to 16 points above single-turn
+% % (Appendix~\ref{sec:appendix-multiturn-checklist-caveat}), so scripted mode uses real dialogue and every turn
+% % uses the single-turn template.
+%
+% % [rev 2026-10-16 v7] removed (stated in \S3.4): Conversation-level checklists are scored against the transcript.
+% % Conversation level is 3.8 points [2.4, 5.1] above turn level for Flash Lite with history, and 2.2 [0.4, 4.0] and 4.7 [2.9, 6.4] below for NLLB and Tiny Aya, while Flash Lite without history ($-0.2$) and Qwen3.5 Flash ($+1.3$) show no significant change.
+%
+% \paragraph{Conversation memory.}
+% Utilizing conversational history improves Flash Lite's turn-level pass rate by 4.2 [3.6, 4.9] points 
+% over 3,600 matched turns, significant in
+% all 6 pairs ($+3.5$ to $+5.3$ points per pair). History also improves conversation-level pass rates relative to turn-level,
+% which is another indication that context helps adjust the translation.
+%
+% \paragraph{Dynamic conversation.}
+% In dynamic mode, Flash Lite and Qwen3.5 Flash are evaluated on 73 to 89 conversations per
+% setup--pair, 500 per setup, of which 336 are guided and 164 free. 
+% Dynamic turns have no reference translation, so we compare dynamic pass rates only within dynamic mode.
+% % [rev 2026-10-16] old: Flash-Lite scores 84.6\% and Qwen3.5-Flash 83.2\%. Free conversations score higher
+% % than guided ones in 5/12 system--pair combinations
+% % (Figure~\ref{fig:multiturn-guided-vs-free-main}), with none significant after Holm correction.
+% % Per-pair results are in Appendix~\ref{sec:appendix-multiturn-pilot}.
+% Both setups score 4.4 and 4.6 points higher at conversation level than at turn level (Figure~\ref{fig:multiturn-dynamic}). Guided and free conversations differ by at most 1.6 points pooled, and no per-pair difference is significant (Appendix~\ref{sec:appendix-multiturn-dynamic}).

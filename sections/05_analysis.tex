@@ -1,0 +1,134 @@
+\section{Analysis}
+\label{sec:analysis}
+
+\begin{figure}[t]
+  \centering 
+  \includegraphics[width=\columnwidth]{figures/fig-mt-metric-orthogonality.pdf}% [rev 2026-12-01] was 0.6\linewidth
+  \caption{Within-setup correlation between existing MT metrics and our checklist pass rate. \rv{Dashed lines are metrics that also receive the conversation, CometKiwi with the two previous lines in both languages and ContextMQM with the eight previous lines in both languages.}}
+  \label{fig:mt-metric-orthogonality}
+\end{figure}
+
+\subsection{MT Metrics}
+\label{sec:analysis-mtmetrics}
+
+If our checklist measured only what standard MT metrics measure, those metrics would closely track its pass rates.
+Figure~\ref{fig:mt-metric-orthogonality} shows that within individual setups, the correlation
+between our pass rate and CometKiwi, GEMBA-MQM, MQM-APE, and RATE \citep{tian-2026-rate} collapses
+as interpreter capability rises (the three LLM-based metrics run on Gemini 3.1 Pro).
+These metrics separate translation failure well but miss the finer-grained failures our
+checklist is built to catch, and each within-setup correlation is precise to within $\pm0.03$ (Appendix~\ref{sec:appendix-stats-power}). Pooling across setups inflates every metric's 
+apparent alignment by rewarding it for common
+failure instead of the subtle failures that dominate once outputs are fluent.
+Table~\ref{tab:mt-metric-blindspots} makes this concrete for Gemini 3.1 Pro, the strongest interpreter. The translations each metric rates best fail our checklist as often as its translations overall. A top metric score therefore does not make a translation less likely to fail in the conversation.
+
+% [2026-12-02] old table:
+% \begin{table}[t]
+%   \centering
+%   \caption{Gemini 3.1 Pro translations our checklist fails (pass rate $\leq0.6$) but rated highly/best among other metrics.}
+%   \label{tab:mt-metric-blindspots}
+%   \small
+%   \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+%     \toprule
+%     \textbf{Metric} & \textbf{Rated best} & \textbf{Fail (Clef)} \\
+%     \midrule
+%     All translations & 100\% & 17.5\% \\
+%     \midrule
+%     CometKiwi & 25\% & 16.2\% \\
+%     GEMBA-MQM & 57\% & 17.2\% \\
+%     MQM-APE & 67\% & 17.5\% \\
+%     RATE & 79\% & 16.6\% \\
+%     \bottomrule
+%   \end{tabular*}
+% \end{table}
+\begin{table}[t]
+  \centering
+  \caption{Gemini 3.1 Pro translations our checklist fails (pass rate $\leq0.6$), overall and in each metric's top-rated set. Size: the set's share of all translations.}
+  \label{tab:mt-metric-blindspots}
+  \small
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llcc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Top-rated set} & \textbf{Size} & \textbf{Fail} \\
+    \midrule
+    All translations & -- & 100\% & 17.5\% \\
+    \midrule
+    CometKiwi & top quarter & 25\% & 16.2\% \\
+    GEMBA-MQM & perfect score & 57\% & 17.2\% \\
+    MQM-APE & perfect score & 67\% & 17.5\% \\
+    RATE & perfect score & 79\% & 16.6\% \\
+    \midrule
+    \multicolumn{4}{@{}l}{\rv{\emph{With conversation context}}} \\
+    \rv{CometKiwi} & \rv{top quarter} & \rv{25\%} & \rv{11.6\%} \\
+    \rv{ContextMQM} & \rv{perfect score} & \rv{71\%} & \rv{16.4\%} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{rvblock}
+Giving a metric the conversation does not close this gap (dashed lines in Figure~\ref{fig:mt-metric-orthogonality}). We add the two previous subtitle lines in both languages to CometKiwi, and the eight previous lines in both languages to GEMBA-MQM, which gives ContextMQM \citep{agrawal-etal-2024-assessing}. For the six larger LLM setups, every metric with or without context stays at or below $\rho=0.24$ within a setup, and ContextMQM reaches only 0.07 for Gemini 3.1 Pro. Context raises CometKiwi slightly within the strongest setups, and its top-rated Gemini 3.1 Pro translations still fail our checklist 11.6\% of the time, against 16.4\% for ContextMQM and 17.5\% overall (Table~\ref{tab:mt-metric-blindspots}). Pooled over all setups, context helps the LLM judge a little, mostly on L2 and L3, and lowers the correlation of every COMET variant we tested (Appendix~\ref{sec:appendix-context-metrics}). A metric that reads the conversation still does not measure what the checklist measures.
+\end{rvblock}
+\rvcut{Table ``Spearman $\rho$ without and with context'' and its details, moved to Appendix~\ref{sec:appendix-context-metrics} (merged into Table~\ref{tab:context-variants})}
+
+\subsection{\texorpdfstring{\rv{Checklist and Direct Judging}}{Checklist and Direct Judging}}
+\label{sec:analysis-holistic}
+\rvnote{promoted from the bold paragraph ``Checklist or context?'' in old \S6.1; ``holistic'' renamed to ``direct''; 0--10 scoring added}
+
+\begin{table}[t]
+  \centering
+  \caption{\rv{Checklist and direct judging of Gemini 3.1 Pro's 5,992 translations. CK top 25\% covers CometKiwi's top quarter and splits it into the 243 translations our checklist fails and the others. For yes/no questions it gives the share each question flags, and for 0--10 scores the mean score. $\tau$ compares each ranking of the 10 setups with the checklist ranking (all 59,935 translations for yes/no, 600 scenarios for 0--10). The checklist is scaled to 0--10 as its pass rate $\times10$.}}
+  \label{tab:direct-judging}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+    \toprule
+     & & \textbf{CK top 25\%} & \\
+    \textbf{Judging} & & \textbf{fail / other} & $\boldsymbol{\tau}$ \\
+    \midrule
+    \textit{Yes/no (Clef)} & \textit{pass} & \textit{share flagged} & \\
+    H1 & 94.4\% & 10.7\% / 1.7\% & 0.78 \\
+    H2 & 93.5\% & 10.3\% / \rv{1.9\%} & 0.73 \\
+    \midrule
+    \textit{0--10 score} & \textit{share $\geq8$} & \textit{mean score} & \\
+    Checklist (Clef)        & 61.6\% & -- & -- \\
+    Direct (Clef)           & 1.1\%  & 6.37 / 7.08 & 0.78 \\
+    Direct (Gemini 3.1 Pro) & 99.0\% & 9.80 / 9.95 & 0.73 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{rvblock}
+Our judge also sees the scenario context, which most MT metrics do not, and the context alone could explain the gap in Table~\ref{tab:mt-metric-blindspots}. To test this, we give the judge the same input and replace the checklist with a direct judgment of the whole translation (Appendix~\ref{sec:appendix-holistic}). We use two yes/no questions and a score from 0 to 10. H1 asks whether the recipient understands what the speaker meant, with the same intent and tone, and H2 asks whether the translation is good for this conversation. Clef answers both forms, and Gemini 3.1 Pro also gives the 0--10 score.
+
+The yes/no questions pass 94.4\% (H1) and 93.5\% (H2) of Gemini 3.1 Pro's translations (Table~\ref{tab:direct-judging}). H1 follows CometKiwi more closely than our checklist does (Spearman $\rho=0.34$ against 0.11). Of the 243 translations in CometKiwi's top quarter that our checklist fails, H1 flags only 10.7\% and H2 10.3\%. With the same context and no checklist, the judge behaves like a lenient fidelity judge.
+
+The 0--10 scores also miss most of the failures. Gemini 3.1 Pro's scores sit at the ceiling, with 82.7\% at exactly 10. Clef's scores are compressed into the middle of the scale, with half of them between 6.1 and 7.2 and only 1.1\% at 8 or more, against 61.6\% for the checklist. We let each score flag as many top-quarter translations as the checklist fails. Clef's score then catches 41\% of the 243 failed translations, and Gemini 3.1 Pro's catches 27\%. Gemini's pattern matches the known tendency of direct LLM scores to cluster on a few values \citep{liu-2023-geval} and to skew high, especially in low-resource and non-Latin-script languages \citep{hada-etal-2024-large}. Our checklist avoids this by breaking one judgment into small yes/no claims, which is among the most reliable ways to use an LLM as a judge \citep{cho2026askdontjudgebinary}. All direct judges still rank the 10 setups much as the checklist does (Kendall $\tau=0.73$--0.78). A direct judgment can tell which setup is better overall, and the checklist is needed to find which translations fail in the conversation.
+% [old 2026-12-04, direct scoring]
+% The 0--10 scores are even less reliable. Gemini 3.1 Pro's scores sit at the ceiling, with 99.0\% of the translations at 8 or more. Clef's scores cluster in the middle of the scale, with only 1.1\% at 8 or more, against 61.6\% for the checklist. Neither judge gives the 243 failed translations a clearly lower score than the other top-quarter ones. Direct LLM scores are known to cluster on a few values \citep{liu-2023-geval} and to skew high, especially in low-resource and non-Latin-script languages \citep{hada-etal-2024-large}.
+\end{rvblock}
+\rvcut{previous one-paragraph ``Holistic Judging'' text}
+
+\subsection{Layers}
+\label{sec:analysis-layers}
+\rvnote{first paragraph moved from old \S4.2 ``Layer and Function Findings''}
+L2 and L3 are harder than L1 for every setup, which also holds under Gemini 3.1 Pro as judge, with GPT-5.4 checklists, and without the generator's cultural failure-point grounding (Appendices~\ref{sec:appendix-judge-choice} and~\ref{sec:appendix-layer-ablation}). 
+Which of L2 and L3 is lower depends on the generator, and after calibration to the target-only 
+annotators L1 and L2 are level while L3 stays below L1 for 9 of 10 setups (Appendix~\ref{sec:appendix-cascade}). 
+Preserving propositional content does not guarantee that an
+interpreted utterance also preserves its conversational function or social fit, and setups
+finishing close together overall can still get there through different layer profiles, so we compare
+setups by layer. Function pass rates also fall from L1 to L3 in every target language, and individual functions
+% [2026-12-02] old: which is why we treat the layer decomposition as the more informative unit of comparison. Mean function pass rates also decline from L1 to L3 in every target language, at 88.7/58.2/50.3 in Arabic, 90.4/65.7/58.5 in Bengali, 86.4/70.4/60.0 in Indonesian, and 85.9/62.1/48.0 in Korean. Individual functions
+ expose language-specific weaknesses, such as casual register in Arabic and speech-level formality and emotion-marking endings in Korean (Appendix~\ref{sec:appendix-function-results}).
+
+\begin{rvblock}
+The layers also show where the frontier model gains. Gemini 3.1 Pro leads the efficient LLMs by 9.1 points, and 56\% of that gap comes from L3, which holds 44\% of the criteria. In multi-turn dialogue, conversation history raises Flash Lite's L2 by 5.2 [4.4, 6.1] points and L3 by 5.0 [4.1, 5.9], but L1 by only 0.8 [0.4, 1.3]. The gains from the cultural brief and from scenario context also sit in L2 and L3. The cultural brief adds \tbd{subset v2}{L2 +1.9, L3 +3.7 over the specification-aware brief, L1 $-1.1$}, and scenario context adds \tbd{subset v2}{L1 +1.4, L2 +4.7, L3 +5.5}.
+\end{rvblock}
+
+\subsection{Length}
+\label{sec:analysis-length}
+
+\begin{rvblock}
+Translation length explains neither the ranking nor the scores. We standardise the pass rates over pooled quintiles of the length ratio between translation and reference, and the ranking of the 10 setups on the full grid stays the same (Kendall $\tau=1.00$). Within a scenario and setup, one unit of log-length changes the pass rate by $-0.5$ points (SE 0.4), and by $-4.3$ points among the LLMs. The cultural brief's gain after adjusting for length is \tbd{subset v2}{+2.6 against +2.1 raw}. The length of the brief does not explain the gain either. We pad the specification-aware brief with neutral text to the 329 words of the cultural brief, and this placebo brief recovers \tbd{subset v2}{$-4$\% of the cultural-brief gain (95\% CI [$-18$, 8])}. It also leaves output length and bracket use unchanged (Appendix~\ref{sec:appendix-length}).
+\end{rvblock}
+
+% ===== [moved 2026-12-04] old subsection 5.2 Context and Translation Briefs now in Results (4.3) =====
+\rvcut{subsection ``Context and Translation Briefs'' (text and Table~\ref{tab:prompt-ablation}), moved to \S\ref{sec:analysis-prompting} in Results}

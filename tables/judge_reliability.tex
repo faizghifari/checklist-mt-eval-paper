@@ -1,0 +1,21 @@
+% [rev 2026-10-16 v4/v5/v6] Table 3: agreement with human annotators. Sources: interpreter-agent-eval/outputs/analysis/
+% paper_canonical_clef/human_alpha.json (agreement, kappa, alpha; research/laya_judge/human_alpha.py), g2_numbers.json (unanimous).
+% Label counts: 3,477 annotator labels (GPT-5.4 3,364, DeepSeek V4 Pro 3,033); alpha over 800 multi-annotated items.
+\begin{table}[t]
+  \centering
+  \caption{Agreement with human annotators, with annotators compared to each other in the first row. $\kappa$ is Cohen's kappa, and Krippendorff's $\alpha$ adds the judge as a rater. Unanimous uses items all annotators agree on.}
+  \label{tab:judge-reliability}
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+    \toprule
+    \textbf{Rater} & \textbf{Agree (\%)} & \textbf{$\kappa$} & \textbf{$\alpha$} & \textbf{Unanimous (\%)} \\
+    \midrule
+    Annotators      & 72.5 & 0.21 & 0.25 & -- \\
+    Clef 27B        & 72.1 & 0.33 & 0.31 & 84.0 \\
+    Gemini 3.1 Pro  & 75.4 & 0.40 & 0.35 & 89.5 \\
+    GPT-5.4         & 69.3 & 0.33 & 0.29 & 79.0 \\
+    DeepSeek V4 Pro & 77.2 & 0.38 & 0.32 & 89.4 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

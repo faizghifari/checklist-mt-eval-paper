@@ -1,0 +1,23 @@
+\begin{abstract}
+\begin{rvblock}
+Interpreter agents built on machine translation (MT) increasingly mediate live conversation, yet MT metrics score translation quality and cannot tell whether the translated message is understood and enables communication.
+We introduce a reusable, context-grounded checklist framework that evaluates interpreter-mediated text conversation, in single-turn and multi-turn settings, with scenario-specific criteria at three layers covering semantic meaning, pragmatic function, and cultural-social fit.
+We validate it with human annotation, adversarial tests, and self-preference checks.
+The framework captures failures that MT metrics miss, and this holds even for metrics that also read the conversation.
+Breaking communicative success into criteria is what exposes these failures. A judge with the same context that scores each translation directly, with a yes/no answer or a 0--10 score, misses most of them.
+The layers show where systems fail. Pragmatic and cultural-social criteria are the hardest for every setup and carry most of the gap between frontier and efficient LLMs, and translation length does not explain the scores.
+As one application, we benchmark 10 interpreter setups across Arabic, Bengali, Indonesian, and Korean on 6,000 OpenSubtitles scenarios in 12 single-turn directions and on multi-turn dialogues in all 6 language pairs, where scenario context and cultural adaptation drive the LLM advantage over dedicated MT models.
+\end{rvblock}
+\rvcut{previous abstract, kept as a comment}
+\end{abstract}
+% ===== previous abstract =====
+% Interpreter agents built on machine translation (MT) increasingly mediate live conversation, yet existing MT metrics cannot measure whether the translated message is understood and enables communication.
+% We introduce a reusable, context-grounded checklist framework that evaluates interpreter-mediated text conversation across semantic, pragmatic, and cultural-social layers, capturing aspects missed by conventional MT metrics to serve as a closer proxy to evaluate communicative success. 
+% % the naturalness, intent, and social appropriateness that fidelity metrics leave unmeasured.
+% The framework supports both single-turn evaluation and interactive multi-turn simulations, scoring individual turns alongside overall conversational outcomes.
+% We validate our approach via human validation, controlled perturbations, and cross-judge comparisons.
+% Using this framework, we benchmark 10 interpreter setups across Arabic, Bengali, Indonesian, and Korean, covering 6,000 OpenSubtitles scenarios in 12 single-turn directions and multi-turn dialogues across all 6 language pairs.
+% Under the main judge and two independent checklist generators, pragmatic and cultural-social criteria are harder than semantic, while conventional metrics overlook critical failures among stronger interpreters.
+% Finally, prompt ablations show that scenario context and cultural adaptation drive LLM advantages over dedicated MT models.
+% Together, our framework and benchmark offer a more faithful, communication-grounded proxy for evaluating conversational interpreter agents.
+%

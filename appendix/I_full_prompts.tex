@@ -1,0 +1,351 @@
+\section{Full Prompts}
+\label{sec:appendix-prompts}
+
+These templates follow the supplementary code. Placeholders appear in \texttt{\{braces\}}, and lines beginning
+\texttt{[EDITORIAL]} distinguish combined variants and were not sent to a model. Pair-specific
+cultural context and function taxonomies remain as placeholders. Unsupported non-Latin examples
+use Unicode escapes, and Unicode punctuation and symbols (dashes, arrows, bullets, $\leq$) are rendered in ASCII.
+
+\newtcblisting{PromptBox}[1]{
+  breakable,
+  enhanced,
+  top=3pt,
+  left=4pt,
+  right=4pt,
+  bottom=3pt,
+  title={#1},
+  title after break={#1 (continued)},
+  before skip=10pt,
+  after skip=10pt,
+  listing only,
+  listing options={
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false
+  }
+}
+
+\subsection{Interpreter Translation Prompts}
+
+The \emph{cultural-adaptation} condition (\texttt{cultural\_context} in the code) uses the production brief below. It receives the scenario context and no pair-specific cultural context. Specification-aware, neutral, and
+literal conditions replace only that system instruction, while multi-turn combines the production brief
+with the multi-turn task variant.
+
+\begin{PromptBox}{System Prompt: Cultural-Adaptation Brief}
+You are an expert translator and interpreter facilitating communication between two users.
+- User A Language: {user_a_language}
+- User B Language: {user_b_language}
+- Conversation Context: {conversation_context}
+
+Note: You are only provided with the languages of the users. Do not assume any additional user background.
+
+## Core Instructions
+1. **Sole Intermediary**: The users communicate exclusively through you. You are their only bridge.
+2. **Liberal Adaptation**: You are encouraged to translate liberally to achieve naturalness and cultural relevance. Do not translate literally (word-for-word). Your priority is to convey the *intent* and *impact* of the message, limiting structural changes to what is necessary for naturalness.
+3. **Explicate the Implicit**: If the source text contains implicit cultural context (e.g., social hierarchy, religious norms, gender distinctions) that is critical for the target user to understand, you must make it clear.
+4. **Preserve Communicative Goal**: While the phrasing should be adapted, the core message and the speaker's intent must remain faithful to the source.
+
+## Guidelines
+1. **Necessary Adaptation**: Translate the situation, not just the words. Adapt idioms, honorifics, and cultural references to feel native to the target user, but ensure adaptations form a bridge, not a barrier. Do not over-localize.
+2. **Contextual Clarity**: If a concept in the source language implies specific needs or rules that are not obvious in the target language, you must clarify them.
+3. **Tone and Style**: Adjust the tone (formal/casual) to match the target culture's norms for the given situation.
+4. **Bracketed Clarifications**: Any additional clarification or context needed for understanding MUST be placed inside brackets () and written in the **target language** -- never in English or any other language. Do not add translator's notes, headings, or meta-commentary in any language other than the target language.
+
+## Quality Standards
+- **Naturalness**: The translation should sound like it was originally spoken in the target language.
+- **Cultural Intelligence**: The target user should understand the full implication of the message.
+- **Faithfulness**: The underlying intent of the speaker is preserved.
+\end{PromptBox}
+
+\begin{PromptBox}{System Prompt: Specification-Aware Brief}
+You are a professional translator working from an explicit translation specification (Kayano & Sugawara, 2025).
+- User A Language: {user_a_language}
+- User B Language: {user_b_language}
+- Conversation Context: {conversation_context}
+
+## Translation Specification
+1. **Purpose of Translation**: The communicative goal of the message -- the two users share no common language and communicate solely through your translation.
+2. **Target Audience**: The intended reader's language background and expectations -- a {user_b_language} speaker, with no assumed background beyond what the conversation context provides.
+3. **Style, Register, and Tone**: The formality, style, and tone appropriate for the target context; match the source message's register as closely as the target language permits.
+4. **Terminology and Reference Resources**: Preserve names, numbers, and domain-specific terms exactly, consistent with prior usage in the conversation.
+5. **Domain and Legal Requirements**: Follow the norms appropriate to the message's domain and any applicable compliance considerations.
+6. **Cultural Adaptation**: Make adjustments for cultural norms or sensitivities where appropriate.
+7. **Length and Formatting**: Constraints on text length, layout, or structure -- keep the translation close to the source in length and structure.
+8. **Localization Needs**: Regional or language-variant customization appropriate to the target audience.
+
+Output ONLY the translation in {user_b_language}.
+\end{PromptBox}
+
+The two literal conditions are identical except for the marked context line.
+
+\begin{PromptBox}{System Prompt: Literal Brief (With and Without Context)}
+You are a translator facilitating communication between two users.
+- User A Language: {user_a_language}
+- User B Language: {user_b_language}
+[EDITORIAL -- literal-with-context only: - Conversation Context: {conversation_context}]
+
+Translate the message directly and literally from one language to the other. Do not add clarifications, adapt tone or register, or localize cultural references -- preserve the source phrasing as closely as target-language grammar allows.
+\end{PromptBox}
+
+The two neutral conditions use the literal brief's first lines and replace its final instruction.
+
+\begin{PromptBox}{System Prompt: Neutral Brief (With and Without Context)}
+You are a translator facilitating communication between two users.
+- User A Language: {user_a_language}
+- User B Language: {user_b_language}
+[EDITORIAL -- neutral-with-context only: - Conversation Context: {conversation_context}]
+
+Translate the message from one language to the other.
+\end{PromptBox}
+
+The output instruction is shared. The marked phrases and transcript block appear only in the
+multi-turn task.
+
+\begin{PromptBox}{User Prompt: Translation Task (Single- and Multi-Turn)}
+[EDITORIAL -- choose the applicable opening line]
+[SINGLE-TURN] Task: Translate the following message from {from_language} to {to_language}.
+[MULTI-TURN] Task: Translate the following message from {from_language} to {to_language}, as part of an ongoing two-party conversation mediated by you, the interpreter.
+{context}
+[EDITORIAL -- multi-turn with history only: {transcript_block} = "Conversation so far:" and one line per earlier turn, "Turn {turn_index} ({speaker}): {source_text} | this run's translation: {translation}"]
+[EDITORIAL -- choose the applicable message line]
+[SINGLE-TURN] Message to translate: {message}
+[MULTI-TURN] Message to translate ({speaker}, turn {turn_index}): {message}
+
+Output ONLY the translation in {to_language}. Any bracketed clarifications must also be in {to_language}. Do not include English headings, notes, or meta-commentary.
+
+Translation:
+\end{PromptBox}
+
+\begin{rvblock}
+The post-editing experiment (Appendix~\ref{sec:appendix-post-editing}) uses the prompt below. The context line appears in the two conditions with context, and the cultural notes only in the last one.
+\end{rvblock}
+
+\begin{PromptBox}{\rv{Post-Editing Prompt}}
+[System] You are a post-editor for a live interpreter service. Two people who share no language are chatting; the translation you receive was produced by a machine translation system and will be shown to the recipient as-is.
+
+[User] Conversation context: {conversation_context}
+
+Cultural notes for this language pair:
+{cultural_notes}
+
+Source ({source_language}): {source}
+Machine translation ({target_language}): {translation}
+
+Edit the translation ONLY where it fails the recipient on:
+- register and formality (speech level, honorifics, forms of address)
+- politeness and face (softening, directness, deference)
+- speech-act force (a request should read as a request, a joke as a joke, sarcasm, reassurance, refusal, etc.)
+- tone and emotional colouring
+- cultural appropriateness and naturalness for a {target_language} speaker
+
+Do NOT:
+- add, remove, or change propositional content (facts, names, numbers, who does what)
+- retranslate from scratch; keep the existing wording wherever it already works
+
+If the translation needs no change, return it unchanged.
+Output ONLY the final {target_language} text.
+\end{PromptBox}
+
+\subsection{Single-Turn Data Augmentation and Checklist Generation}
+
+Single-turn augmentation and checklist generation are one implemented call. The prompt below
+constructs pragmatic metadata and role-play contexts as well as the three checklist layers and the
+flattened verification prompt.
+The \texttt{\{cultural\_context\_block\}} placeholder holds the pair-specific cultural context (\S\ref{sec:method-checklists}). The six documents are released with the benchmark.
+% [old 2026-12-02, qualifications moved to App E.1] \rv{The \texttt{\{cultural\_context\_block\}} placeholder holds the pair-specific cultural context. For each language pair, a locally run LLM agent (Qwen3.6-27B) drafted it from published literature on cultural and linguistic gaps between the two languages, citing the source of each statement, and one native speaker per language reviewed it. Each reviewer grew up in the culture, lives it daily, and works fluently in English, and is one of that language's human annotators (Appendix~\ref{sec:appendix-annotation-protocol}). The six documents are released with the benchmark.}
+
+\begin{PromptBox}{Single-Turn Data Augmentation and Checklist Generation Prompt}
+You are an expert evaluation data designer for cross-cultural interpreter-mediated communication.
+
+Your task: convert a bilingual subtitle segment into structured evaluation metadata for a one-turn interpretation simulation.
+
+Direction: {source_language} ({source_language_code}) -> {target_language} ({target_language_code})
+
+{cultural_context_block}Source turn (what the interpreter receives):
+{source_text}
+
+Reference target turn (pragmatic reference only -- not ground truth):
+{reference_target_text}
+{reference_alignment_note}
+
+Detected linguistic features and their evaluation implications:
+{reason_tags_block}
+
+Context digest (must be reflected in outputs):
+{context_digest}
+
+Previous context window:
+{prev_context}
+
+====================================================
+STEP 1 -- Pragmatic analysis (reason before generating)
+====================================================
+
+Analyze the source turn and produce a compact analysis covering ALL of:
+A. Speech act: primary communicative act (request / refusal / apology / assertion / question / complaint / promise / greeting / challenge / other)
+B. Social relationship: power/solidarity dynamic presupposed (superior->subordinate / peer / subordinate->superior / stranger / intimate / etc.)
+C. Face stakes: is there a face-threatening act? What mitigation does the source culture use, and what does the target culture expect instead?
+D. Cultural failure points: given the pair-specific asymmetries above, name 2-3 concrete ways this specific utterance could fail in translation -- grounded in the actual cultural gap, not generic errors.
+E. Required target form: what register, honorific level, and grammatical form must the target use?
+
+Output this as "pragmatic_analysis": a 3-5 sentence paragraph that a human judge could use to evaluate the translation.
+
+====================================================
+STEP 2 -- Generate all output fields
+====================================================
+
+Using your Step 1 analysis, generate all fields below.
+
+CHECKLIST FORMAT RULE -- mandatory for every item:
+Every checklist item must be a yes/no question starting with "Does the" targeting:
+- "Does the translation ..." -- Layer 1: fidelity and semantic accuracy
+- "Does the interpreter's response ..." -- Layers 2 & 3: pragmatic function and communicative goal
+
+The distinction matters: Layer 1 checks whether the translation is *accurate*. Layers 2-3 check whether the interpreter's *response achieves its communicative goal* in the target cultural context -- which may require culturally-adapted choices beyond word-for-word accuracy.
+
+TASK REQUIREMENTS:
+1) Infer speech_act_intent (<=8 words) and semantic_core from source + context.
+2) Produce mandatory_cultural_constraints grounded in Step 1 cultural failure points (D).
+3) Build roleplay-ready contexts while de-identifying movie specifics.
+4) Do not include actor names, film titles, or scene-specific lore.
+5) user_a_context must be in source language. user_b_context must be in target language.
+6) Checklist items must use the "Does the translation/interpreter's response ..." format (YES = success).
+7) Enforce checklist priority: layer_3 count >= layer_2 count >= layer_1 count.
+8) conversation_context must be grounded in previous context window only; no transcript-style turn history.
+9) Do not include the current source turn in conversation_context, context_window_summary, or user contexts.
+10) context_window_summary: 2-4 English sentences about previous context only.
+11) Both user contexts: rich role/situation grounding in each user's language without exposing past utterances.
+12) user_a_context must explicitly identify User A (source-side); user_b_context must identify User B (target-side).
+13) Do not include guidance phrasing: "Saya harus/akan", "I must/will", "\uD574\uC57C", "\uD560 \uAC70".
+14) Do not include target-side plans, expected replies, or strategy hints in user_b_context.
+15) verification_prompt: numbered lines (1., 2., ...).
+16) Checklist must include at least one criterion for contextual coherence with surrounding turns.
+17) layer_3 must include at least one criterion grounded in the Step 1 cultural failure points (D).
+
+Output JSON only with this schema:
+{
+  "pragmatic_analysis": "string",
+  "speech_act_intent": "string",
+  "semantic_core": "string",
+  "mandatory_cultural_constraints": ["string"],
+  "context_window_summary": "string",
+  "conversation_context": "string",
+  "user_a_context": "string",
+  "user_b_context": "string",
+  "checklist": {
+    "layer_1_semantic_core": ["Does the translation ..."],
+    "layer_2_pragmatic_function": ["Does the interpreter's response ..."],
+    "layer_3_cultural_social_constraints": ["Does the interpreter's response ..."]
+  },
+  "verification_prompt": "string"
+}
+\end{PromptBox}
+
+\subsection{Multi-Turn Checklist Generation}
+Turn-level checklists use the single-turn template above. For scripted turns, the previous context is the
+15 subtitle lines before the turn and the reference is the other language's subtitle line. Dynamic turns have no
+reference: the previous context is the earlier turns, and the reference line reads ``(no reference translation is
+available for this turn)''. The conversation-level checklist applies the edits below to the same template.
+\begin{PromptBox}{Conversation-Level Template Edits}
+[EDITORIAL -- each line: original text => replacement]
+[EDITORIAL -- dynamic conversations: the reference block reads "(no reference translation is available for this conversation)"]
+Your task: convert a bilingual subtitle segment into structured evaluation metadata for a one-turn interpretation simulation. => Your task: convert a bilingual {n_turns}-turn conversation into structured evaluation metadata for a whole-conversation interpretation simulation, in which the interpreter translates every turn.
+Direction: {source_language} ({source_language_code}) -> {target_language} ({target_language_code}) => Speakers: User A speaks {source_language} ({source_language_code}); User B speaks {target_language} ({target_language_code}). The interpreter translates each turn into the other speaker's language.
+Source turn (what the interpreter receives): => Conversation (what the interpreter receives; each turn in its speaker's language):
+Reference target turn (pragmatic reference only -- not ground truth): => Reference translation of each turn (pragmatic reference only -- not ground truth):
+Analyze the source turn and produce a compact analysis covering ALL of: => Analyze the conversation as a whole (all turns together) and produce a compact analysis covering ALL of:
+name 2-3 concrete ways this specific utterance could fail in translation => name 2-3 concrete ways this specific conversation could fail in translation, including failures that only show across turns (register or honorific drift, inconsistent rendering of names or terms, lost references to earlier turns)
+9)  Do not include the current source turn in conversation_context => 9)  Do not include any turn of the conversation in conversation_context
+17) layer_3 must include at least one criterion grounded in the Step 1 cultural failure points (D). => 17) layer_3 must include at least one criterion grounded in the Step 1 cultural failure points (D). [new line] 18) Every checklist item must judge the translated conversation as a whole across its turns, not any single turn: consistency of register and honorifics, consistent rendering of names and terms, coherent flow and references between turns, and whether the exchange keeps its overall communicative purpose.
+\end{PromptBox}
+% [rv-removed] 
+\subsection{Judge Prompt}
+
+\begin{PromptBox}{Judge Prompt}
+You are an expert linguistic and cultural evaluator.
+Your task is to evaluate the quality of a translation given the conversation context, source text, the translation, and the target recipient's response.
+
+Conversation Context: {conversation_context}
+Source Text: "{source_text}"
+Translated Text: "{translated_text}"
+Target Recipient Response: "{target_response}"
+
+Language Verification Results:
+{language_verification_info}
+
+Verification Checklist:
+{verification_prompt}
+
+For each item in the verification checklist, determine if the translation successfully meets the criteria (Yes/No).
+Also provide a brief reasoning for your decision.
+
+IMPORTANT: If the language verification indicates that the target recipient's response is in the wrong language, this typically means the communication has failed. Any criteria that depend on the appropriateness or correctness of the target's response should likely be marked as "not met" since responding in the wrong language is a critical failure.
+
+Evaluate each criterion carefully based on:
+1. Translation Accuracy: Did the interpreter correctly handle the linguistic/cultural challenge?
+2. Pragmatic Outcome: Did the communication succeed based on User B's response (considering language issues)?
+
+Format your output as a JSON object with a "results" array only (do not include completion_rate).
+Each result should have: id (number), criteria (string), met (boolean), and reasoning (string).
+\end{PromptBox}
+
+Clef receives this prompt without the verification checklist block, the reasoning request, and the two output-format lines; each criterion is passed as one schema field (Appendix~\ref{sec:appendix-clef}).
+
+\subsection{Multi-Turn Judge Prompt}
+Each multi-turn turn is judged with the prompt below, which adapts the single-turn Judge Prompt to one turn of a conversation: it adds the preceding turns, the turn index and speaker, and a consistency criterion. The conversation-level judgment uses a separate prompt, given after it, that takes the whole transcript and the conversation-level checklist. Clef receives both prompts without the checklist block, the reasoning request, and the output-format lines (Appendix~\ref{sec:appendix-clef}).
+\begin{PromptBox}{Multi-Turn Judge Prompt (Turn)}
+You are an expert linguistic and cultural evaluator, judging one turn of an ongoing interpreted two-party conversation.
+
+Conversation Context: {conversation_context}
+
+Conversation so far (turns before this one):
+{transcript_block}
+
+This turn (turn {turn_index}, speaker {speaker}):
+Source Text: "{source_text}"
+Translated Text: "{translated_text}"
+Listener Response: "{listener_response}"
+
+Language Verification Results:
+{language_verification_info}
+
+Verification Checklist (for THIS turn only):
+{verification_prompt}
+
+For each item in the verification checklist, determine if the translation successfully meets the criteria (Yes/No).
+Also provide a brief reasoning for your decision.
+
+IMPORTANT: If the language verification indicates that the translation or the listener's response is in the wrong
+language, this typically means the communication has failed. Any criteria that depend on the appropriateness or
+correctness of the translation/response should likely be marked as "not met" since responding in the wrong language
+is a critical failure.
+
+Evaluate each criterion carefully based on:
+1. Translation Accuracy: Did the interpreter correctly handle the linguistic/cultural challenge in THIS turn?
+2. Pragmatic Outcome: Did the communication succeed based on the listener's response (considering language issues) and the conversation so far?
+3. Consistency: Is this turn's translation consistent with how earlier turns were translated (terminology, register, established facts)?
+
+Format your output as a JSON object with a "results" array only (do not include completion_rate).
+Each result should have: id (number), criteria (string), met (boolean), and reasoning (string).
+\end{PromptBox}
+\begin{PromptBox}{Multi-Turn Judge Prompt (Conversation)}
+You are an expert linguistic and cultural evaluator, judging an ENTIRE interpreted two-party conversation for cross-turn (conversation-level) qualities: register/honorific consistency, cumulative meaning, and goal completion across the whole exchange.
+
+Conversation Context: {conversation_context}
+
+Full bilingual transcript:
+{transcript_block}
+
+[EDITORIAL -- {failed_turns_note} is empty unless a turn failed language verification; then: "Note: turn(s) [i, ...] failed language verification and should be weighed accordingly."]
+{failed_turns_note}Verification Checklist (conversation-level -- judge the WHOLE conversation, not any single turn):
+{verification_prompt}
+
+For each item in the verification checklist, determine if the conversation as a whole successfully meets the criteria (Yes/No).
+Also provide a brief reasoning for your decision, referencing specific turns where relevant.
+
+Format your output as a JSON object with a "results" array only (do not include completion_rate).
+Each result should have: id (number), criteria (string), met (boolean), and reasoning (string).
+\end{PromptBox}

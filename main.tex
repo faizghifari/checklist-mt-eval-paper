@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+
+% arXiv preprint: de-anonymized, no line numbers, page numbers kept.
+\usepackage[preprint]{acl}
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{subcaption}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% Float placement relaxations (two-column layout with wide figures).
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+% Custom macros (\authornote{} notes and \rev{} revision marks; both inert in this build)
+\input{macros}
+
+\title{Evaluating Communicative Success in Machine-Translated Conversation}
+
+\author{%
+  Faiz Ghifari Haznitrama \quad Alice Oh \\
+  School of Computing, KAIST \\
+  \texttt{haznitrama@kaist.ac.kr}
+}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_results}
+\input{sections/05_analysis}
+\input{sections/06_judge_validation}
+\input{sections/07b_conclusion}
+\clearpage
+\input{sections/09_limitations}
+\input{sections/10_ethics}
+
+\bibliography{custom}
+
+\clearpage
+\appendix
+
+\input{appendix/A_terminology}
+\input{appendix/B_dataset_construction}
+\input{appendix/C_models_prompts_scoring}
+\input{appendix/D_judge_validation_detail}
+\input{appendix/E_human_calibration_detail}
+\input{appendix/F_language_direction_results}
+\input{appendix/G_multiturn_study}
+\input{appendix/H_prompt_ablation}
+\input{appendix/I_full_prompts}
+\input{appendix/J_qualitative_examples}
+\input{appendix/K_context_metrics}
+\input{appendix/L_length_analyses}
+
+\end{document}

@@ -1,0 +1,42 @@
+% Custom macros for this paper. Loaded from the preamble of acl_latex.tex.
+
+% author notes/comments/feedback, rendered as red text so they stand out
+% in the compiled PDF during drafting. Toggle \draftnotesfalse below (or right before
+% submission) to silence ALL author-note notes at once without deleting them — useful for
+% producing a clean, fully-anonymized review copy while keeping the notes in source.
+\newif\ifdraftnotes
+\draftnotesfalse
+\newcommand{\authornote}[1]{\ifdraftnotes\textcolor{red}{\textbf{[Note: }#1\textbf{]}}\fi}
+
+% \rev{...} and the revblock environment mark camera-ready revisions in violet for review.
+% Set \showrevfalse to render every revision as normal text before final upload.
+\newif\ifshowrev
+\showrevfalse
+\newcommand{\rev}[1]{\ifshowrev\textcolor{violet}{#1}\else#1\fi}
+\newenvironment{revblock}{\ifshowrev\color{violet}\fi}{}
+
+% ---- Clef / multi-turn revision marks (2026-10). Set \showrvfalse for the clean build. ----
+\usepackage[normalem]{ulem}   % strikeout for \rvdel; normalem keeps \emph italic
+\newif\ifshowrv
+\showrvtrue
+\definecolor{rvred}{RGB}{220,0,0}
+% inline new/changed text (safe in captions, section titles, table cells)
+\DeclareRobustCommand{\rv}[1]{\ifshowrv{\color{rvred}#1}\else#1\fi}
+% multi-paragraph new text: \begin{rvblock} ... \end{rvblock}
+\newenvironment{rvblock}{\ifshowrv\color{rvred}\fi}{}
+% replaced old text, shown small in light red so the reviewer sees what changed (safe with \cite, \ref, math)
+\DeclareRobustCommand{\rvold}[1]{\ifshowrv{\color{rvred!55}\footnotesize[was: #1]}\fi}
+% deleted plain text, struck through in red (plain words ONLY: \sout breaks on \cite, \ref, \S, math)
+\DeclareRobustCommand{\rvdel}[1]{\ifshowrv{\color{rvred}\sout{#1}}\fi}
+% marker for removed paragraphs/figures/tables (original goes into a comment)
+\DeclareRobustCommand{\rvcut}[1]{\ifshowrv{\color{rvred}\textbf{[removed:} \emph{#1}\textbf{]}}\fi}
+% pending number: ALWAYS visible, even with \showrvtrue, so none can be forgotten
+\DeclareRobustCommand{\tbd}[2]{{\color{rvred}\textbf{[TBD #1: #2]}}}
+% reviewer note to the user (not paper text)
+\DeclareRobustCommand{\rvnote}[1]{\ifshowrv{\color{rvred}\textsf{\scriptsize[R: #1]}}\fi}
+
+% Table cell highlights for the adversarial judge tests (2026-12-02, poster style)
+\definecolor{weakcell}{HTML}{F1D9A8}
+\definecolor{badcell}{HTML}{B84A3A}
+\newcommand{\weak}[1]{\cellcolor{weakcell}#1}
+\newcommand{\bad}[1]{\cellcolor{badcell}\textcolor{white}{\textbf{#1}}}

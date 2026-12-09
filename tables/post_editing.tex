@@ -1,0 +1,21 @@
+\begin{table}[t]
+  \centering
+  \caption{\rv{Pass rate (\%) of LLM post-editing with Gemini 3.1 Flash Lite on the random subset of 1,200 scenarios. As is: the unedited translation. Edit: the post-editor receives the source and the translation. +\,Ctx adds the conversation context, and +\,Notes adds the context and the cultural notes.} \tbd{subset v2}{all values pending approval}}
+  \label{tab:post-editing}
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+    \toprule
+    \textbf{\rv{Input}} & \textbf{\rv{As is}} & \textbf{\rv{Edit}} & \textbf{\rv{+ Ctx}} & \textbf{\rv{+ Notes}} \\
+    \midrule
+    \rv{SeamlessM4T v2} & \rv{32.6} & \rv{68.2} & \rv{74.1} & \rv{73.6} \\
+    \rv{Tiny Aya} & \rv{50.2} & \rv{68.5} & \rv{74.6} & \rv{73.3} \\
+    \rv{NLLB-200} & \rv{53.6} & \rv{68.5} & \rv{75.1} & \rv{73.6} \\
+    \rv{Google Translate} & \rv{57.0} & \rv{68.3} & \rv{74.8} & \rv{73.2} \\
+    \rv{DeepSeek V4 Flash} & \rv{71.3} & \rv{72.5} & \rv{76.7} & \rv{74.4} \\
+    \rv{GPT-5.4 Mini, literal} & \rv{63.1} & \rv{69.2} & \rv{76.1} & \rv{74.0} \\
+    \midrule
+    \rv{Pooled} & \rv{--} & \rv{69.2} & \rv{75.2} & \rv{73.7} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

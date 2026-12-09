@@ -1,0 +1,35 @@
+% Rebuilt 2026-10-16 v10 from interpreter-agent-eval/outputs/analysis/paper_canonical_clef/g2_numbers.json (human.all):
+% the 3,477 Task B labels that map to a judged criterion; agreement in %.
+\begin{table}[htbp]
+  \centering
+  \caption{Human--judge agreement (\%) for Clef and Gemini 3.1 Pro on the 3,477 Task~B labels that map to a judged criterion. Some exported records
+  use an unrecognized layer label, so layer counts need not sum to the overall count.}
+  \label{tab:human-calibration}
+  \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    \textbf{Target lang.} & \textbf{Layer} & \textbf{$n$} & \textbf{Clef} & \textbf{Gemini} & \textbf{Annotators} \\
+    \midrule
+    Arabic & L1      & 104 & 89.4 & 88.5 & \multirow{4}{*}{2} \\
+    Arabic & L2      & 193 & 75.1 & 89.6 &  \\
+    Arabic & L3      & 308 & 72.1 & 88.3 &  \\
+    Arabic & Overall & 624 & 76.3 & 88.5 &  \\
+    \addlinespace
+    Bengali & L1      & 177 & 83.6 & 84.7 & \multirow{4}{*}{3} \\
+    Bengali & L2      & 283 & 70.3 & 69.6 &  \\
+    Bengali & L3      & 462 & 71.0 & 69.5 &  \\
+    Bengali & Overall & 946 & 73.6 & 72.6 &  \\
+    \addlinespace
+    Indonesian & L1      & 195 & 76.9 & 75.9 & \multirow{4}{*}{3} \\
+    Indonesian & L2      & 302 & 72.8 & 69.2 &  \\
+    Indonesian & L3      & 460 & 60.9 & 67.0 &  \\
+    Indonesian & Overall & 995 & 68.2 & 69.6 &  \\
+    \addlinespace
+    Korean & L1      & 171 & 77.2 & 72.5 & \multirow{4}{*}{3} \\
+    Korean & L2      & 286 & 69.9 & 72.7 &  \\
+    Korean & L3      & 421 & 70.3 & 78.9 &  \\
+    Korean & Overall & 912 & 71.8 & 75.7 &  \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table}

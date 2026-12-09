@@ -1,0 +1,33 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+\begin{rvblock}
+We introduce a framework that evaluates interpreter-mediated conversation, in single-turn and multi-turn settings, with scenario-specific checklists at three layers (semantic, pragmatic function, and cultural-social) and a validated open-weight judge.
+The framework measures what MT metrics miss. For strong LLM interpreters, its pass rates are close to orthogonal to CometKiwi, GEMBA-MQM, MQM-APE, and RATE, and metrics that also read the conversation stay just as far from it.
+Breaking communicative success into criteria is what exposes these failures, and a judge that scores the translation directly with the same context misses most of them.
+The layers show where systems fail. Pragmatic and cultural-social criteria are harder than semantic ones for every setup and carry most of the gap between frontier and efficient LLMs, and translation length explains neither the ranking nor the scores.
+As an application, the benchmark of 6,000 scenarios, 10 interpreter setups, and multi-turn dialogue shows that scenario context and cultural adaptation drive most of the LLM advantage over dedicated MT. It also shows that LLMs keep their pass rate over whole conversations while NLLB-200 and Tiny Aya drop.
+The Clef judge agrees with native-speaker annotators at least as well as they agree with each other and shows no self-preference, which keeps the benchmark reproducible at no API cost.
+\end{rvblock}
+\rvcut{previous conclusion paragraph}
+\label{endconcl}
+% ===== previous conclusion =====
+% We introduce a 3-layer checklist framework that evaluates interpreter-mediated conversation across semantic, pragmatic, and cultural-social criteria, and apply it to 10 interpreter setups over 6,000 single-turn scenarios and multi-turn dialogue in 4 languages.
+% Pragmatic and cultural-social criteria are harder than semantic ones for every setup.
+% The checklist catches failures that existing MT metrics rate highly, especially for strong LLM interpreters, and a judge given the same context without the checklist misses most of them, so the decomposition into criteria is what exposes these failures.
+% In multi-turn dialogue, conversation history raises Flash Lite's pass rate, and the LLMs keep their pass rate over whole conversations while NLLB-200 and Tiny Aya drop.
+% Scenario context and cultural adaptation drive most of the LLM advantage over dedicated MT.
+% The Clef judge agrees with native-speaker annotators at least as well as they agree with each other and shows no self-preference, which keeps the benchmark reproducible at no API cost.
+% Checklists grounded in the conversation therefore track communicative success more closely than existing MT metrics, especially for strong interpreters those metrics rate as near-perfect.
+% [2026-12-02] replaced: Communicative success therefore depends on context and on the cultural gap between languages, and interpreter evaluation needs to measure both.
+% [old 2026-12-02]
+% We introduce a 3-layer checklist-and-judge framework decomposing communicative success in
+% interpreter-mediated conversation into semantic, pragmatic, and cultural-social criteria, 
+% with an LLM checklist generator and a judge, both extensively validated. 
+% Across 10 interpreter setups and 4 languages, \rv{pragmatic and cultural-social criteria are harder than semantic ones for every setup}\rvold{every setup degrades from L1 to L3} 
+% and correlation with CometKiwi, GEMBA-MQM, MQM-APE,
+% and RATE collapses as capability rises. The open-weight Clef judge agrees with annotators within the range of human agreement, at no API cost. % [rev 2026-10-16 v4] old: In real multi-turn dialogue, LLM turn-level scores around 1.3 to 5.6 points compared to single-turn, and only Flash Lite with conversation history have higher conversation-level scores than turn-level, while NLLB and Tiny Aya score lower.
+% In real multi-turn dialogue, LLM turn-level pass rates land \rv{within $-0.6$ to $+3.6$ points of}\rvold{1.3 to 5.6 points above} single-turn. History raises Flash Lite at turn and conversation level, while NLLB-200 and Tiny Aya score lower on whole conversations than on turns.
+% Context and brief account for most of the LLM advantage over dedicated MT, 
+% and the cultural-adaptation brief adds 2.3 points on average over the specification-aware brief\rv{, which a neutral brief with context matches}. 
+% Communicative success therefore depends on context and cross-lingual cultural gaps.

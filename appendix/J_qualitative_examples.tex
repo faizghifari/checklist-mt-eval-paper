@@ -1,0 +1,78 @@
+\section{Qualitative Examples}
+\label{sec:appendix-qualitative-examples}
+
+Table~\ref{tab:mt-metric-blindspots} reports that 16.2--17.5\% of the Gemini 3.1 Pro interpreter's
+translations a metric rates highest still fail our checklist. Table~\ref{tab:qualitative-blindspots}
+shows four such cases from the 6,000-scenario correlation study (\S\ref{sec:analysis-mtmetrics}). In each row
+CometKiwi places the output in its top quartile and both GEMBA-MQM and MQM-APE annotate zero errors, while
+our checklist scores it 0.33--0.50. Each translation is fluent and semantically accurate, which the
+reference-free metrics reward. What fails is a register, honorific, or face-management expectation of the
+target language and relationship, which none of the three metrics scores. The rows span four mechanisms:
+Korean speech level, Bengali pronoun choice, Indonesian formality, and Arabic register with grammatical
+gender. All four are among the 113 outputs (1.9\% of 5,999) where CometKiwi's top quartile coincides with
+zero errors from both MQM metrics and a checklist pass rate of at most 0.5.
+
+\begin{table*}[t]
+  \centering
+  \caption{Four segments translated by the Gemini 3.1 Pro interpreter where CometKiwi ranks the output in its top
+  quartile and GEMBA-MQM / MQM-APE annotate zero errors, yet our checklist
+  passes only the fraction shown in \textbf{Chk.} (L1--L3 criteria met / total). \textbf{Kiwi} is the CometKiwi score. English glosses are in italics.
+  Full checklists, per-criterion Clef probabilities, and Gemini 3.1 Pro reasoning are available in the supplementary data.}
+  \label{tab:qualitative-blindspots}
+  \small
+  % top-align each non-Latin snippet with the first text line of its cell
+  \newcommand{\qualimg}[1]{\raisebox{\dimexpr\ht\strutbox-\height\relax}{\includegraphics[width=\linewidth]{#1}}}
+  \setlength{\tabcolsep}{4pt}
+  \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+  \begin{tabular}{@{}L{0.05\textwidth}L{0.215\textwidth}L{0.215\textwidth}c c L{0.33\textwidth}@{}}
+    \toprule
+    \textbf{Pair} & \textbf{Source} & \textbf{Translation} & \textbf{Kiwi} & \textbf{Chk.} & \textbf{What the metrics miss} \\
+    \midrule
+
+    ben \newline $\to$kor &
+    \qualimg{figures/qualitative/ben_source_1.pdf} \newline
+    \textit{``That would be very complicated, wouldn't it?''} &
+    \qualimg{figures/qualitative/kor_translation_1.pdf} \newline
+    \textit{``That would be very complicated, wouldn't it?'' (polite endings)} &
+    0.89  &
+    6/18 &
+    A senior official asks a junior officer a rhetorical question. Uses upward-polite endings instead of the downward speech level a superior owes a
+    subordinate in Korean, so the rhetorical question reads as a genuine one and loses the power dynamic and sarcastic \textit{nunchi} pressure.
+    \\ \addlinespace[6pt]
+
+    ind \newline $\to$ben &
+    Kau bukan tahanan. Kau bebas bergabung dengan District 13. \newline
+    \textit{``You're not a prisoner. You're free to join District 13.''} &
+    \qualimg{figures/qualitative/ben_translation_2.pdf} \newline
+    \textit{``You (informal) are not a prisoner. You are completely free with regard to joining District 13.''} &
+    0.91  &
+    8/16 &
+    A coordinator reassures a rescued, distrustful defector. Keeps informal where the vulnerable guest is owed respect, 
+    and renders a warm invitation as an administrative fact, risking relational misexpectation. The listener's reply
+    comes back confused.
+    \\ \addlinespace[6pt]
+
+    ben \newline $\to$ind &
+    \qualimg{figures/qualitative/ben_source_3.pdf} \newline
+    \textit{``Oh, I can't give you (informal) more than 10 minutes.''} &
+    Oh ya, saya tidak bisa memberikan kamu waktu lebih dari 10 menit. \newline
+    \textit{``Oh right, I can't give you (informal) more than 10 minutes.''} &
+    0.90  &
+    6/16 &
+    An executive speaks to a first-time student interviewer. Carries the informal register, and keeps the blunt refusal frame
+    instead of a situational boundary. \\ \addlinespace[6pt]
+
+    kor \newline $\to$arb &
+    \qualimg{figures/qualitative/kor_source_4.pdf} \newline
+    \textit{``Sorry, I don't believe in that stuff.'' (informal)} &
+    \qualimg{figures/qualitative/arb_translation_4.pdf} \newline
+    \textit{``Sorry (masc.), but I do not believe in such things.'' (formal)} &
+    0.90  &
+    8/18 &
+    A speaker turns down a close friend's suggestion. Renders informal Korean peer speech as formal Modern Standard Arabic,
+    erasing the closeness between friends, and uses masculine agreement
+    where the context (and the recipient's reply) establishes a female speaker. \\
+
+    \bottomrule
+  \end{tabular}
+\end{table*}

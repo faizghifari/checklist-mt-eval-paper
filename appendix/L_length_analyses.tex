@@ -1,0 +1,40 @@
+% [rev 2026-12-04] new appendix: length analyses. Full-grid length numbers: outputs/paper_improvements/report.md
+% section 2a/2b. Brief-gain and placebo numbers come only from
+% outputs/paper_improvements/subset_v2/analysis/ablation_report.md (2026-12-06).
+\section{\texorpdfstring{\rv{Length Analyses}}{Length Analyses}}
+\label{sec:appendix-length}
+
+\begin{table}[t]
+  \centering
+  \caption{\rv{Translation length by setup over the full grid, as the median ratio of output to reference characters, and share of outputs with a bracketed clarification.}}
+  \label{tab:length-by-setup}
+  \small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Setup} & \textbf{Median ratio} & \textbf{Bracketed} \\
+    \midrule
+    Gemini 3.1 Flash Lite & 2.57 & 98\% \\
+    Gemini 3.1 Pro        & 1.32 & 20\% \\
+    Qwen3.5 Flash         & 1.30 & 27\% \\
+    Tiny Aya              & 1.21 & 29\% \\
+    GPT-5.4 mini          & 1.14 & 3.5\% \\
+    DeepSeek V4 Pro       & 1.11 & 8\% \\
+    DeepSeek V4 Flash     & 1.11 & 5\% \\
+    Google Translate      & 1.04 & 1\% \\
+    SeamlessM4T v2        & 1.02 & 3\% \\
+    NLLB-200              & 0.95 & 5\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{rvblock}
+\subsection*{Translation Length}
+\label{sec:appendix-length-translation}
+Length is the number of non-whitespace characters of the output divided by that of the reference (Table~\ref{tab:length-by-setup}). Within scenario and setup (two-way fixed effects, standard errors clustered by scenario), one unit of log-length changes the pass rate by $-0.5$ points (SE 0.4), by $-1.7$ points on L3, and by $-4.3$ points among the LLMs. Separating the two components, non-bracket length adds $+1.9$ points per unit of log-length (SE 0.4), and a bracketed clarification subtracts 0.8 points (SE 0.3). Direct standardisation of the pass rate over pooled length-ratio quintiles leaves the ranking of the 10 setups unchanged (Kendall $\tau=1.00$), and so does restricting to outputs within $\pm25\%$ of the reference length ($\tau=1.00$), although only 3.5\% of Flash Lite's outputs fall in this band.
+
+Pairing by setup and scenario and regressing the brief contrast on the change in log-length and in bracket use, the cultural brief's gain over the neutral brief with context is \tbd{subset v2}{+3.2 [2.8, 3.7] adjusted against +2.7 raw}, and over the specification-aware brief \tbd{subset v2}{+2.6 [2.2, 3.0] against +2.1 raw}. The cultural brief lengthens outputs by about 14\% (\tbd{subset v2}{median ratio 1.27 against 1.11, with 27.0\% bracketed}), and this length slightly lowers the score. The adjusted gain therefore exceeds the raw gain.
+
+\subsection*{Length-Matched Placebo Brief}
+\label{sec:appendix-length-placebo}
+The cultural brief has 329 words and the specification-aware brief 197 words (the neutral brief with context has 32). To separate brief content from brief length, the placebo brief is the specification-aware brief followed by a 136-word block of neutral service information, which brings it to 329 words. Seven LLMs translated \rv{the random subset} under this brief and Clef judged the outputs (the parity self-test against the stored neutral-brief runs passed). The placebo scores \tbd{subset v2}{0.1 points below the specification-aware brief (95\% CI [$-0.4$, $+0.2$]) and 2.3 [1.9, 2.7] below the cultural brief}. It closes \tbd{subset v2}{$-4$\% [$-18$, 8] of the cultural brief's gain with all seven LLMs and $-7$\% [$-16$, 2] without Aya}. \rv{The placebo therefore does not recover the cultural brief's gain.} On L2 and L3 the placebo stays \tbd{subset v2}{2.0 and 3.9 points} below the cultural brief. The placebo leaves output length and bracket use unchanged (\tbd{subset v2}{median ratio 1.11 against 1.11, brackets in 4.2\% against 4.1\% of outputs}), while the cultural brief raises them to \tbd{subset v2}{1.27 and 27.0\%}.
+\end{rvblock}

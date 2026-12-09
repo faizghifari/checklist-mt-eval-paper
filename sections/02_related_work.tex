@@ -1,0 +1,60 @@
+\section{Related Work}
+\label{sec:related-work}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig-overall-arch.pdf}
+  \caption{Overview of the conversational evaluation framework, with full data-to-evaluation pipeline.}
+  \label{fig:architecture}
+\end{figure*}
+
+\paragraph{MT Metrics.}
+Reference-based metrics such as BLEU \citep{papineni-2002-bleu}, chrF
+\citep{popovic-2015-chrf}, and BERTScore \citep{zhang-2020-bertscore} measure translation
+similarity, while learned quality-estimation metrics such as COMET and CometKiwi
+\citep{rei-2020-comet,rei-2022-cometkiwi} predict human judgments without a reference. MQM
+structures human error annotation \citep{lommel-mqm} at scale \citep{freitag-2021-mqm}, and LLM
+evaluators such as GEMBA, GEMBA-MQM, MQM-APE, and RATE extend these with generated judgments or
+rubrics \citep{kocmi-2023-gemba,kocmi-2023-gembamqm,lu-2024-mqmape,tian-2026-rate}.
+\rv{Context-aware metrics also give the metric the surrounding text. Doc-COMET adds the preceding sentences to a pretrained metric \citep{vernikos-etal-2022-embarrassingly}, and Cont-COMET retrains COMET with document context, because COMET without that training loses correlation with human judgments when context is added \citep{hu-etal-2023-exploring}. For chat translation \citep{farinha-etal-2022-findings}, Context-MQM gives an LLM judge the preceding turns of both speakers, which helps on segments that depend on earlier turns \citep{agrawal-etal-2024-assessing}.}
+All \rv{of these metrics} still assess translation quality, leaving communicative success unmeasured. 
+That distinction motivates extrinsic MT evaluation \citep{moghe-2023-extrinsic} and matters
+most in speech and real-time settings, where an interpreter agent has to keep a conversation moving \citep{sperber-2020-speechtranslation}. 
+\rv{The same need holds in multi-turn conversation, which LLM evaluation now studies beyond single prompts \citep{li-2026-beyondsingleturn}.}
+% Speech-to-speech
+% systems such as SeamlessM4T \citep{seamlessm4t-2023} are built for that role but are still scored
+% with sentence-level metrics.
+We use a granular checklist as a proxy for communicative success\rv{, in single-turn and multi-turn conversation}.
+
+% [rev 2026-12-04] separate "Context-Aware MT Evaluation" paragraph merged into MT Metrics above (user feedback).
+% Removed: pombal-2025-contextaware (a translation method, not a metric) and the xCOMET sentence (cited in Appendix K).
+
+\paragraph{LLM-as-Judge Reliability and Checklist-Based Evaluation.}
+Using an LLM to grade generated text is common \citep{zheng-2023-mtbench,liu-2023-geval}, but
+documented failure modes include position and self-preference bias
+\citep{wang-2023-notfair,panickssery-2024-selfpreference}, preference for longer or more
+confidently styled responses \citep{wu-2023-styleoversubstance}, and acquiescence to surface
+wording \citep{hwang-2026-framingbias}. Mitigations include panels of diverse judges
+\citep{verga-2024-poll} and decomposing one scalar judgment into small, independently
+checkable claims. That decomposition has precedents in behavioral NLP testing
+\citep{ribeiro-2020-checklist} and factuality evaluation
+\citep{min-2023-factscore,wei-2024-safe}, and was recently shown to be among the most reliable ways
+to use an LLM as a judge \citep{cho2026askdontjudgebinary}. 
+We extend these ideas to translation evaluation while extensively validating the judge and other LLM-generated components.
+
+\paragraph{Low-Resource, Culturally-Grounded, and Non-Literal MT.}
+Resource inequality shapes NLP research
+\citep{joshi-2020-stateandfate,ranathunga-2023-survey}, motivating participatory MT
+\citep{nekoto-2020-masakhane} and multilingual benchmarks
+\citep{goyal-2022-flores101,ahuja-2023-mega}, while culturally grounded NLP shows how systems
+encode one viewpoint as a default \citep{hershcovich-2022-crosscultural,naous-2024-culturalbias}.
+Work on politeness and register control
+\citep{sennrich-2016-politeness,rao-2018-gyafc,madaan-2020-politeness,hwang-2021-honorific}
+and on idiomatic language \citep{dankers-2022-idiom,baziotis-2022-idiomeval,liu-2023-maps,wu2026literaltranslationevaluatingcultural}
+shows the difficulty of translating meaning beyond literal content, and Skopos theory gives purpose
+a central role in translational action \citep{vermeer-1989-skopos}, which specification-aware
+translation makes explicit \citep{kayano-2025-specification}. We connect these by
+measuring semantic, pragmatic, and cultural-social success from conversational context.
+
+% [rev 2026-12-04] fig:architecture moved to the start of this section so it lands at the top of page 3
+

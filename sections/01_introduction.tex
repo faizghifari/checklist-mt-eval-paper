@@ -1,0 +1,58 @@
+\section{Introduction}
+\label{sec:introduction}
+
+% [rev 2026-10-16] old first sentence: Machine translation (MT) has advanced rapidly, and conversational agents built on it now mediate live interaction between people who do not share a language, from chat and voice modes to real-time interpreting features shipping on ordinary devices.
+Two people who share no language can now hold a conversation through machine translation (MT), typing in a chat app or speaking to a phone that interprets as they talk.
+That role has long depended on human interpreters, who understand conversational context beyond words and deliver the intended communicative purpose while adapting the translation for the target user.
+This aligns with Skopos translation theory \citep{vermeer-1989-skopos}, where the purpose of a translation drives the translation process, and LLMs and dedicated MT models are now being tried in this interpreter role \citep{sperber-2020-speechtranslation,robinson-2023-chatgptmt}.
+
+However, in complex settings like conversation, where implicit aspects such as intent, tone, naturalness, and cultural appropriateness matter most, these MT models often fail.
+Existing MT metrics such as BLEU \citep{papineni-2002-bleu}, chrF \citep{popovic-2015-chrf}, model-based metrics like BERTScore \citep{zhang-2020-bertscore} and COMET/CometKiwi \citep{rei-2020-comet,rei-2022-cometkiwi}, and MQM-based metrics \citep{lommel-mqm,freitag-2021-mqm,kocmi-2023-gemba,kocmi-2023-gembamqm,lu-2024-mqmape} are not built to capture these implicit aspects in fine-grained detail.
+Figure~\ref{fig:example-translation} shows a real case from our data, where one of the most popular translation applications fails to deliver a proper translation while scoring highly on CometKiwi.
+In conversation, translation accuracy and communicative success are related but distinct, and the gap between them is where a translation model is most likely to fail \citep{moghe-2023-extrinsic}. This is more pronounced for lower-resource languages and for pairs without English, where direct translation remains underexplored.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig-example-translation.pdf}
+  \caption{Sample (ind~$\to$~kor) that MT metrics score at or near their maximum and our checklist fails.}
+  \label{fig:example-translation}
+\end{figure}
+
+This paper studies MT models in that interpreter role and builds an evaluation framework around the resulting gap.
+Each translated turn is evaluated against a scenario-specific 3-layer checklist covering semantic, pragmatic function, and cultural-social constraints, decomposing communicative success into small, checkable claims \citep{ribeiro-2020-checklist}.
+\begin{rvblock}
+A one-time, pair-specific cultural context of verifiable linguistic and cultural differences between the two languages grounds both the checklist generator and the generated scenario context, and a judge model scores each criterion. The framework covers single-turn translation and multi-turn conversation.
+We make four contributions:
+\begin{enumerate}
+  \item A framework for evaluating communicative success in single- and multi-turn interpreter-mediated conversation with scenario-specific semantic, pragmatic, and cultural-social checklists, scored by an open-weight judge (Clef 27B) that we validate with human annotation, adversarial tests, and self-preference checks (\S\ref{sec:method}, \S\ref{sec:judge-validation}).
+  \item Evidence that the framework measures what MT metrics miss. For the larger LLM interpreters, its pass rate is close to orthogonal to CometKiwi, GEMBA-MQM, MQM-APE, and RATE within each setup (Spearman $\rho\leq0.24$), and this stays true when the metrics also read the conversation (\S\ref{sec:analysis-mtmetrics}).
+  \item Evidence that the checklist criteria are what find the failures. A judge with the same context that scores the translation directly, with a yes/no answer or a 0--10 score, misses most of them. We also show where systems fail across the layers, and that translation length does not explain the scores (\S\ref{sec:analysis-holistic}--\S\ref{sec:analysis-length}).
+  \item A benchmark as one application of the framework, with 6,000 OpenSubtitles scenarios, 10 interpreter setups, 4 languages, 12 directions, and multi-turn dialogue in all 6 pairs. It shows that scenario context and cultural adaptation drive most of the LLM advantage over dedicated MT (\S\ref{sec:results}).
+\end{enumerate}
+\end{rvblock}
+\rvcut{previous contribution list and application paragraph}
+% ===== previous paragraph and contribution list =====
+% This paper studies MT models in that interpreter role and builds an evaluation framework around the resulting gap.
+% Each translated turn is evaluated against a scenario-specific 3-layer checklist covering semantic, pragmatic function, and cultural-social constraints, decomposing communicative success into small, checkable claims \citep{ribeiro-2020-checklist}.
+% % \rv{The judge is Clef 27B \citep{clef-2026}, an open-weight model that scores each criterion as a probability, which separates the judge from the Gemini 3.1 Pro checklist generator and from the Gemini interpreters it scores.} 
+% We apply the framework to 10 interpreter setups across 4 languages (Arabic, Bengali, Indonesian, Korean), 6 pairs, and 12 directions over 6{,}000 text-based scenarios built from OpenSubtitles movie and TV dialogue \citep{lison-2016-opensubtitles}, and ground the checklist generator and the generated scenario context in a one-time, pair-specific cultural context of verifiable linguistic and cultural differences between the two languages.
+% We make four contributions:
+% \begin{enumerate}
+%   \item A 3-layer checklist framework for single- and multi-turn translated conversation. For LLM interpreters it is close to orthogonal to existing MT metrics (Spearman $\rho\leq0.31$) and catches failures they miss (\S\ref{sec:analysis-mtmetrics}).
+%   \item A reusable data-to-evaluation pipeline and benchmark: 6,000 scenarios, 60,000 evaluated translations, and multi-turn dialogue in all 6 pairs.
+%   \item Validation of every LLM-generated component: simulated users, checklists (human ratings and an independent generator), and the judge (human and adversarial tests, \S\ref{sec:judge-validation}).
+%   \item Evidence that pragmatic and cultural-social criteria are harder to preserve than semantic ones for every setup, and that scenario context and cultural adaptation drive most of the LLM advantage over dedicated MT (\S\ref{sec:analysis-prompting}).
+% \end{enumerate}
+% First,  in single- and multi-turn settings, scoring individual turns and whole conversations.  in translations these metrics rate highly (\S\ref{sec:analysis-mtmetrics}).
+% Third, validation of the judge and every LLM-generated component: the simulated users (Appendix~\ref{sec:appendix-simuser-validation}), the checklists through human validation by native speakers and an independent GPT-5.4 generator, and the open-weight judge through human validation and adversarial tests (\S\ref{sec:judge-validation}).
+% Fourth, empirical findings: pragmatic and cultural-social criteria are harder than semantic ones for every setup, and scenario context and a cultural-adaptation brief account for most of the LLM advantage over dedicated MT (\S\ref{sec:analysis-prompting}).
+% [old 2026-12-02]
+% We validate the judge and all other LLM-generated components extensively, and apply the framework to 10 interpreter setups, 4 languages (Arabic, Bengali, Indonesian, Korean), 6 pairs, and 12 directions over 6{,}000 text-based scenarios built from OpenSubtitles movie and TV dialogue \citep{lison-2016-opensubtitles}.
+% We also propose a one-time, pair-specific cultural context of linguistic and cultural information, which grounds the checklist generator and the generated scenario context in verifiable differences between the two languages.
+% 
+% We make three contributions. First, a 3-layer checklist framework for evaluating translated conversation, 
+% with a validated LLM checklist generator and a decision model judge, covering single- and multi-turn scenarios,
+% and empirical results showing it captures aspects orthogonal to other MT metrics. 
+% Second, a reusable data-to-evaluation pipeline, with an augmented dataset of 6,000 conversation scenarios and 60,000 evaluated system outputs from real OpenSubtitles dialogue across 6 language pairs. 
+% Third, a pair-specific cultural context that grounds checklist and scenario generation, and a prompt ablation showing that scenario context and a cultural-adaptation brief account for most of the LLM advantage over dedicated MT.
+% although matched-input comparison shows that LLMs advantage is primarily due to the added context and structured instructions.

@@ -1,0 +1,396 @@
+\section{Models and Scoring Protocol}
+\label{sec:appendix-model-roster}
+
+% \subsection{Selection Rationale}
+
+% The roster was originally planned around 9 models, chosen to cross three axes: capability tier
+% (frontier / mid / small / dedicated-NMT floor), vendor family, and model type (general-purpose
+% LLM vs.\ multilingual-specialist LLM vs.\ dedicated NMT system with no pragmatic-reasoning
+% capacity), under a budget cap (roughly \$100 for non-Google interpreter API spend, a \$1{,}000
+% target / \$2{,}000 cap for judge spend). Two gaps in that original design were identified and
+% addressed before data collection. First, no pragmatically-blind NMT ``floor'' baseline existed
+% for contrast, addressed by adding NLLB-200. Second, the roster otherwise skewed Google-heavy at
+% the top of the capability range while Gemini also serves as the primary judge, a
+% self-preference-bias risk, addressed by planning full GPT-5.4 as a different-vendor-family
+% frontier cross-check interpreter.
+
+\subsection{Experimental Setup}
+\label{sec:appendix-experimental-setup}
+\rvnote{moved from \S\ref{sec:experimental-setup}}
+\textbf{Interpreters.} The 10 interpreter setups are Gemini 3.1 Pro and Gemini 3.1 Flash Lite
+\citep{geminiteam-2023,gemini31-modelcard}, DeepSeek V4 Pro and Flash
+\citep{deepseekv4-2026}, GPT-5.4 Mini \citep{gpt54mini-blog}, Qwen3.5 Flash
+\citep{qwen3-2025}, Tiny Aya \citep{salamanca2026tinyayabridgingscale}, Google Translate
+\citep{johnson-2017-googlenmt}, NLLB-200 3.3B \citep{nllb-2022}, and SeamlessM4T v2 Large
+\citep{seamlessm4t-2023}, covering LLM and dedicated MT models and both closed and
+open-source setups. By default the interpreter uses a cultural-adaptation brief, which asks for a natural,
+culturally adapted translation of the speaker's intent and includes the scenario context
+(Appendix~\ref{sec:appendix-prompts}), except for the dedicated MT models, which receive only the source text and language pair.
+
+\textbf{Simulated Users and Judges.} Simulated users respond with one locally served model per
+target language, namely Qwen SEA-LION v4 8B VL \citep{qwen3vl-2025,sealion-v4-modelcard} for Indonesian,
+EXAONE 3.5 7.8B Instruct \citep{research-2024-exaone35} for Korean, Command R7B Arabic
+\citep{cohere-2025-commandr7barabic} for Arabic, and TigerLLM 9B Instruct
+\citep{raihan-2025-tigerllm} for Bengali.
+The judge is Clef 27B \citep{clef-2026}, a decision model that returns a probability for each yes/no criterion. It runs zero-shot in 4-bit precision on local GPUs, with one call per scenario covering the whole checklist.
+Gemini 3.1 Pro, GPT-5.4, and DeepSeek V4 Pro serve as comparison judges (\S\ref{sec:judge-validation}).
+Each setup produced one output per scenario.
+Confidence intervals use 10,000 paired bootstrap resamples of scenarios, stratified by direction.
+
+\textbf{Data.} The single-turn study uses 6,000 directed scenarios, with checklists averaging 16.1
+criteria per scenario (range 7--34) on all 10 setups.
+Scripted multi-turn uses 600 real six-turn OpenSubtitles dialogues, 100 per pair, with
+speaker turns aligned across the subtitles of the two languages (Appendix~\ref{sec:appendix-multiturn-pilot}).
+It covers
+5 interpreter setups (Gemini 3.1 Flash Lite with and without history, Qwen3.5 Flash, NLLB-200,
+Tiny Aya) over 3,000 setup-conversations. Dynamic mode covers 2 interpreters (Gemini 3.1 Flash Lite and
+Qwen3.5 Flash), guided and free, over 1,000 conversations. Turn-level checklists average
+8.5 L1--L3 criteria per scripted turn (range 5--17) and 10.4 per dynamic turn (range 6--22), and conversation-level
+checklists 9.2 (range 6--18).
+
+\subsection{Interpreter, Generator, and Judge Access}
+Table~\ref{tab:model-access} lists the access name and settings of every model. API models otherwise use their provider-default generation settings, and all were accessible during the evaluation and paper submission window.
+
+\begin{table*}[t]
+  \centering
+  \small
+  \caption{Models by access method, with thinking effort for API models and decoding for local ones.}
+  \label{tab:model-access}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
+  \toprule
+  \textbf{Model} & \textbf{Access name} & \textbf{Effort/decoding} & \textbf{Role} \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Google AI Studio}} \\
+  Gemini 3.1 Pro & \texttt{gemini-3.1-pro-preview} & Low & Interpreter, comparison judge \\
+   &  & High & Checklist generator \\
+  Gemini 3.1 Flash Lite & \texttt{gemini-3.1-flash-lite-preview} & Minimal & Interpreter \\
+   &  & Low & Filtering multi-turn windows \\
+  Gemini 3.8 Flash & \texttt{gemini-3.8-flash} & Low & Speaker labels of real dialogue \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{OpenAI API}} \\
+  GPT-5.4 & \texttt{gpt-5.4-2026-03-05} & High & Comparison judge \\
+   &  &  & Fallback multi-turn generator \\
+  GPT-5.4 Mini & \texttt{gpt-5.4-mini-2026-03-17} & Minimal & Interpreter \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{OpenRouter}} \\
+  DeepSeek V4 Pro & \texttt{deepseek/deepseek-v4-pro} & Minimal & Interpreter \\
+  DeepSeek V4 Flash & \texttt{deepseek/deepseek-v4-flash} & Minimal & Interpreter \\
+  Qwen3.5 Flash & \texttt{qwen/qwen3.5-flash-02-23} & Minimal & Interpreter \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Local, Transformers fp16}} \\
+  Tiny Aya & \texttt{CohereLabs/tiny-aya-global} & Greedy, 256 tokens & Interpreter \\
+  NLLB-200 3.3B & \texttt{facebook/nllb-200-3.3B} & Beam 4, 512 tokens & Interpreter \\
+  SeamlessM4T v2 Large & \texttt{facebook/seamless-m4t-v2-large} & Beam 4, 512 tokens & Interpreter \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Local, 4-bit (bitsandbytes), four RTX 2080 Ti 11\,GB}} \\
+  Clef 27B \citep{clef-2026} & \texttt{Cloudflare/clef} & Zero-shot & Judge, one call per scenario \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Google Cloud API}} \\
+  Google Translate & -- & -- & Interpreter \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Simulated users, local, llama.cpp, 4-bit (\texttt{Q4\_K\_M}), one RTX 4060 Ti 16\,GB}} \\
+  Qwen SEA-LION v4 8B VL & \texttt{qwen-sea-lion-v4-8b-vl} & Default, 32K context & Indonesian user \\
+  EXAONE 3.5 7.8B & \texttt{exaone-3.5-7.8b-instruct} & Default, 16K context & Korean user \\
+  Command R7B Arabic & \texttt{c4ai-command-r7b-arabic-02-2025} & Default, 16K context & Arabic user \\
+  TigerLLM 9B & \texttt{tigerllm-9b-it} & Default, 16K context & Bengali user \\
+  \bottomrule
+  \end{tabular*}
+\end{table*}
+
+% [old 2026-12-02 C.1 lists]
+% \subsection{Interpreter, Generator, and Judge Access}
+% 
+% Below we list the canonical access names used when calling a model, grouped by access
+% method. All models listed here were verified accessible during the evaluation and paper
+% submission window.
+% 
+% \textbf{Google AI Studio}
+% \begin{itemize}
+%   \small
+%   \item Gemini 3.1 Pro: \texttt{gemini-3.1-pro-\allowbreak preview} -- thinking effort: low
+%     as an interpreter and as the single- and multi-turn comparison judge, high as the checklist generator
+%   \item Gemini 3.1 Flash Lite: \texttt{gemini-3.1-flash-\allowbreak lite-preview} -- thinking
+%     effort: minimal; low when filtering candidate multi-turn windows
+%   \item Gemini 3.8 Flash: \texttt{gemini-3.8-flash} -- thinking effort: low, speaker labeling of real multi-turn dialogue
+% \end{itemize}
+% \textbf{OpenAI API}
+% \begin{itemize}
+%   \small
+%   \item GPT-5.4: \texttt{gpt-5.4-2026-03-05} -- reasoning effort: high; comparison judge and fallback multi-turn checklist generator
+%   \item GPT-5.4 Mini: \texttt{gpt-5.4-mini-\allowbreak 2026-03-17} -- reasoning effort: minimal
+% \end{itemize}
+% \textbf{OpenRouter}
+% \begin{itemize}
+%   \small
+%   \item DeepSeek V4 Pro: \texttt{deepseek/\allowbreak deepseek-v4-pro} -- reasoning effort:
+%     minimal
+%   \item DeepSeek V4 Flash: \texttt{deepseek/\allowbreak deepseek-v4-flash} -- reasoning effort:
+%     minimal
+%   \item Qwen3.5 Flash: \texttt{qwen/\allowbreak qwen3.5-flash-\allowbreak 02-23} -- reasoning
+%     effort: minimal
+% \end{itemize}
+% Unless otherwise specified, API models use their provider-default generation settings.
+% 
+% \textbf{Local (Transformers, fp16, CUDA)}
+% \begin{itemize}
+%   \small
+%   \item Tiny Aya: \texttt{CohereLabs/\allowbreak tiny-aya-global} -- greedy decoding, max 256 new
+%     tokens
+%   \item NLLB-200 3.3B: \texttt{facebook/\allowbreak nllb-200-3.3B} -- beam search $k{=}4$, max
+%     512 new tokens
+%   \item SeamlessM4T v2 Large: \texttt{facebook/\allowbreak seamless-m4t-v2-large} -- beam
+%     search $k{=}4$, max 512 new tokens
+% \end{itemize}
+% \textbf{Local judge}
+% \begin{itemize}
+%   \small
+%   \item Clef 27B \citep{clef-2026}: \texttt{Cloudflare/\allowbreak clef} -- zero-shot, 4-bit (bitsandbytes), layers split across four RTX 2080 Ti 11\,GB GPUs, one call per scenario with the whole checklist
+% \end{itemize}
+% \textbf{Google Cloud API}
+% \begin{itemize}
+%   \item Google Translate
+% \end{itemize}
+% \normalsize
+% 
+% % Results compare these complete setups, including their interface and prompting, rather than
+% % architecture alone. The shipped roster diverges from the original plan in four ways, reported
+% % plainly rather than silently reframed: (1) ``DeepSeek V4,'' one planned line item, shipped as
+% % \emph{two} evaluated models, DeepSeek V4 Pro and DeepSeek V4 Flash; (2) GPT-5.4 Mini shipped, but
+% % \textbf{full GPT-5.4 was never shipped as an evaluated interpreter} -- it appears only as a
+% % secondary post-hoc judge (\S\ref{sec:appendix-judge-validation-detail}), which weakens the
+% % self-preference cross-check the original design intended, since that check now uses Grok and
+% % DeepSeek V4 Pro as neutral judges instead; (3) Google Translate and SeamlessM4T v2 Large were
+% % added as production-system and dedicated-multimodal-MT baselines, neither in the original plan;
+% % (4) a planned Southeast-Asian regional specialist model was never shipped.
+
+\subsection{Clef Judge}
+\label{sec:appendix-clef}
+Clef receives the Judge Prompt of Appendix~\ref{sec:appendix-prompts} with three parts removed: the
+verification checklist block, the request for a reasoning, and the JSON output instructions. Each checklist
+criterion becomes one boolean field of Clef's output schema, and Clef returns $P_c$ for each field in one
+call per scenario. The threshold is $\tau=0.5$, the standard decision threshold for a probability,
+with no tuning on our data.
+% [rev 2026-10-16 v3] old: 61 records have no Clef judgment (58 without a translation, 3 without criteria) and keep their zero-scored placeholders.
+% \rv{27 records have no usable translation (23 Google Translate outputs for Bengali$\to$Arabic, 3 empty NLLB-200 outputs, and one Gemini 3.1 Pro translation request that returned nothing) and fail every criterion. An output filter for mojibake had set aside 34 SeamlessM4T v2 and Tiny Aya outputs written in English or in the source language, and we score them as translations, so the language check fails them.} 
+For 26 records whose inputs exceeded the judge's GPU memory, we cut the simulated user's response to its first 2,000 characters, and the translation is kept in full. Three Qwen3.5 Flash outputs that returned their reasoning in place of a translation are cut to their first 300 characters.
+
+\subsection{Simulated Users}
+\label{sec:appendix-user-simulators}
+
+Each target language has its own locally served simulated-user model (Table~\ref{tab:model-access}), run with its default generation parameters. The model is prompted to reply in the target language and to reject any translation not in its language. The translated utterance is the user message and the simulated-user context is the system message. An overlong single-turn context is retried once after truncation to approximately 200 characters.
+% [old 2026-12-02 C.3]
+% Target-language simulated users are locally served through llama.cpp, one
+% model per language. All models use the 4-bit quantized version \texttt{Q4\_K\_M}, and ran on
+% a single NVIDIA RTX 4060 Ti GPU with 16GB of VRAM. The simulated-user model is prompted to reply in the target language, and reject any translation not in its language.
+% The translated utterance is the user message and simulated-user context is the
+% system message. An overlong single-turn context is retried once after truncation to approximately
+% 200 characters.
+% 
+% \textbf{Local (llama.cpp, OpenAI-compatible)}
+% \begin{itemize}
+%   \small
+%   \item Indonesian: \texttt{qwen-sea-\allowbreak lion-v4-8b-vl} -- context length: 32,768 tokens, default
+%   \item Korean: \texttt{exaone-3.5-\allowbreak 7.8b-instruct} -- context length: 16,384 tokens, default
+%   \item Arabic: \texttt{c4ai-command-\allowbreak r7b-arabic-02-2025} -- context length: 16,384 tokens, default
+%   \item Bengali: \texttt{tigerllm-9b-it} -- context length: 16,384 tokens, default
+% \end{itemize}
+% 
+% ``default'' means the model's default generation parameters.
+
+% [2026-12-02] Table tab:generator-layers (C.5) defined here so it floats to the top of page 16
+\begin{table*}[t]
+  \centering
+  \caption{Criteria per scenario and pooled pass rates (\%) by layer. $\tau$ is Kendall's rank correlation of the 10 setups with the row above it.}
+  \label{tab:generator-layers}
+  \small
+  \begin{tabular}{@{}llccccccc@{}}
+    \toprule
+    & & \multicolumn{3}{c}{\textbf{Criteria per scenario}} & \multicolumn{3}{c}{\textbf{Pass rate (\%)}} & \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+    \textbf{Checklists} & \textbf{Judge} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{$\tau$} \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textit{Without failure-point grounding}} \\
+    Gemini 3.1 Pro, production prompt & Clef & 2.1 & 3.1 & 3.8 & 91.0 & 68.2 & 57.5 & -- \\
+    Gemini 3.1 Pro, no failure-point grounding & Clef & 2.2 & 3.1 & 3.9 & 90.7 & 67.1 & 58.1 & 1.000 \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textit{Independent generator}} \\
+    Gemini 3.1 Pro & Clef & 2.9 & 6.3 & 7.6 & 83.9 & 48.5 & 33.0 & -- \\
+    GPT-5.4 & Clef & 4.2 & 5.0 & 6.0 & 81.7 & 64.0 & 65.0 & 0.867 \\
+    Gemini 3.1 Pro & Gemini 3.1 Pro & 2.9 & 6.3 & 7.6 & 79.8 & 53.3 & 37.5 & -- \\
+    GPT-5.4 & Gemini 3.1 Pro & 4.2 & 5.0 & 6.0 & 81.3 & 70.7 & 69.8 & 0.911 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{User Simulation Validation}
+\label{sec:appendix-simuser-validation}
+
+We check the 60,000 single-turn simulated-user replies of the 10 setups. The refusal scan uses the final dataset, and the language and context checks use the replies from before the safety filter and the Bengali repair (Appendix~\ref{sec:appendix-bengali-repair}).
+
+\textbf{Model choice.} Each simulated-user model is a monolingual or regional specialist. The simulated user only reads target-language text and \rv{replies in that language. It needs no cross-lingual ability, and a specialist} does not leak source-language text into a reply meant to come from a native speaker.
+
+\textbf{Language fidelity.} GlotLID \citep{glotlid-2023}, with the same accepted dialect codes as \S\ref{sec:method-judge}, flags at most 3.7\% of Arabic, Bengali, and Korean replies in every setup. It flags 7.6--12.9\% of Indonesian replies because casual register falls just under the 0.9 confidence cutoff, although GlotLID still labels them Indonesian.
+
+\textbf{Safety refusals.} A multilingual keyword scan finds replies that break character with a safety refusal (``my programming forbids...''), from 1.1--2.6\% of Indonesian turns to 6.1--11.9\% of Bengali turns across setups. Excluding these turns raises each setup's pass rate by 0.15 to 0.27 points and Bengali's by 0.\rv{95 points, which is too small for the refusals to bias the pass rates.}
+
+\textbf{Context adherence.} The LaBSE similarity between each reply and its own conversation context exceeds a shuffled-context baseline in all 40 setup--language groups, by 0.14 to 0.21. Few replies are generic (0.5--8\%), and only SeamlessM4T v2 produces near-duplicate replies (1--1.5\%), which follow from its weaker translations. The simulated users therefore respond to their own context.
+% [old 2026-12-02 C.4]
+% Since the user is simulated, we validate this design against all 60,000 single-turn
+% \texttt{user\_b\_response} records across the 10 interpreter setups before the post-hoc safety
+% filter.
+% 
+% \textbf{Model choice.} Each of the four simulated-user models above is a monolingual or regional
+% specialist, and this is deliberate. User B only ever receives
+% already-translated target-language text and replies in that same language, never sees the source
+% text, and never translates, so cross-lingual capability is not part of the role. A genuine
+% specialist is also structurally immune to the source-language leakage a broad multilingual
+% generalist could otherwise introduce into an ostensibly native-speaker reply.
+% 
+% \textbf{Language fidelity.} Running GlotLID \citep{glotlid-2023} on these responses, reusing
+% the same dialect/variety acceptance tables as \S\ref{sec:method-judge}, finds a genuine failure
+% rate at or near 0\% for Arabic, Bengali, and Korean (all $\leq$3.7\% across the 10 interpreter
+% setups). Indonesian's higher apparent 7.6--12.9\% flagged rate is a GlotLID confidence-threshold
+% artifact on casual/slang register, correctly identified as \texttt{ind\_Latn} but just under the
+% 0.9 confidence cutoff, so it does not reflect a real language failure.
+% 
+% \textbf{Safety-refusal character breaks (open).} A heuristic multilingual keyword scan for
+% in-character refusals (``I'm sorry, I cannot...'' and translated equivalents) on the 60,000 records of the final dataset flags
+% 1.1--2.6\% of Indonesian turns, 3.1--6.1\% of Korean, 4.5--6.9\% of Arabic, and 6.1--11.9\% of Bengali
+% (ranges across the 10 interpreter setups).
+% Spot-checking confirms these are genuine in-character breaks (``my programming forbids...'', ``I
+% cannot discuss illegal activity...'').
+% % rather than persona-consistent replies to the scene --
+% % inherited safety-tuning behavior orthogonal to the monolingual-specialist design choice, and the
+% % one substantive representativeness gap this validation surfaces. 
+% Recomputing the pass
+% rate with refusal-flagged turns excluded leaves every setup's pass rate effectively unchanged. 
+% The pooled shift is $+0.30$ points, and the largest per-language shift, for Bengali, the
+% worst-affected language, is $+0.95$ points. Per setup, every shift falls between $+0.15$ and $+0.27$ points, all in the same direction. The character breaks are a genuine representativeness
+% gap, but they do not measurably bias the pass rates.
+% 
+% \textbf{Context-adherence check.} An embedding check using LaBSE compares each response's cosine 
+% similarity to its own conversation context against a shuffled-null baseline, per
+% (model, target-language) group. The matched-minus-null gap is positive in all 40 groups ($+0.14$ to
+% $+0.21$), with a low generic-response flag rate (0.5--8\%) and near-zero semantic
+% near-duplicate/template collapse (0\% in 38 of 40 groups, with only \texttt{seamless-m4t-v2-large}, the
+% weakest setup in the roster, showing any, at 1--1.5\%, plausibly downstream of its own
+% weaker translations). This supports the simulated users being genuinely persona-conditioned.
+
+% Together, these checks support treating the simulated recipients as reasonably representative of a
+% native-speaker interlocutor for this evaluation's purpose, with the refusal-rate gap standing as a
+% disclosed, unresolved limitation (\S\ref{sec:limitations}).
+
+
+\subsection{Scoring Details}
+\label{sec:appendix-scoring-details}
+
+\paragraph{Failure handling.}
+All setups keep the same 6,000-scenario denominator. 5 records have no usable translation (3 empty NLLB-200 outputs, and one Gemini 3.1 Pro and one SeamlessM4T v2 translation request that returned nothing) and fail every criterion with a pass rate of 0. No record is dropped.
+
+\paragraph{Criteria-weighting sensitivity.}
+\label{sec:appendix-criteria-weighting}
+The pass rate (\S\ref{sec:method-judge}) counts every criterion equally. Because all setups are judged against the same checklist, we can also weight each criterion by how often the 10 setups fail it, or reweight by layer, by the Meaningfulness of its function (Appendix~\ref{sec:appendix-checklist-meaningfulness}), or by function. \rv{These scores use the criteria before LaBSE deduplication, and the equal-weight values therefore differ slightly} from Figure~\ref{fig:central-results}. Weighting by difficulty lowers all pass rates, since hard criteria count more, and only swaps Gemini 3.1 Flash Lite and DeepSeek V4 Pro, which stay within 2.2 points of each other. The other weightings keep the ranking of the 10 setups.
+
+\paragraph{Generator without failure-point grounding.}
+\label{sec:appendix-layer-ablation}
+L3 is the only layer tied to a specific prompt requirement. Before writing criteria, the generator names two or three concrete ways the utterance could fail in translation because of the cultural gap between the two languages, its cultural failure points, and must ground at least one L3 criterion in them (Appendix~\ref{sec:appendix-prompts}). To check whether this requirement is what makes L3 hard, Gemini 3.1 Pro regenerated the checklists of 600 random scenarios (50 per direction) once with the production prompt and once without any reference to failure points. Clef judged all 10 setups against both versions on the 593 scenarios with valid checklists under both prompts. Removing the grounding barely changes the checklists or the pass rates (Table~\ref{tab:generator-layers}). L1 > L2 > L3 still holds for every setup, the ranking stays the same, and the gap between L1 and L3 changes by only $-0.8$ points (95\% CI $[-2.7, +1.1]$). The low L3 pass rates therefore come from the cultural-social criteria themselves.
+
+
+\paragraph{Layers under an independent generator.}
+\label{sec:appendix-generator-layers}
+On the difficult scenarios of the generator test (\S\ref{sec:judge-validation-shared}) that have criteria in all three layers (465 under Clef and 462 under Gemini 3.1 Pro), we compare layer pass rates between the two checklist sets. With checklists written by GPT-5.4, L2 and L3 still stay below L1 for all 10 setups under both judges, but L2 and L3 become level (Table~\ref{tab:generator-layers}). GPT-5.4 writes fewer L3 criteria and phrases most of them as something to avoid (80\% against 53\% for Gemini 3.1 Pro), and its L3 criteria pass more often even when phrased positively (57.6\% against 30.1\% under Clef). How hard the cultural-social layer looks therefore depends on how strictly the generator writes it, while the gap between L1 and the two higher layers holds for both generators.
+
+The two checklist sets give almost the same setup pass rates (Pearson $r=0.96$ under both judges), and all three rank changes under Clef involve Gemini 3.1 Flash Lite, which falls from 3rd to 6th. The cultural-adaptation brief asks for clarifications in brackets (Appendix~\ref{sec:appendix-prompts}). Flash Lite adds them to 99\% of its translations, against 4--32\% for the other LLMs, and GPT-5.4 \rv{writes more criteria against added content, and Flash Lite passes only 48\%} of these criteria while the other LLMs pass 82--92\%.
+
+% [old 2026-12-02, three paragraphs replaced by text + tab:weighting + tab:generator-layers]
+% \paragraph{Criteria-weighting sensitivity.}
+% \label{sec:appendix-criteria-weighting}
+% 
+% The canonical statistic (\S\ref{sec:method-judge}) treats every criterion in $C_s$ as equally
+% important. Since every setup is judged against the identical checklist for a given scenario, we
+% can instead pool each criterion's verdict across all 10 setups to get an empirical difficulty
+% score, then recompute each setup's headline number as a difficulty-weighted mean
+% of $C_s$. These scores use the criteria before LaBSE deduplication, so the flat values differ slightly from Figure~\ref{fig:central-results}. Absolute pass rates drop substantially under weighting, since hard criteria now count for
+% more (e.g.\ Gemini 3.1 Pro 79.54\% to 61.97\%, Tiny Aya 46.80\% to 22.00\%), but the 10-setup ranking changes in one place, where Gemini 3.1 Flash Lite moves above DeepSeek V4 Pro (52.63 against 50.45 weighted, 71.93 against 72.57 flat). Weighting the three layers equally, weighting each criterion by its function's human Meaningfulness, keeping only functions rated 4 or higher, or averaging over functions leaves the 10-setup ranking unchanged (Kendall $\tau=1$ against the flat pass rate on the same criteria).
+% % [rv-removed] but the 10-system ranking is
+% % [rv-removed] identical position for position \rvnote{X3: confirm} under both statistics, including the close Gemini 3.1 Flash Lite
+% % [rv-removed] and Qwen3.5 Flash pair the main text calls statistically indistinguishable (\rvold{76.67} \tbd{X3}{} vs.\ \rvold{76.40} \tbd{X3}{} flat,
+% % [rv-removed] \rvold{66.66} \tbd{X3}{} vs.\ \rvold{66.01} \tbd{X3}{} weighted).
+% % The unweighted mean is therefore not neutral with respect to absolute
+% % score, but it does not appear to bias the paper's comparative ranking claim.
+% 
+% \paragraph{\rv{Generator without failure-point grounding.}}
+% \label{sec:appendix-layer-ablation}
+% \rv{Only L3 criteria are tied to a prompt requirement: Step 1 D asks the generator for the cultural failure points of the
+% utterance, and rule 17 requires at least one L3 criterion grounded in them (Appendix~\ref{sec:appendix-prompts}). To test
+% whether this produces the low L3 pass rates, Gemini 3.1 Pro regenerated the checklists of 600 scenarios (50 per
+% direction, sampled at random) twice, with the production prompt and without Step 1 D, rule 17, and the other references
+% to failure points. 593 scenarios have valid checklists under both prompts, and Clef judged the stored outputs of all 10
+% setups against both sets. Without the grounding, the generator writes 2.15/3.11/3.90 L1/L2/L3 criteria per scenario
+% (2.09/3.09/3.76 with it), and pooled L1/L2/L3 pass rates are 90.7/67.1/58.1\% (91.0/68.2/57.5\%). L1 > L2 > L3 holds
+% for all 10 setups under both prompts, the L1--L3 gap changes by $-0.8$ points (95\% CI $[-2.7, +1.1]$, bootstrap over
+% scenarios), and the 10-setup ranking is unchanged (Kendall $\tau=1$).}
+% 
+% \paragraph{\rv{Layers under an independent generator.}}
+% \label{sec:appendix-generator-layers}
+% \rv{On the difficult scenarios of the generator test (\S\ref{sec:judge-validation-shared}), we split pass rates by layer
+% for both checklist sets. Pooled L1/L2/L3 pass rates are 83.9/48.5/33.0\% with Gemini checklists and 81.7/64.0/65.0\%
+% with GPT-5.4 checklists under Clef (465 scenarios with all layers for all 10 setups), and 79.8/53.3/37.5\% and
+% 81.3/70.7/69.8\% under Gemini 3.1 Pro (462 scenarios). L2 and L3 stay below L1 for all 10 setups
+% in all four cases, while L2 and L3 become level with GPT-5.4 checklists. GPT-5.4 writes fewer L3 criteria
+% (6.0 against 7.6 per scenario), phrases 80\% of them as constraints to avoid something (53\% for Gemini), and its
+% L3 criteria pass more often even when phrased positively (57.6\% against 30.1\% under Clef). How hard the cultural-social
+% layer is therefore depends on how strictly the generator writes it, while the gap between L1 and the two higher layers
+% holds for both generators.} \rv{Under both judges, the 10 setup pass rates correlate at Pearson $r=0.96$ between the two checklist sets. All three rank changes under Clef involve Gemini 3.1 Flash Lite (3rd to 6th). The cultural-adaptation brief asks for clarifications in brackets (Appendix~\ref{sec:appendix-prompts}), Flash Lite adds them to 99\% of its translations against 4--32\% for the other LLMs, and GPT-5.4 writes more criteria against added content (4.4\% of criteria against 0.6\%), of which Flash Lite passes 48\% against 82--92\% for the other LLMs.}
+
+\paragraph{Checklist size by layer.}
+\label{sec:appendix-checklist-layer-distribution}
+
+L3 makes up 43--46\% of the criteria in every target language and the most in Korean, whose honorific and register criteria add to L3 (Table~\ref{tab:layer-criteria-distribution}).
+% [old 2026-12-02]
+% The layers are not equally sized to begin with, since the checklist generator is instructed to 
+% focus more on higher layers, because L1 and some L2 are already covered by existing metrics.
+% The checklist therefore spends its criterion budget on L2 and especially L3.
+% Total criteria split 17{,}538 L1 / 36{,}608 L2 / 42{,}600 L3,
+% or 18.1\% / 37.8\% / 44.0\%, roughly 2.9 / 6.1 / 7.1 criteria per scenario on
+% average. Table~\ref{tab:layer-criteria-distribution} breaks this down
+% by target language, where the skew toward L3 is consistent across all four (42.6--45.8\%), most
+% pronounced for Korean, whose honorific and register criteria inflate L3 further.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mean criteria per scenario by layer and target language, pooled over the
+  6{,}000-scenario dataset. L3 is 42.6--45.8\% of every language's checklist by count
+  (overall 44.0\%, with the L1/L2 shares given in the text).}
+  \label{tab:layer-criteria-distribution}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \textbf{Target} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{Total} \\
+    \midrule
+    Arabic     & 2.94 & 6.02 & 6.94 & 15.90 \\
+    Bengali    & 2.88 & 5.77 & 6.82 & 15.46 \\
+    Indonesian & 3.00 & 6.60 & 7.13 & 16.72 \\
+    Korean     & 2.87 & 6.02 & 7.51 & 16.41 \\
+    \midrule
+    Overall    & 2.92 & 6.10 & 7.10 & 16.12 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% The statistical protocol (bootstrap CIs) moved to \S\ref{sec:experimental-setup} in the main
+% text -- it is brief enough not to need its own appendix subsection, and nothing referenced
+% sec:appendix-statistics.
+
+% The canonical statistic first averages criterion verdicts within a scenario and then averages
+% the 6,000 scenario rates. Layer rates repeat this procedure within L1, L2, or L3.
+% Function-level diagnostics instead pool criterion verdicts assigned to a recurring function and
+% are not alternative headline scores.
+
+% We also examined a Rogan--Gladen correction
+% \citep{rogan-gladen-1978,lee-2025-correctly-report}. Proxy sensitivity and specificity preserve
+% the checked ordering but produce ceiling saturation for the frontier system. Calibration from the
+% current human sample saturates for every checked system. We therefore report paired sampling
+% uncertainty and do not present corrected accuracy as a replacement headline
+% (Appendix~\ref{sec:appendix-judge-validation-detail}).

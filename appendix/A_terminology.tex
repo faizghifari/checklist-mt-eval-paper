@@ -1,0 +1,27 @@
+\section{Terminology}
+\label{sec:appendix-terminology}
+
+The paper uses five related but distinct terms for the units the framework operates on.
+
+\begin{itemize}
+  \item \textbf{Segment.} One bilingual (source + target) unit selected from OpenSubtitles by the
+    difficulty/alignment scoring in \S\ref{sec:data-construction}, giving 500 segments per unordered
+    language pair, 3,000 total across the six pairs, with segments removed by the post-hoc safety filter replaced by the next-ranked ones. A segment is direction-agnostic, so it is not
+    yet assigned a translation direction.
+  \item \textbf{Scenario.} One directed instantiation of a segment (source $\to$ target),
+    augmented with conversation context and an L1--L3 checklist. Each segment yields 2 directed
+    scenarios (forward and reverse), giving 6,000 scenarios total. This is the $s$ already used in
+    \S\ref{sec:method-judge}'s $p_s$/$C_s$ definitions.
+  \item \textbf{Turn.} One utterance-exchange within a conversation. The single-turn benchmark
+    scores exactly one turn per scenario. Multi-turn evaluation
+    (\S\ref{sec:method-multiturn}) scores each turn of a longer conversation plus a separate
+    conversation-level checklist.
+  \item \textbf{Criterion.} One atomic yes/no claim in a scenario's checklist, the unit for which the judge returns the probability that it is met, thresholded at $\tau$. $C_s$ is the set of criteria scored for scenario $s$.
+  \item \textbf{Function.} A cross-scenario \emph{cluster} of criteria that test the same
+    recurring evaluation question (e.g.\ ``uses polite Korean speech level''), constructed by the
+    embedding-based pooling described in Appendix~\ref{sec:appendix-function-construction}. 
+    % A function
+    % is not itself a scored unit in the headline metric; it is the unit the human-calibration
+    % cascade and the function-level diagnostics in \S\ref{sec:results} operate on, since a function
+    % recurs across hundreds of scenarios while a scenario never recurs.
+\end{itemize}

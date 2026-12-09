@@ -1,0 +1,51 @@
+% [rev 2026-12-04] new appendix: context-aware metrics (sources: outputs/paper_improvements/context_metrics/report.md,
+% context_mqm/report_full.md)
+\section{\texorpdfstring{\rv{Context-Aware Metrics}}{Context-Aware Metrics}}
+\label{sec:appendix-context-metrics}
+
+\begin{rvblock}
+\subsection*{Setup}
+\label{sec:appendix-context-setup}
+Context is the real preceding subtitle lines of each scenario's anchor segment, recovered from the extracted OpenSubtitles files. All 6,000 anchors were validated against these files. We score 59,995 translations from the 10 setups, and the rows shared with the metric comparison of \S\ref{sec:analysis-mtmetrics} (59,964, or 59,955 for ContextMQM after nine unparseable responses) give the numbers in the main text. The no-context CometKiwi scores reproduce the stored paper scores (mean absolute difference $3\times10^{-7}$).
+
+\textbf{COMET variants.} We run the released checkpoints (unbabel-comet 2.2.7) with plain \texttt{</s>} concatenation of the context and pool the whole sequence. Cont-COMET instead retrains COMET on document context \citep{hu-etal-2023-exploring}, and Doc-COMET builds on the same concatenation idea \citep{vernikos-etal-2022-embarrassingly}. CometKiwi variants prepend the 2 or 4 previous source lines (src2, src4), the 2 previous lines on both the source and translation side (across2), or the LLM-written scenario description (desc). XCOMET-XL \citep{guerreiro-etal-2024-xcomet} runs with 2 previous source lines without a reference (QE) and in Doc-COMET style with the reference (ref). The XCOMET-XL encoder runs in fp16, and its scores correlate with fp32 scores on CPU at $r\geq0.9996$. Cont-COMET could not be run, because its repository returns a 404 error and no checkpoint was released.
+
+\textbf{ContextMQM.} Following \citet{agrawal-etal-2024-assessing}, we extend the GEMBA-MQM prompt of the main comparison with the 8 previous bilingual lines and an instruction to annotate only the current segment. The judge, system prompt, and thinking level (low) are those of the stored GEMBA-MQM run (Gemini 3.1 Pro, batch API).
+\end{rvblock}
+
+\begin{table}[t]
+  \centering
+  \caption{\rv{Spearman $\rho$ between each metric and the checklist pass rate on the same 59,955 rows, pooled, with its correlation with each layer's pass rate. $\tau$ is Kendall's $\tau$ between the metric's and the checklist's ranking of the 10 setups.}}
+  \label{tab:context-variants}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{Metric} & $\rho$ & L1 & L2 & L3 & $\tau$ \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{LLM judge (Gemini 3.1 Pro)}} \\
+    GEMBA-MQM            & 0.356 & 0.444 & 0.350 & 0.303 & 0.378 \\
+    ContextMQM           & \textbf{0.402} & 0.450 & 0.389 & 0.354 & \textbf{0.644} \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{CometKiwi}} \\
+    No context           & 0.278 & 0.340 & 0.277 & 0.224 & 0.200 \\
+    Description          & 0.249 & 0.213 & 0.250 & 0.200 & 0.600 \\
+    2 prev.\ both sides  & 0.233 & 0.180 & 0.233 & 0.205 & 0.156 \\
+    2 prev.\ source      & 0.228 & 0.228 & 0.235 & 0.187 & 0.244 \\
+    4 prev.\ source      & 0.185 & 0.178 & 0.186 & 0.159 & 0.333 \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{XCOMET-XL}} \\
+    QE, no context       & 0.221 & 0.285 & 0.218 & 0.181 & 0.200 \\
+    QE, 2 prev.\ source  & 0.091 & 0.133 & 0.099 & 0.058 & 0.067 \\
+    Ref, no context      & 0.336 & 0.344 & 0.334 & 0.300 & 0.333 \\
+    Ref, 2 prev.\ lines  & 0.250 & 0.234 & 0.252 & 0.230 & 0.333 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{rvblock}
+\subsection*{Results}
+Table~\ref{tab:context-variants} lists every variant, and Figure~\ref{fig:mt-metric-orthogonality} shows two of them within each setup. On the 59,995 translations scored by every variant, each COMET variant with context correlates less with the checklist than the same metric without context, and the paired bootstrap intervals of these drops ($-0.036$ to $-0.134$) all exclude zero. The order stays the same without Arabic--Bengali and without the rows whose Bengali context was stripped. Context lowers the CometKiwi correlation with L1 the most (0.340 to 0.178--0.228) and does not raise it on L3 (0.224 to 0.159--0.205). This matches the loss that \citet{hu-etal-2023-exploring} report for COMET without context training and the missing gain for reference-based COMET in chat \citep{agrawal-etal-2024-assessing}. At system level, the scenario description raises CometKiwi's ranking agreement with the checklist ($\tau$ from 0.200 to 0.600), even though its per-translation correlation falls.
+
+ContextMQM raises $\rho$ over GEMBA-MQM by $+0.046$ [0.040, 0.052] ($n=59{,}955$), and by $+0.048$ without Arabic--Bengali. The gain is $+0.006$ [0.002, 0.011] on L1, $+0.039$ [0.033, 0.045] on L2, and $+0.051$ [0.045, 0.057] on L3. ContextMQM is higher in all 12 directions and for 8 of 10 setups, and lower for Tiny Aya and SeamlessM4T v2. On a 500-row sample, scoring again without context gives $\rho=0.392$ against the stored 0.376, and 0.460 with context. Run-to-run noise ($+0.017$ [$-0.013$, $0.046$]) is far below the gain from context. Context leaves the judge's severity unchanged, with a mean normalized score of 0.832 without context and 0.844 with it. Within each of the six larger LLM setups, ContextMQM stays at or below $\rho=0.20$ and CometKiwi with context at or below 0.24. Neither comes close to what the checklist measures for strong interpreters.
+\end{rvblock}

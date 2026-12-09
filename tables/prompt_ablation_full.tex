@@ -1,0 +1,21 @@
+\begin{table*}[t]
+  \centering
+  \caption{Pass rate (\%) of the seven setups under the six briefs on \rv{a random subset of 1{,}200 scenarios,} with \tbd{subset v2}{1,200} \rv{paired scenarios per setup}. Bold marks each row's best brief. \tbd{subset v2}{all values await approval}}
+  \label{tab:prompt-ablation-full}
+  \setlength{\tabcolsep}{6pt}
+  \small
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \toprule
+    \textbf{Setup} & \textbf{\shortstack{Literal,\\no context}} & \textbf{\shortstack{Literal\\+ context}} & \textbf{\shortstack{Neutral,\\no context}} & \textbf{\shortstack{Neutral\\+ context}} & \textbf{\shortstack{Specification-\\aware}}
+      & \textbf{\shortstack{Cultural\\adaptation}} \\
+    \midrule
+    Gemini 3.1 Pro & \rv{61.9} & \rv{64.9} & \rv{69.5} & \rv{75.8} & \rv{76.0} & \rv{\textbf{82.2}} \\
+    DeepSeek V4 Pro & \rv{63.7} & \rv{65.0} & \rv{67.6} & \rv{72.2} & \rv{72.8} & \rv{\textbf{76.1}} \\
+    GPT-5.4 Mini & \rv{63.1} & \rv{65.8} & \rv{65.8} & \rv{69.6} & \rv{70.3} & \rv{\textbf{71.9}} \\
+    DeepSeek V4 Flash & \rv{60.9} & \rv{62.4} & \rv{63.2} & \rv{66.2} & \rv{68.1} & \rv{\textbf{71.3}} \\
+    Gemini 3.1 Flash Lite & \rv{63.5} & \rv{66.1} & \rv{67.7} & \rv{73.1} & \rv{73.6} & \rv{\textbf{74.5}} \\
+    Qwen3.5 Flash & \rv{58.6} & \rv{60.5} & \rv{65.0} & \rv{70.0} & \rv{70.2} & \rv{\textbf{74.5}} \\
+    Tiny Aya & \rv{51.4} & \rv{54.6} & \rv{51.8} & \rv{\textbf{55.0}} & \rv{54.5} & \rv{50.2} \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}

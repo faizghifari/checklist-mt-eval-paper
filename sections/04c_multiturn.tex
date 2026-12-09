@@ -1,0 +1,39 @@
+\section{Interactive Multi-Turn Evaluation}
+\label{sec:results-multiturn}
+
+We run the framework over six-turn conversations to evaluate interpreter agents in actual conversation
+(\S\ref{sec:method-multiturn}). 
+% scoring every turn with the single-turn checklist template.
+Pooled across pairs (Figure~\ref{fig:multiturn-main}), we observe similar performance compared to 
+single-turn results on real scripted dialogue for LLMs ($-0.6$ to $+3.6$ differences),
+but improvements for NLLB-200 and Tiny Aya ($+7.9$ and $+8.3$ points). However, conversation-level pass rates
+for LLMs are similar to or higher than turn-level pass rates, while they drop slightly for NLLB-200 and Tiny Aya.
+This suggests that LLMs maintain conversational function and social appropriateness across turns
+and adjust the translation to fit the direction of the conversation, while dedicated MT models are unable to do so because of their limitations.
+% The three LLM configurations score
+% 73.5--77.7\% on real scripted dialogue and NLLB and Tiny Aya 60.9\% and 57.8\%. Against the single-turn
+% results in the same directions, turn-level scores change by $-0.6$ to $+3.6$ points for the LLM configurations and
+% rise by 7.9 and 8.3 points for NLLB and Tiny Aya. Flash Lite with history rises from 73.5\% on the first turn to 79.3\% on the sixth, while without history it stays between 71.2\% and 75.0\%. 
+% LLM-written conversations
+% scored with a separate multi-turn checklist prompt raise LLM scores 13 to 16 points above single-turn
+% (Appendix~\ref{sec:appendix-multiturn-checklist-caveat}), so scripted mode uses real dialogue and every turn
+% uses the single-turn template.
+
+% [rev 2026-10-16 v7] removed (stated in \S3.4): Conversation-level checklists are scored against the transcript.
+% Conversation level is 3.8 points [2.4, 5.1] above turn level for Flash Lite with history, and 2.2 [0.4, 4.0] and 4.7 [2.9, 6.4] below for NLLB and Tiny Aya, while Flash Lite without history ($-0.2$) and Qwen3.5 Flash ($+1.3$) show no significant change.
+
+\paragraph{Conversation memory.}
+Utilizing conversational history improves Flash Lite's turn-level pass rate by 4.2 [3.6, 4.9] points 
+over 3,600 matched turns, significant in
+all 6 pairs ($+3.5$ to $+5.3$ points per pair). History also improves conversation-level pass rates relative to turn-level,
+which is another indication that context helps adjust the translation.
+
+\paragraph{Dynamic conversation.}
+In dynamic mode, Flash Lite and Qwen3.5 Flash are evaluated on 73 to 89 conversations per
+setup--pair, 500 per setup, of which 336 are guided and 164 free. 
+Dynamic turns have no reference translation, so we compare dynamic pass rates only within dynamic mode.
+% [rev 2026-10-16] old: Flash-Lite scores 84.6\% and Qwen3.5-Flash 83.2\%. Free conversations score higher
+% than guided ones in 5/12 system--pair combinations
+% (Figure~\ref{fig:multiturn-guided-vs-free-main}), with none significant after Holm correction.
+% Per-pair results are in Appendix~\ref{sec:appendix-multiturn-pilot}.
+Both setups score 4.4 and 4.6 points higher at conversation level than at turn level (Figure~\ref{fig:multiturn-dynamic}). Guided and free conversations differ by at most 1.6 points pooled, and no per-pair difference is significant (Appendix~\ref{sec:appendix-multiturn-dynamic}).

@@ -1,0 +1,179 @@
+% \begin{table}[htbp]
+% \centering  \caption{Recoverable OpenSubtitles provenance. Raw sizes are historical approximations rather
+% than exact attrition denominators. Each selected bilingual segment is augmented in both
+% directions.}
+% \scriptsize  % (was leaking: the table below it is commented out)
+% \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+% \toprule
+% \textbf{Pair} & \textbf{Raw approx.} & \textbf{Chunks} & \textbf{Post-chunk} &
+% \textbf{Windows} & \textbf{Segments} & \textbf{Scenarios}\\
+% \midrule
+% Arabic--Bengali    & 4.3M  & 60  & 30,000  & 30,000  & 500 & 1,000\\
+% Arabic--Indonesian & 36.1M & 419 & 209,500 & 209,500 & 500 & 1,000\\
+% Arabic--Korean     & 21.4M & 257 & 128,500 & 128,500 & 500 & 1,000\\
+% Bengali--Indonesian& 4.6M  & 61  & 30,500  & 30,500  & 500 & 1,000\\
+% Bengali--Korean    & 2.6M  & 37  & 18,500  & 18,500  & 500 & 1,000\\
+% Indonesian--Korean & 17.2M & 198 & 99,000  & 99,000  & 500 & 1,000\\
+% \bottomrule
+% \end{tabular*}
+% 
+% \label{tab:appendix-attrition}
+% \end{table}
+
+\section{Dataset Construction, Filtering, and Attrition}
+\label{sec:appendix-dataset}
+\label{sec:appendix-difficulty-scoring}
+
+% The benchmark begins with aligned OpenSubtitles dialogue. Candidate rows pass script, length,
+% punctuation, digit, and alignment-risk checks before source-side difficulty ranking. The ranking
+% score combines hand-weighted linguistic complexity and alignment quality, detailed in
+% \S\ref{sec:appendix-worthiness-formula}. Pair-level cultural-context files separately describe
+% hierarchy, address, indirectness, face management, and emotional stance. These artifacts guide
+% augmentation but do not define an additional scored checklist layer.
+
+% The frozen artifacts verify 500 selected bilingual segments per unordered pair and 1,000 directed
+% scenarios per pair. They do not preserve every original command-line threshold. All selected rows
+% also have missing embedding-similarity values, so the frozen evidence does not support claiming
+% that LaBSE selected the final records. LaBSE is verified for checklist deduplication.
+
+\subsection{Data Construction Overview}
+\label{sec:appendix-data-overview}
+\rvnote{moved from \S\ref{sec:data-construction}}
+We build the pipeline (Figure~\ref{fig:architecture}) from OpenSubtitles \citep{lison-2016-opensubtitles}, a movie- and
+television-subtitle corpus under the ODC-By 1.0 license, using 4 languages (Arabic \textsc{arb},
+Bengali \textsc{ben}, Indonesian \textsc{ind}, and Korean \textsc{kor}). A bilingual alignment
+check and heuristics based on LaBSE similarity \citep{feng-etal-2022-language}, length ratio, and word
+coverage yield segments that are cleaner, lower-risk, aligned, and challenging enough to separate
+literal fidelity from communicative success. Heuristic features come from each language's
+linguistic characteristics and cultural context, plus language-agnostic ones such as script,
+length, and pronoun asymmetries.
+Manually weighting these, we select the top 500 aligned segments per unordered pair. Bidirectional
+augmentation yields 6,000 scenarios. Segments removed by the post-hoc safety filter (Appendix~\ref{sec:appendix-content-filter}) are replaced by the next-ranked ones that pass it.
+We then augment each scenario with
+conversation context such as speaker roles, setting, relationship, and communicative purpose, drawn
+from up to 15 preceding segments.
+
+\subsection{Worthiness Formula}
+\label{sec:appendix-worthiness-formula}
+
+Each candidate OpenSubtitles segment receives a source-side complexity score
+$\mathit{src\_complexity}$ (sum of fired per-language feature weights, described below, plus
+universal surface signals such as question marks, exclamations, ellipsis, and multi-clause
+structure), an alignment-quality score $\mathit{quality}$ (length-ratio and script-ratio checks
+against a per-language target, penalized by an alignment-risk heuristic based on
+punctuation/digit mismatch and length asymmetry between source and target lines), and a combined
+\emph{worthiness} score used to rank and select the hardest 500 segments per unordered pair.
+\begin{equation*}
+  w = 0.65 \cdot c + 0.35 \cdot q
+\end{equation*}
+where $w$ is the worthiness score used for ranking, $c$ is the source-side complexity score, and
+$q$ is the alignment-quality score. Feature weights are manually set and each is grounded in a
+specific citation about why that linguistic phenomenon is translation-critical for its language. Before ranking, a LaBSE similarity filter, calibrated on labeled aligned and misaligned pairs, drops badly misaligned subtitle pairs.
+
+\subsection{Representative Per-Language Features}
+
+Arabic has diglossia and clitic negation \citep{ferguson-1959-diglossia,soudi-2012-challenges},
+Korean has honorifics and evidentiality \citep{song-2010-evidentials,hwang-2021-honorific},
+Indonesian has discourse particles and voice morphology \citep{mistica-2009-reduplication,wijaya-2022-loh},
+and Bengali has echo reduplication and compound verbs \citep{bhattacharja-2010-benglish,mukhopadhayay-2012-compound}.
+Table~\ref{tab:difficulty-features} gives one representative fired feature per language with its
+weight and grounding citation. The full feature set (roughly 15--20 features per language,
+covering honorifics, evidentiality, diglossia, reduplication, compound verbs, register, and
+morphological ambiguity) is available in the supplementary scoring code.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Representative difficulty-scoring features. Korean honorific weighting is grounded in
+  \citet{hwang-2021-honorific}, the evidential feature in \citet{chung-2010-evidentials} and
+  \citet{song-2010-evidentials}, and Arabic diglossia/negation grounding in
+  \citet{ferguson-1959-diglossia} and \citet{soudi-2012-challenges}.}
+  \label{tab:difficulty-features}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}llc@{}}
+    \toprule
+    \textbf{Lang.} & \textbf{Feature} & \textbf{Weight} \\
+    \midrule
+    Korean     & honorific/social marker     & 1.00 \\
+    Korean     & retrospective evidential \emph{-deo-} & 0.75 \\
+    Indonesian & \emph{meN-} prefix complexity & 0.50 \\
+    Arabic     & clitic negation (\emph{m\=a-\ldots-\v{s}}) & 1.00 \\
+    Arabic     & broken plural                & 0.75 \\
+    Bengali    & honorific marker             & 0.75 \\
+    Bengali    & Sadhu (elevated) register    & 0.50 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Worthiness Score as a Predictor of Pass Rate}
+\label{sec:appendix-worthiness-validation}
+
+The feature weights above are grounded in linguistics literature describing what makes a
+construction hard for a human, but not in any measurement of what is hard for
+an LLM or MT model. Matching the 500 selected segments per pair back to their worthiness score
+and correlating against mean pass rate across all 10 interpreter setups, within-pair Spearman correlations
+are weak (all six negative and at most 0.16 in magnitude), so the score should
+not be read as a validated predictor of setup difficulty.
+We take this as an expected consequence of the score's grounding.
+% since these a system with a very different failure profile.
+
+% [2026-12-02 merged into Worthiness Formula]
+% \subsection{Alignment-Risk and Quality Heuristics}
+% 
+% The $\mathit{quality}$ variable penalizes candidate pairs for length-ratio deviation from a per-language
+% expected ratio, script-ratio mismatches (e.g.\ unexpected Latin-script fraction in an Arabic-script
+% target), and an alignment-risk term computed from punctuation/digit-count mismatch between source
+% and target lines, a cheap proxy for a misaligned subtitle pair. A separate refiltering pass uses
+% LaBSE cross-lingual embedding similarity, calibrated against a labeled aligned/misaligned reference
+% distribution, to drop badly misaligned TMX pairs before the worthiness ranking is computed.
+
+\subsection{PII and Offensive-Content Filter}
+\label{sec:appendix-content-filter}
+
+A rule-based post-hoc filter scans source and
+reference text, translations, and simulated-user responses for high-confidence PII and offensive content, including
+ordinary profanity, insults, and slurs in the four study languages and English. Blocking matches
+remove both directions of a single-turn base example from every setup. For multi-turn data, a
+match removes the entire conversation from every setup. 
+
+The filter removes 188 single-turn
+base examples (185 offensive-content, 3 PII) and 40 dynamic
+conversations. 
+A real scripted dialogue is excluded when any setup's translation of any turn is blocked, and is replaced by an unused dialogue of the same pair and direction. 
+For single-turn, we replace each removed base example with the next-ranked segment of the same pair in the same worthiness ordering that passes the filter. 
+% on its source and reference text, the translations of all 10 systems, and every simulated-recipient response, so every pair keeps 500 base examples. 
+The replacements are scored with the same checklist generator, interpreters, simulated users, and judges as the rest of the benchmark.
+The filter is heuristic and can miss indirect or novel
+expressions and overflag context-dependent usage.
+Table~\ref{tab:retained-data-by-pair} gives the evaluation units per language pair.
+
+\subsection{Bengali Source Repair}
+\label{sec:appendix-bengali-repair}
+
+In the OpenSubtitles release we use, many Bengali lines of the Arabic--Bengali pair lost their dependent vowel
+signs, which leaves consonant skeletons that a reader cannot parse. We flag a Bengali line when it has fewer than
+0.25 vowel signs per consonant, which flags 410 of the 500 Arabic--Bengali base examples. We replace each with the
+next-ranked Arabic--Bengali segment in the same worthiness ordering whose Bengali line passes this check and the
+content filter, and score the replacements with the same checklist generator, interpreters, simulated users,
+and judges as the rest of the benchmark. The replacements rank lower than the segments they replace (mean worthiness
+1.77 against 2.32), and every pair keeps 500 base examples.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Evaluation units by language pair after content filtering and replacement for single-turn data.}
+  \label{tab:retained-data-by-pair}
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    \textbf{Pair} & \textbf{\shortstack{Single/\\dir.}} & \textbf{Scripted} & \textbf{\shortstack{Dyn.\\guided}} &
+    \textbf{\shortstack{Dyn.\\free}} & \textbf{\shortstack{Dyn.\\total}} \\
+    \midrule
+    Arabic--Bengali     & 500 & 100 & 56 & 29 & 85 \\
+    Arabic--Indonesian  & 500 & 100 & 59 & 29 & 88 \\
+    Arabic--Korean      & 500 & 100 & 59 & 30 & 89 \\
+    Bengali--Indonesian & 500 & 100 & 50 & 23 & 73 \\
+    Bengali--Korean     & 500 & 100 & 52 & 24 & 76 \\
+    Indonesian--Korean  & 500 & 100 & 60 & 29 & 89 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
