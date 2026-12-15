@@ -1,6 +1,6 @@
 \begin{table}[t]
   \centering
-  \caption{Pass rate (\%) on \rv{the random subset of 1{,}200 scenarios}, by interpreter brief and dedicated MT. Columns are target languages. Per-setup breakdown on Appendix~\ref{sec:appendix-prompt-ablation}. \tbd{subset v2}{all values await approval}}
+  \caption{Pass rate (\%) on 1{,}200 random scenarios, by interpreter brief and dedicated MT. Columns are target languages. \rv{Per-setup breakdown in} Appendix~\ref{sec:appendix-prompt-ablation}.}
   \label{tab:prompt-ablation}
   \setlength{\tabcolsep}{3pt}
   \renewcommand{\arraystretch}{1.08}
@@ -11,21 +11,21 @@
     \textbf{Id} & \textbf{Ko} \\
     \midrule
     \multicolumn{6}{@{}l}{\emph{7 LLM interpreters - pooled}} \\
-    Literal, no context            & \rv{60.5} & \rv{61.7} & \rv{65.1} & \rv{64.6} & \rv{50.4} \\
-    Literal + context              & \rv{62.8} & \rv{63.6} & \rv{66.7} & \rv{67.0} & \rv{53.7} \\
-    Neutral, no context            & \rv{64.4} & \rv{63.8} & \rv{67.1} & \rv{69.1} & \rv{57.4} \\
-    Neutral + context              & \rv{68.9} & \rv{66.9} & \rv{70.5} & \rv{74.1} & \rv{63.8} \\
-    Specification-aware            & \rv{69.3} & \rv{66.4} & \rv{71.5} & \rv{74.6} & \rv{64.9} \\
-    Cultural adaptation            & \rv{\textbf{71.5}} & \rv{\textbf{68.7}} & \rv{\textbf{73.3}} & \rv{\textbf{77.0}} & \rv{\textbf{67.1}} \\
+    Literal, no context            & 60.5 & 61.7 & 65.1 & 64.6 & 50.4 \\
+    Literal + context              & 62.8 & 63.6 & 66.7 & 67.0 & 53.7 \\
+    Neutral, no context            & 64.4 & 63.8 & 67.1 & 69.1 & 57.4 \\
+    Neutral + context              & 68.9 & 66.9 & 70.5 & 74.1 & 63.8 \\
+    Specification-aware            & 69.3 & 66.4 & 71.5 & 74.6 & 64.9 \\
+    Cultural adaptation            & \textbf{71.5} & \textbf{68.7} & \textbf{73.3} & \textbf{77.0} & \textbf{67.1} \\
     \midrule
     \multicolumn{6}{@{}l}{\emph{Dedicated MT (raw text, no context)}} \\
     % [old subset, replaced 2026-12-05]
     % Google Translate     & 44.0 & 42.7 & 46.5 & 47.7 & 39.6 \\
     % NLLB-200 3.3B        & 41.4 & 39.3 & 48.9 & 42.6 & 35.7 \\
     % SeamlessM4T v2 Large & 25.4 & 27.4 & 30.3 & 24.5 & 19.5 \\
-    Google Translate     & \rv{57.0} & \rv{59.8} & \rv{56.0} & \rv{62.9} & \rv{49.4} \\
-    NLLB-200 3.3B        & \rv{53.6} & \rv{55.7} & \rv{60.2} & \rv{55.2} & \rv{43.1} \\
-    SeamlessM4T v2 Large & \rv{32.6} & \rv{35.6} & \rv{38.5} & \rv{33.2} & \rv{22.9} \\
+    Google Translate     & 57.0 & 59.8 & 56.0 & 62.9 & 49.4 \\
+    NLLB-200 3.3B        & 53.6 & 55.7 & 60.2 & 55.2 & 43.1 \\
+    SeamlessM4T v2 Large & 32.6 & 35.6 & 38.5 & 33.2 & 22.9 \\
     \bottomrule
   \end{tabular}%
   }
