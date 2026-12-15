@@ -21,14 +21,14 @@ In conversation, translation accuracy and communicative success are related but 
 This paper studies MT models in that interpreter role and builds an evaluation framework around the resulting gap.
 We call any system in this role an \emph{interpreter agent}, whether it is an LLM or a dedicated MT model.
 Each translated turn is evaluated against a scenario-specific 3-layer checklist covering semantic, pragmatic function, and cultural-social constraints, decomposing communicative success into small, checkable claims \citep{ribeiro-2020-checklist}.
-A one-time, pair-specific cultural context of verifiable linguistic and cultural differences between the two languages grounds both the checklist generator and the generated scenario context, \rv{and a judge model then scores each criterion.} The framework covers single-turn translation and multi-turn conversation.
+A one-time, pair-specific cultural context of verifiable linguistic and cultural differences between the two languages grounds both the checklist generator and the generated scenario context, and a judge model then scores each criterion. The framework covers single-turn translation and multi-turn conversation.
 % [old 2026-12-10] ..., which then a judge model scores each criterion.
 We make four contributions:
 \begin{enumerate}
-  \item \rv{A layered checklist framework as a proxy for communicative success in single- and multi-turn interpreter-mediated conversation (\S\ref{sec:method}).}
-  \item \rv{A benchmark of 6,000 OpenSubtitles scenarios and multi-turn dialogue in 6 language pairs, evaluated for 10 interpreter setups (\S\ref{sec:results}).}
-  \item \rv{Validation of the checklists and the open-weight judge with human annotation, adversarial tests, and self-preference checks (\S\ref{sec:judge-validation}).}
-  \item \rv{Analyses showing that MT metrics, including context-aware ones, and direct judging with the same context miss most of the failures the checklist finds, and that these concentrate in the pragmatic and cultural-social layers (\S\ref{sec:analysis}).}
+  \item A layered checklist framework as a proxy for communicative success in single- and multi-turn interpreter-mediated conversation (\S\ref{sec:method}).
+  \item A benchmark of 6,000 OpenSubtitles scenarios and multi-turn dialogue in 6 language pairs, evaluated for 10 interpreter setups (\S\ref{sec:results}).
+  \item Analyses showing that MT metrics, including context-aware ones, and direct judging with the same context miss most of the failures the checklist finds, and that these concentrate in the pragmatic and cultural-social layers (\S\ref{sec:analysis}).
+  \item Validation of the checklists and the open-weight judge with human annotation, adversarial tests, and self-preference checks (\S\ref{sec:judge-validation}).
 \end{enumerate}
 % [old 2026-12-10, second revision] previous four items:
 %   \item A framework that uses checklists as a proxy for communicative success in single- and multi-turn interpreter-mediated conversation with scenario-specific semantic, pragmatic, and cultural-social checklists, scored by an open-weight judge (Clef 27B) that we validate with human annotation, adversarial tests, and self-preference checks (\S\ref{sec:method}, \S\ref{sec:judge-validation}).
