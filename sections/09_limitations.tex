@@ -14,10 +14,12 @@
 % Despite this limitation, we still take the calibration as a useful validation alongside our other checks.
 
 \begin{rvblock}
-\textbf{Context-aware metrics.} The context-aware COMET variants use the released checkpoints with concatenated context and no training on context. Cont-COMET \citep{hu-etal-2023-exploring} trains on context but was unavailable, since its code and checkpoint were never released, and its correlation with the checklist may differ from the variants we report.
+\textbf{Context-aware metrics.} The context-aware COMET variants use the released checkpoints with concatenated context and no training on context. Cont-COMET \citep{hu-etal-2023-exploring} trains on context, but its code and checkpoint were never released, and we therefore could not test whether training on context brings COMET closer to the checklist.
 \end{rvblock}
+% [old 2026-12-10] ... Cont-COMET \citep{hu-etal-2023-exploring} trains on context but was unavailable, since its code and checkpoint were never released, and its correlation with the checklist may differ from the variants we report.
 
-\textbf{Data contamination.} OpenSubtitles is a common component \rv{of LLM pretraining corpora. Every model, including the judge, may have seen} this exact corpus during pretraining. A model that memorized subtitle translation patterns could therefore score well without reasoning about pragmatics or culture. Since our approach does not
+\textbf{Data contamination.} OpenSubtitles is a common component \rv{of LLM pretraining corpora, and we cannot rule out that every model, including the judge, saw} this exact corpus during pretraining. A model that memorized subtitle translation patterns could therefore score well without reasoning about pragmatics or culture. Since our approach does not
+% [old 2026-12-10] ... of LLM pretraining corpora. Every model, including the judge, may have seen this exact corpus during pretraining.
 rely on a single reference translation and decomposes the evaluation into criteria, we expect a limited contamination effect. 
 
 \textbf{Scripted OpenSubtitles dialogue.} Scripted OpenSubtitles dialogue is another limitation. Despite our alignment checks and filtering
