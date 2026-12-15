@@ -27,3 +27,5 @@
 .vscode/
 .DS_Store
 Thumbs.db
+
+*.md
