@@ -16,15 +16,16 @@ similarity, while learned quality-estimation metrics such as COMET and CometKiwi
 structures human error annotation \citep{lommel-mqm} at scale \citep{freitag-2021-mqm}, and LLM
 evaluators such as GEMBA, GEMBA-MQM, MQM-APE, and RATE extend these with generated judgments or
 rubrics \citep{kocmi-2023-gemba,kocmi-2023-gembamqm,lu-2024-mqmape,tian-2026-rate}.
-\rv{Context-aware metrics also give the metric the surrounding text. Doc-COMET adds the preceding sentences to a pretrained metric \citep{vernikos-etal-2022-embarrassingly}, and Cont-COMET retrains COMET with document context, because COMET without that training loses correlation with human judgments when context is added \citep{hu-etal-2023-exploring}. For chat translation \citep{farinha-etal-2022-findings}, Context-MQM gives an LLM judge the preceding turns of both speakers, which helps on segments that depend on earlier turns \citep{agrawal-etal-2024-assessing}.}
-All \rv{of these metrics} still assess translation quality, leaving communicative success unmeasured. 
+Context-aware metrics also give the metric the surrounding text. Doc-COMET adds the preceding sentences to a pretrained metric \citep{vernikos-etal-2022-embarrassingly}, and Cont-COMET retrains COMET with document context, because COMET without that training loses correlation with human judgments when context is added \citep{hu-etal-2023-exploring}. For chat translation \citep{farinha-etal-2022-findings}, Context-MQM gives an LLM judge the preceding turns of both speakers, which helps on segments that depend on earlier turns \citep{agrawal-etal-2024-assessing}.
+\rv{All of these metrics still assess translation quality, leaving communicative success unmeasured.}
 That distinction motivates extrinsic MT evaluation \citep{moghe-2023-extrinsic} and matters
 most in speech and real-time settings, where an interpreter agent has to keep a conversation moving \citep{sperber-2020-speechtranslation}. 
-\rv{The same need holds in multi-turn conversation, which LLM evaluation now studies beyond single prompts \citep{li-2026-beyondsingleturn}.}
+The same need holds in multi-turn conversation, which LLM evaluation now studies beyond single prompts \citep{li-2026-beyondsingleturn}.
 % Speech-to-speech
 % systems such as SeamlessM4T \citep{seamlessm4t-2023} are built for that role but are still scored
 % with sentence-level metrics.
-We use a granular checklist as a proxy for communicative success\rv{, in single-turn and multi-turn conversation}.
+\rv{We use a granular checklist as a proxy for communicative success in single-turn and multi-turn conversation.}
+% [old 2026-12-10] We use a granular checklist as a proxy for communicative success, in single-turn and multi-turn conversation.
 
 % [rev 2026-12-04] separate "Context-Aware MT Evaluation" paragraph merged into MT Metrics above (user feedback).
 % Removed: pombal-2025-contextaware (a translation method, not a metric) and the xCOMET sentence (cited in Appendix K).
