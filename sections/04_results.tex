@@ -12,9 +12,8 @@ except the smallest, Tiny Aya, significantly outperform the dedicated MT models.
 Every pair of setups differs significantly except Flash Lite and Qwen3.5 Flash, and efficient LLMs sit within 3.8 points of each other, while frontier models are stronger but considerably more expensive.
 However, LLMs use the scenario context and the cultural-adaptation brief, while the dedicated MT
 models get only the source text, which we discuss further in \S\ref{sec:analysis-prompting}.
-
 \label{sec:results-languages}%
-Language effect is significant in both roles (target $p<0.001$, source $p<0.001$). Indonesian is easiest and Korean hardest in both roles, and Arabic is harder to translate \emph{into} than \emph{from}, \rv{which we attribute to a problem of adapting into Arabic} (Appendix~\ref{sec:appendix-stats-source-lang}).
+Language effect is significant in both roles (both $p<0.001$). Indonesian is easiest and Korean hardest in both roles, and Arabic is harder to translate \emph{into} than \emph{from}, which we attribute to a problem of adapting into Arabic (Appendix~\ref{sec:appendix-stats-source-lang}).
 % [old 2026-12-10] ..., which we hypothesize as an adaptation problem (...)
 
 \subsection{Multi-Turn Evaluation}
@@ -23,13 +22,11 @@ Language effect is significant in both roles (target $p<0.001$, source $p<0.001$
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/fig-multiturn-overview-a-clef.pdf}
-  \caption{\rv{Pass rates on real scripted six-turn dialogue, pooled over the 6 pairs.}}
+  \caption{Pass rates on real scripted six-turn dialogue, pooled over the 6 pairs.}
   \label{fig:multiturn-scripted}
 \end{figure}
 
-\begin{rvblock}
 We also run the framework over six-turn conversations, scoring every turn with the single-turn checklist template (\S\ref{sec:method-multiturn}, Figure~\ref{fig:multiturn-scripted}). On real scripted dialogue, the LLMs stay within $-0.6$ to $+3.6$ points of their single-turn pass rates, while NLLB-200 and Tiny Aya rise by about 8 points, which we attribute to the scripted turns being consecutive lines without the difficulty selection of \S\ref{sec:data-construction}. These turns come with only a neutral context line, and conversation history gives some of the missing context back, raising Flash Lite's turn-level pass rate by 4.2 [3.6, 4.9] points over 3,600 matched turns, with a significant gain in all 6 pairs. The gap widens over the whole conversation, since the LLMs pass the conversation-level criteria as often as their turn-level ones while NLLB-200 and Tiny Aya pass them less often. In dynamic mode, which has no reference translation, both setups score 4.4 and 4.6 points higher at conversation level than at turn level, and guided and free conversations differ by at most 1.6 points (Appendix~\ref{sec:appendix-multiturn-dynamic}).
-\end{rvblock}
 % [old 2026-12-10, first revision] longer version of the paragraph above, with separate sentences on the attribution, the conversation-level criteria, and the per-pair significance (now in Appendix G).
 % [addressed 2026-12-10] user comments: (1) put an adjusted figure with the important results here and keep the full figure in the appendix -> scripted panel added as Figure~\ref{fig:multiturn-scripted}; (2) explain why LLM turn-level stays near single-turn while NLLB-200/Tiny Aya rise -> attribution added (needs author check).
 % [old 2026-12-10]
@@ -41,9 +38,7 @@ We also run the framework over six-turn conversations, scoring every turn with t
 \subsection{Context and Briefs}
 \label{sec:analysis-prompting}
 
-\begin{rvblock}
 We compare six interpreter briefs on a random subset of 1,200 scenarios (100 per direction), paired across seven LLM setups (Table~\ref{tab:prompt-ablation}). Under the literal brief without context, the LLMs receive the same raw-text input as dedicated MT and lead Google Translate by only 3.5 points, and the brief and scenario context therefore account for most of the LLM advantage, with context as the largest single gain. With context, the short neutral brief comes within 0.5 points of the specification-aware brief, which means that the structured specification adds little beyond the context itself, while the cultural-adaptation brief adds 2.2 points pooled and raises every setup except Tiny Aya (Appendix~\ref{sec:appendix-prompt-ablation}).
-\end{rvblock}
 % [old 2026-12-10, first revision] ... which means that the structured specification adds little beyond the context itself, while the cultural-adaptation brief adds 2.2 points pooled and raises every setup except Tiny Aya.
 % [addressed 2026-12-10] user comment: make this much shorter and focus on what is not obvious from the table.
 % [old 2026-12-10]
