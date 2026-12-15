@@ -14,25 +14,43 @@ However, LLMs use the scenario context and the cultural-adaptation brief, while 
 models get only the source text, which we discuss further in \S\ref{sec:analysis-prompting}.
 
 \label{sec:results-languages}%
-Language effect is significant in both roles (target $p<0.001$, source $p<0.001$). Indonesian is easiest and Korean hardest in both roles, and Arabic is harder to translate \emph{into} than \emph{from}, which we hypothesize as an adaptation problem (Appendix~\ref{sec:appendix-stats-source-lang}).
+Language effect is significant in both roles (target $p<0.001$, source $p<0.001$). Indonesian is easiest and Korean hardest in both roles, and Arabic is harder to translate \emph{into} than \emph{from}, \rv{which we attribute to a problem of adapting into Arabic} (Appendix~\ref{sec:appendix-stats-source-lang}).
+% [old 2026-12-10] ..., which we hypothesize as an adaptation problem (...)
 
-\subsection{\texorpdfstring{\rv{Multi-Turn Evaluation}}{Multi-Turn Evaluation}}
+\subsection{Multi-Turn Evaluation}
 \label{sec:results-multiturn}
 
-\begin{rvblock}
-We also run the framework over six-turn conversations and score every turn with the single-turn checklist template (\S\ref{sec:method-multiturn}, with full results in Figure~\ref{fig:multiturn-combined} of Appendix~\ref{sec:appendix-multiturn-pilot}). On real scripted dialogue, the LLMs stay within $-0.6$ to $+3.6$ points of their single-turn pass rate, while NLLB-200 and Tiny Aya rise by 7.9 and 8.3 points. Conversation-level pass rates are similar to or higher than turn-level ones for the LLMs and drop slightly for NLLB-200 and Tiny Aya. The LLMs keep the conversational function and social fit of the messages across turns, and the dedicated MT models do not. Conversation history raises Flash Lite's turn-level pass rate by 4.2 [3.6, 4.9] points over 3,600 matched turns, and the gain is significant in all 6 pairs ($+3.5$ to $+5.3$).
-In dynamic mode, turns have no reference translation, and we compare scores only within this mode. Both setups score 4.4 and 4.6 points higher at conversation level than at turn level. Guided and free conversations differ by at most 1.6 points pooled, and no single pair shows a significant difference (Appendix~\ref{sec:appendix-multiturn-dynamic}).
-\end{rvblock}
-\rvcut{Section ``Interactive Multi-Turn Evaluation'' (conversation memory and dynamic paragraphs) condensed into the paragraph above; the full-width multi-turn figure moved to Appendix~\ref{sec:appendix-multiturn-pilot}}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig-multiturn-overview-a-clef.pdf}
+  \caption{\rv{Pass rates on real scripted six-turn dialogue, pooled over the 6 pairs.}}
+  \label{fig:multiturn-scripted}
+\end{figure}
 
-\rvnote{moved from old \S6.2 (Analysis), prompt-ablation text and Table 1}
+\begin{rvblock}
+We also run the framework over six-turn conversations, scoring every turn with the single-turn checklist template (\S\ref{sec:method-multiturn}, Figure~\ref{fig:multiturn-scripted}). On real scripted dialogue, the LLMs stay within $-0.6$ to $+3.6$ points of their single-turn pass rates, while NLLB-200 and Tiny Aya rise by about 8 points, which we attribute to the scripted turns being consecutive lines without the difficulty selection of \S\ref{sec:data-construction}. These turns come with only a neutral context line, and conversation history gives some of the missing context back, raising Flash Lite's turn-level pass rate by 4.2 [3.6, 4.9] points over 3,600 matched turns, with a significant gain in all 6 pairs. The gap widens over the whole conversation, since the LLMs pass the conversation-level criteria as often as their turn-level ones while NLLB-200 and Tiny Aya pass them less often. In dynamic mode, which has no reference translation, both setups score 4.4 and 4.6 points higher at conversation level than at turn level, and guided and free conversations differ by at most 1.6 points (Appendix~\ref{sec:appendix-multiturn-dynamic}).
+\end{rvblock}
+% [old 2026-12-10, first revision] longer version of the paragraph above, with separate sentences on the attribution, the conversation-level criteria, and the per-pair significance (now in Appendix G).
+% [addressed 2026-12-10] user comments: (1) put an adjusted figure with the important results here and keep the full figure in the appendix -> scripted panel added as Figure~\ref{fig:multiturn-scripted}; (2) explain why LLM turn-level stays near single-turn while NLLB-200/Tiny Aya rise -> attribution added (needs author check).
+% [old 2026-12-10]
+% We also run the framework over six-turn conversations and score every turn with the single-turn checklist template (\S\ref{sec:method-multiturn}, with full results in Figure~\ref{fig:multiturn-combined} of Appendix~\ref{sec:appendix-multiturn-pilot}). On real scripted dialogue, the LLMs turn-level still similar within $-0.6$ to $+3.6$ points of their single-turn pass rate, while NLLB-200 and Tiny Aya rise by 7.9 and 8.3 points. Conversation-level pass rates are similar to or higher than turn-level ones for the LLMs and drop slightly for NLLB-200 and Tiny Aya.
+% The LLMs keep the conversational function and social fit of the messages across turns, and the dedicated MT models do not.
+% Conversation history raises Flash Lite's turn-level pass rate by 4.2 [3.6, 4.9] points over 3,600 matched turns (significant [$+3.5$, $+5.3$]).
+% In dynamic mode, turns have no reference translation, and we compare scores only within this mode. Both setups score 4.4 and 4.6 points higher at conversation level than at turn level. Guided and free conversations differ by at most 1.6 points pooled, and no single pair shows a significant difference (Appendix~\ref{sec:appendix-multiturn-dynamic}).
+
 \subsection{Context and Briefs}
 \label{sec:analysis-prompting}
 
-We compare six interpreter briefs on \rv{a random subset of 1,200 scenarios (100 per direction),} \tbd{subset v2}{all of them paired} for seven LLM setups (Table~\ref{tab:prompt-ablation}).
-With a literal brief and no context, the LLMs perform close to dedicated MT (\tbd{subset v2}{51.4--63.7\% against 53.6--57.0\%} for Google Translate and NLLB-200), and removing the literal instruction gains \tbd{subset v2}{3.9} points pooled.
-Scenario context adds another \tbd{subset v2}{4.5} points, after which the neutral brief \rv{comes within} \tbd{subset v2}{0.5 points} \rv{of the specification-aware brief. The cultural-adaptation brief adds} \tbd{subset v2}{$+2.2$} \rv{points over the specification-aware brief.}
-Context and cultural adaptation therefore drive most of the LLM advantage over dedicated MT.
+\begin{rvblock}
+We compare six interpreter briefs on a random subset of 1,200 scenarios (100 per direction), paired across seven LLM setups (Table~\ref{tab:prompt-ablation}). Under the literal brief without context, the LLMs receive the same raw-text input as dedicated MT and lead Google Translate by only 3.5 points, and the brief and scenario context therefore account for most of the LLM advantage, with context as the largest single gain. With context, the short neutral brief comes within 0.5 points of the specification-aware brief, which means that the structured specification adds little beyond the context itself, while the cultural-adaptation brief adds 2.2 points pooled and raises every setup except Tiny Aya (Appendix~\ref{sec:appendix-prompt-ablation}).
+\end{rvblock}
+% [old 2026-12-10, first revision] ... which means that the structured specification adds little beyond the context itself, while the cultural-adaptation brief adds 2.2 points pooled and raises every setup except Tiny Aya.
+% [addressed 2026-12-10] user comment: make this much shorter and focus on what is not obvious from the table.
+% [old 2026-12-10]
+% We compare six interpreter briefs on a random subset of 1,200 scenarios (100 per direction), all of them paired for seven LLM setups (Table~\ref{tab:prompt-ablation}).
+% With a literal brief and no context, the LLMs perform close to dedicated MT (51.4--63.7\% against 53.6--57.0\% for Google Translate and NLLB-200), and removing the literal instruction gains 3.9 points pooled.
+% Scenario context adds another 4.5 points, after which the neutral brief comes within 0.5 points of the specification-aware brief. The cultural-adaptation brief adds $+2.2$ points over the specification-aware brief.
+% Context and cultural adaptation therefore drive most of the LLM advantage over dedicated MT.
 % [old 2026-12-02]
 % We compare six interpreter briefs on 1,108--1,113 paired difficult scenarios per setup for seven
 % setups as shown in Table~\ref{tab:prompt-ablation}. 
@@ -59,12 +77,13 @@ Context and cultural adaptation therefore drive most of the LLM advantage over d
 % [rev v12] cut for space: Measured interpreter performance therefore depends on context and elicitation, so prompt design is part of the evaluated interpreter setup.
 
 \begin{rvblock}
-\textbf{Post-editing.} Gemini 3.1 Flash Lite also post-edits the finished translations of six setups on the same subset (Appendix~\ref{sec:appendix-post-editing}). Without context, the post-edits reach \tbd{subset v2}{69.2\%} pooled, and the scenario context raises this to \tbd{subset v2}{75.2\%}, mostly on L2 and L3. With context, every input ends at \tbd{subset v2}{74.1--76.7\%}, even SeamlessM4T v2, which starts at \tbd{subset v2}{32.6\%}. This matches Flash Lite translating on its own (\tbd{subset v2}{74.5\%}) and stays below Gemini 3.1 Pro (\tbd{subset v2}{82.2\%}). The post-editor reaches these levels by also correcting meaning, which often means rewriting weak translations.
+\textbf{Post-editing.} Dedicated MT models cannot use the scenario context, and we therefore let Gemini 3.1 Flash Lite post-edit six setups' translations on the same subset (Appendix~\ref{sec:appendix-post-editing}). The scenario context raises the pooled post-edits by 6.0 points, mostly on L2 and L3, and with context every input ends within about two points of Flash Lite's own pass rate as a translator (74.5\%), even SeamlessM4T v2 from 32.6\%, well below Gemini 3.1 Pro (82.2\%), and on weak inputs the post-editor corrects the meaning to the point of translating again.
 \end{rvblock}
+% [user comment 2026-12-10, open] experiment with stronger post-editors, since the post-edits look bounded by the post-editor's own translation quality, and with post-editing briefs that mirror the translation briefs (context, specification-aware, cultural adaptation).
+% [old 2026-12-10]
+% \textbf{Post-editing.} To provide more realistic and better evaluation, we experiment by adding post-editing steps after initial translations by dedicated MT models, specifically to nullify the limitations of not being able to utilize context. We use Gemini 3.1 Flash Lite to post-edit the finished translations of six setups on the same subset (Appendix~\ref{sec:appendix-post-editing}). Without context, the post-edits reach 69.2\% pooled, and the scenario context raises this to 75.2\%, mostly on L2 and L3. With context, every input ends at 74.1--76.7\%, even SeamlessM4T v2, which starts at 32.6\%. This matches or outperforms Flash Lite itself when translating on its own (74.5\%) but stays below Gemini 3.1 Pro (82.2\%). The post-editor reaches these levels by also correcting meaning, which often means rewriting weak translations.
 
 \input{tables/prompt_ablation}
-
-\rvcut{subsection ``Layer and Function Findings'', moved to \S\ref{sec:analysis-layers}}
 
 % [rev 2026-12-04] figure input moved to right after the section heading
 
