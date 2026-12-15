@@ -5,10 +5,7 @@
 \label{sec:data-languages}
 \label{sec:data-construction}
 
-\begin{rvblock}
 The framework covers a complete data-to-evaluation pipeline for interpreter-mediated conversation (Figure~\ref{fig:architecture}). We build it from OpenSubtitles \citep{lison-2016-opensubtitles} in 4 languages, Arabic, Bengali, Indonesian, and Korean, which form 6 language pairs. Alignment checks and difficulty heuristics select the 500 most challenging aligned segments for each pair, and using each segment in both directions gives 6,000 scenarios. We then add conversation context to each scenario, such as the speaker roles, setting, relationship, and communicative purpose, drawn from up to 15 preceding segments (Appendix~\ref{sec:appendix-data-overview}).
-\end{rvblock}
-\rvcut{data-construction details, moved to Appendix~\ref{sec:appendix-data-overview}}
 
 \subsection{Communicative-Goal Checklists}
 \label{sec:method-checklists}
@@ -43,7 +40,7 @@ message, and recipient response against the checklists.
 
 \label{sec:method-multiturn}
 In single-turn evaluation, an utterance is translated once and the recipient
-replies in the target language using only the translation and its own role context. \rv{Multi-turn interaction has 3 modes in our framework.}
+replies in the target language using only the translation and its own role context. Multi-turn interaction has 3 modes in our framework.
 \textbf{Scripted} replays six-turn OpenSubtitles dialogue, where consecutive lines of one speaker form one turn and each turn's response is fixed.
 \textbf{Dynamic-guided} simulates users from a context while following a per-turn intent
 outline based on the user's role context. \textbf{Dynamic-free} removes the role context and
@@ -75,10 +72,7 @@ GlotLID \citep{glotlid-2023} checks the translation language, with accepted dial
 \label{sec:experimental-setup}
 \label{sec:data-models}
 \label{sec:data-judge}
-\begin{rvblock}
 \textbf{Experimental setup.} Ten interpreter setups translate every scenario once. Seven are LLMs, and three are the dedicated MT models Google Translate, NLLB-200, and SeamlessM4T v2. The LLMs receive a cultural-adaptation brief together with the scenario context, and the MT models receive only the source text. The judge is Clef 27B \citep{clef-2026}, a decision model that returns a probability for each criterion and runs zero-shot on local GPUs. Gemini 3.1 Pro, GPT-5.4, and DeepSeek V4 Pro serve as comparison judges (\S\ref{sec:judge-validation}). Appendix~\ref{sec:appendix-experimental-setup} gives the simulated users, the scenario counts, and how we compute confidence intervals.
-\end{rvblock}
-\rvcut{experimental-setup prose, moved to Appendix~\ref{sec:appendix-experimental-setup}}
 
 
 % ===== [removed 2026-12-04; moved to Appendix B (data overview) and Appendix C (experimental setup)] =====
