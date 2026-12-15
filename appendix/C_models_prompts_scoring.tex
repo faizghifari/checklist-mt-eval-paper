@@ -228,7 +228,7 @@ Each target language has its own locally served simulated-user model (Table~\ref
 
 We check the 60,000 single-turn simulated-user replies of the 10 setups. The refusal scan uses the final dataset, and the language and context checks use the replies from before the safety filter and the Bengali repair (Appendix~\ref{sec:appendix-bengali-repair}).
 
-\textbf{Model choice.} Each simulated-user model is a monolingual or regional specialist. The simulated user only reads target-language text and \rv{replies in that language. It needs no cross-lingual ability, and a specialist} does not leak source-language text into a reply meant to come from a native speaker.
+\textbf{Model choice.} Each simulated-user model is a monolingual or regional specialist. \rv{Because the simulated user only reads and replies in the target language, it needs no cross-lingual ability, and a specialist model} does not leak source-language text into a reply meant to come from a native speaker.
 
 \textbf{Language fidelity.} GlotLID \citep{glotlid-2023}, with the same accepted dialect codes as \S\ref{sec:method-judge}, flags at most 3.7\% of Arabic, Bengali, and Korean replies in every setup. It flags 7.6--12.9\% of Indonesian replies because casual register falls just under the 0.9 confidence cutoff, although GlotLID still labels them Indonesian.
 
