@@ -14,39 +14,40 @@
 % self-preference-bias risk, addressed by planning full GPT-5.4 as a different-vendor-family
 % frontier cross-check interpreter.
 
-\subsection{Experimental Setup}
-\label{sec:appendix-experimental-setup}
-\rvnote{moved from \S\ref{sec:experimental-setup}}
-\textbf{Interpreters.} The 10 interpreter setups are Gemini 3.1 Pro and Gemini 3.1 Flash Lite
-\citep{geminiteam-2023,gemini31-modelcard}, DeepSeek V4 Pro and Flash
-\citep{deepseekv4-2026}, GPT-5.4 Mini \citep{gpt54mini-blog}, Qwen3.5 Flash
-\citep{qwen3-2025}, Tiny Aya \citep{salamanca2026tinyayabridgingscale}, Google Translate
-\citep{johnson-2017-googlenmt}, NLLB-200 3.3B \citep{nllb-2022}, and SeamlessM4T v2 Large
-\citep{seamlessm4t-2023}, covering LLM and dedicated MT models and both closed and
-open-source setups. By default the interpreter uses a cultural-adaptation brief, which asks for a natural,
-culturally adapted translation of the speaker's intent and includes the scenario context
-(Appendix~\ref{sec:appendix-prompts}), except for the dedicated MT models, which receive only the source text and language pair.
-
-\textbf{Simulated Users and Judges.} Simulated users respond with one locally served model per
-target language, namely Qwen SEA-LION v4 8B VL \citep{qwen3vl-2025,sealion-v4-modelcard} for Indonesian,
-EXAONE 3.5 7.8B Instruct \citep{research-2024-exaone35} for Korean, Command R7B Arabic
-\citep{cohere-2025-commandr7barabic} for Arabic, and TigerLLM 9B Instruct
-\citep{raihan-2025-tigerllm} for Bengali.
-The judge is Clef 27B \citep{clef-2026}, a decision model that returns a probability for each yes/no criterion. It runs zero-shot in 4-bit precision on local GPUs, with one call per scenario covering the whole checklist.
-Gemini 3.1 Pro, GPT-5.4, and DeepSeek V4 Pro serve as comparison judges (\S\ref{sec:judge-validation}).
-Each setup produced one output per scenario.
-Confidence intervals use 10,000 paired bootstrap resamples of scenarios, stratified by direction.
-
-\textbf{Data.} The single-turn study uses 6,000 directed scenarios, with checklists averaging 16.1
-criteria per scenario (range 7--34) on all 10 setups.
-Scripted multi-turn uses 600 real six-turn OpenSubtitles dialogues, 100 per pair, with
-speaker turns aligned across the subtitles of the two languages (Appendix~\ref{sec:appendix-multiturn-pilot}).
-It covers
-5 interpreter setups (Gemini 3.1 Flash Lite with and without history, Qwen3.5 Flash, NLLB-200,
-Tiny Aya) over 3,000 setup-conversations. Dynamic mode covers 2 interpreters (Gemini 3.1 Flash Lite and
-Qwen3.5 Flash), guided and free, over 1,000 conversations. Turn-level checklists average
-8.5 L1--L3 criteria per scripted turn (range 5--17) and 10.4 per dynamic turn (range 6--22), and conversation-level
-checklists 9.2 (range 6--18).
+% [moved back to \S3 Experimental Setup on 2026-12-18]
+% \subsection{Experimental Setup}
+% \label{sec:appendix-experimental-setup}
+% \rvnote{moved from \S\ref{sec:experimental-setup}}
+% \textbf{Interpreters.} The 10 interpreter setups are Gemini 3.1 Pro and Gemini 3.1 Flash Lite
+% \citep{geminiteam-2023,gemini31-modelcard}, DeepSeek V4 Pro and Flash
+% \citep{deepseekv4-2026}, GPT-5.4 Mini \citep{gpt54mini-blog}, Qwen3.5 Flash
+% \citep{qwen3-2025}, Tiny Aya \citep{salamanca2026tinyayabridgingscale}, Google Translate
+% \citep{johnson-2017-googlenmt}, NLLB-200 3.3B \citep{nllb-2022}, and SeamlessM4T v2 Large
+% \citep{seamlessm4t-2023}, covering LLM and dedicated MT models and both closed and
+% open-source setups. By default the interpreter uses a cultural-adaptation brief, which asks for a natural,
+% culturally adapted translation of the speaker's intent and includes the scenario context
+% (Appendix~\ref{sec:appendix-prompts}), except for the dedicated MT models, which receive only the source text and language pair.
+% 
+% \textbf{Simulated Users and Judges.} Simulated users respond with one locally served model per
+% target language, namely Qwen SEA-LION v4 8B VL \citep{qwen3vl-2025,sealion-v4-modelcard} for Indonesian,
+% EXAONE 3.5 7.8B Instruct \citep{research-2024-exaone35} for Korean, Command R7B Arabic
+% \citep{cohere-2025-commandr7barabic} for Arabic, and TigerLLM 9B Instruct
+% \citep{raihan-2025-tigerllm} for Bengali.
+% The judge is Clef 27B \citep{clef-2026}, a decision model that returns a probability for each yes/no criterion. It runs zero-shot in 4-bit precision on local GPUs, with one call per scenario covering the whole checklist.
+% Gemini 3.1 Pro, GPT-5.4, and DeepSeek V4 Pro serve as comparison judges (\S\ref{sec:judge-validation}).
+% Each setup produced one output per scenario.
+% Confidence intervals use 10,000 paired bootstrap resamples of scenarios, stratified by direction.
+% 
+% \textbf{Data.} The single-turn study uses 6,000 directed scenarios, with checklists averaging 16.1
+% criteria per scenario (range 7--34) on all 10 setups.
+% Scripted multi-turn uses 600 real six-turn OpenSubtitles dialogues, 100 per pair, with
+% speaker turns aligned across the subtitles of the two languages (Appendix~\ref{sec:appendix-multiturn-pilot}).
+% It covers
+% 5 interpreter setups (Gemini 3.1 Flash Lite with and without history, Qwen3.5 Flash, NLLB-200,
+% Tiny Aya) over 3,000 setup-conversations. Dynamic mode covers 2 interpreters (Gemini 3.1 Flash Lite and
+% Qwen3.5 Flash), guided and free, over 1,000 conversations. Turn-level checklists average
+% 8.5 L1--L3 criteria per scripted turn (range 5--17) and 10.4 per dynamic turn (range 6--22), and conversation-level
+% checklists 9.2 (range 6--18).
 
 \subsection{Interpreter, Generator, and Judge Access}
 Table~\ref{tab:model-access} lists the access name and settings of every model. API models otherwise use their provider-default generation settings, and all were accessible during the evaluation and paper submission window.
@@ -288,9 +289,10 @@ We check the 60,000 single-turn simulated-user replies of the 10 setups. The ref
 \paragraph{Failure handling.}
 All setups keep the same 6,000-scenario denominator. 5 records have no usable translation (3 empty NLLB-200 outputs, and one Gemini 3.1 Pro and one SeamlessM4T v2 translation request that returned nothing) and fail every criterion with a pass rate of 0. No record is dropped.
 
-\paragraph{Criteria-weighting sensitivity.}
-\label{sec:appendix-criteria-weighting}
-The pass rate (\S\ref{sec:method-judge}) counts every criterion equally. Because all setups are judged against the same checklist, we can also weight each criterion by how often the 10 setups fail it, or reweight by layer, by the Meaningfulness of its function (Appendix~\ref{sec:appendix-checklist-meaningfulness}), or by function. \rv{These scores use the criteria before LaBSE deduplication, and the equal-weight values therefore differ slightly} from Figure~\ref{fig:central-results}. Weighting by difficulty lowers all pass rates, since hard criteria count more, and only swaps Gemini 3.1 Flash Lite and DeepSeek V4 Pro, which stay within 2.2 points of each other. The other weightings keep the ranking of the 10 setups.
+% [moved 2026-12-18] criteria weighting now in \S5.3 (Layers), with numbers
+% \paragraph{Criteria-weighting sensitivity.}
+% \label{sec:appendix-criteria-weighting}
+% The pass rate (\S\ref{sec:method-judge}) counts every criterion equally. Because all setups are judged against the same checklist, we can also weight each criterion by how often the 10 setups fail it, or reweight by layer, by the Meaningfulness of its function (Appendix~\ref{sec:appendix-checklist-meaningfulness}), or by function. \rv{These scores use the criteria before LaBSE deduplication, and the equal-weight values therefore differ slightly} from Figure~\ref{fig:central-results}. Weighting by difficulty lowers all pass rates, since hard criteria count more, and only swaps Gemini 3.1 Flash Lite and DeepSeek V4 Pro, which stay within 2.2 points of each other. The other weightings keep the ranking of the 10 setups.
 
 \paragraph{Generator without failure-point grounding.}
 \label{sec:appendix-layer-ablation}
