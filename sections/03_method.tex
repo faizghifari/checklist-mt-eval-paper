@@ -5,7 +5,16 @@
 \label{sec:data-languages}
 \label{sec:data-construction}
 
-The framework covers a complete data-to-evaluation pipeline for interpreter-mediated conversation (Figure~\ref{fig:architecture}). We build it from OpenSubtitles \citep{lison-2016-opensubtitles} in 4 languages, Arabic, Bengali, Indonesian, and Korean, which form 6 language pairs. Alignment checks and difficulty heuristics select the 500 most challenging aligned segments for each pair, and using each segment in both directions gives 6,000 scenarios. We then add conversation context to each scenario, such as the speaker roles, setting, relationship, and communicative purpose, drawn from up to 15 preceding segments (Appendix~\ref{sec:appendix-data-overview}).
+Our framework covers a complete data-to-evaluation pipeline for interpreter-mediated conversation (Figure~\ref{fig:architecture}). We build it from OpenSubtitles \citep{lison-2016-opensubtitles}, a movie- and
+television-subtitle corpus under the ODC-By 1.0 license, using 4 languages (Arabic \textsc{arb},
+Bengali \textsc{ben}, Indonesian \textsc{ind}, and Korean \textsc{kor}). A bilingual alignment
+check and heuristics based on LaBSE similarity \citep{feng-etal-2022-language}, length ratio, and word
+coverage yield segments that are cleaner, lower-risk, aligned, and challenging enough to separate
+literal fidelity from communicative success. Weighting language-specific and language-agnostic features (e.g., script, length, pronoun asymmetries) by hand, we select the top 500 aligned segments per unordered pair. Bidirectional
+augmentation yields 6,000 scenarios. Segments removed by the post-hoc safety filter (Appendix~\ref{sec:appendix-content-filter}) are replaced by the next-ranked ones that pass it.
+We then augment each scenario with
+conversation context such as speaker roles, setting, relationship, and communicative purpose, drawn
+from up to 15 preceding segments (Appendix~\ref{sec:appendix-difficulty-scoring}).
 
 \subsection{Communicative-Goal Checklists}
 \label{sec:method-checklists}
@@ -62,86 +71,38 @@ For scenario $s$, we define
   p_s &= |C_s|^{-1}\sum_{c \in C_s}\mathbf{1}[P_c\geq\tau].
   \end{aligned}
 \]
-For the single-turn benchmark, the pass rate is the unweighted mean of $p_s$ over all
+For the single-turn benchmark, the default pass rate is the unweighted mean of $p_s$ over all
 6,000 directed scenarios, and layer rates average scenarios within each layer.
-Appendix~\ref{sec:appendix-criteria-weighting} provides results for a difficulty-weighted
-alternative. Multi-turn evaluation applies the same calculation per turn and scores the
+Multi-turn evaluation applies the same calculation per turn and scores the
 conversation-level checklist once against the transcript.
 GlotLID \citep{glotlid-2023} checks the translation language, with accepted dialect and macrolanguage codes for Arabic and Indonesian targets and a strict sensitivity analysis in Appendix~\ref{sec:appendix-lid}.
 
+\subsection{Experimental Setup}
 \label{sec:experimental-setup}
 \label{sec:data-models}
 \label{sec:data-judge}
-\textbf{Experimental setup.} Ten interpreter setups translate every scenario once. Seven are LLMs, and three are the dedicated MT models Google Translate, NLLB-200, and SeamlessM4T v2. The LLMs receive a cultural-adaptation brief together with the scenario context, and the MT models receive only the source text. The judge is Clef 27B \citep{clef-2026}, a decision model that returns a probability for each criterion and runs zero-shot on local GPUs. Gemini 3.1 Pro, GPT-5.4, and DeepSeek V4 Pro serve as comparison judges (\S\ref{sec:judge-validation}). Appendix~\ref{sec:appendix-experimental-setup} gives the simulated users, the scenario counts, and how we compute confidence intervals.
+\textbf{Interpreters.} The 10 interpreter setups are Gemini 3.1 Pro and Gemini 3.1 Flash Lite
+\citep{geminiteam-2023,gemini31-modelcard}, DeepSeek V4 Pro and Flash
+\citep{deepseekv4-2026}, GPT-5.4 Mini \citep{gpt54mini-blog}, Qwen3.5 Flash
+\citep{qwen3-2025}, Tiny Aya \citep{salamanca2026tinyayabridgingscale}, Google Translate
+\citep{johnson-2017-googlenmt}, NLLB-200 3.3B \citep{nllb-2022}, and SeamlessM4T v2 Large
+\citep{seamlessm4t-2023},
+covering LLM and dedicated MT models from both closed and open-source. 
+By default the interpreter uses a cultural-adaptation brief, which asks for a natural,
+culturally adapted translation of the speaker's intent and includes the scenario context
+(Appendix~\ref{sec:appendix-prompts}), except for the dedicated MT models, which receive only the source text and language pair.
 
+\textbf{Simulated Users and Judges.} Simulated users respond with one locally served model per
+target language, namely Qwen SEA-LION v4 8B VL \citep{qwen3vl-2025,sealion-v4-modelcard} for Indonesian,
+EXAONE 3.5 7.8B Instruct \citep{research-2024-exaone35} for Korean, Command R7B Arabic
+\citep{cohere-2025-commandr7barabic} for Arabic, and TigerLLM 9B Instruct
+\citep{raihan-2025-tigerllm} for Bengali.
+The judge is Clef 27B \citep{clef-2026}, a decision model that returns a probability for each yes/no criterion. 
+It runs zero-shot in 4-bit precision on local GPUs, with one call per scenario covering the whole checklist.
+Gemini 3.1 Pro, GPT-5.4, and DeepSeek V4 Pro serve as comparison judges (\S\ref{sec:judge-validation}).
+Confidence intervals use 10,000 paired bootstrap resamples of scenarios, stratified by direction (Appendix~\ref{sec:appendix-model-roster}).
 
-% ===== [removed 2026-12-04; moved to Appendix B (data overview) and Appendix C (experimental setup)] =====
-% --- old Data Construction body (now Appendix B.1) ---
-% Our framework covers a complete data-to-evaluation pipeline for interpreter-mediated conversation
-% (Figure~\ref{fig:architecture}). We build it from OpenSubtitles \citep{lison-2016-opensubtitles}, a movie- and
-% television-subtitle corpus under the ODC-By 1.0 license, using 4 languages (Arabic \textsc{arb},
-% Bengali \textsc{ben}, Indonesian \textsc{ind}, and Korean \textsc{kor}). A bilingual alignment
-% check and heuristics based on LaBSE similarity \citep{feng-etal-2022-language}, length ratio, and word
-% coverage yield segments that are cleaner, lower-risk, aligned, and challenging enough to separate
-% literal fidelity from communicative success. Heuristic features come from each language's
-% linguistic characteristics and cultural context, plus language-agnostic ones such as script,
-% length, and pronoun asymmetries.
-% Manually weighting these, we select the top 500 aligned segments per unordered pair. Bidirectional
-% augmentation yields 6,000 scenarios. Segments removed by the post-hoc safety filter (Appendix~\ref{sec:appendix-content-filter}) are replaced by the next-ranked ones that pass it.
-% % [rev 2026-11-25] user decision: Bengali repair is described in App B.6 only, not in the main text (removed clause:
-% % ", as are vowel-stripped Bengali segments (Appendix~\ref{sec:appendix-bengali-repair})").
-%  We then augment each scenario with
-% conversation context such as speaker roles, setting, relationship, and communicative purpose, drawn
-% from up to 15 preceding segments
-% % [rev 2026-11-25] generator prompt uses prev_context only (augment_opensubs_maps._render_prompt/_build_context_digest; rule 8 'previous context window only'); after_context is stored but never sent.
-% (Appendix~\ref{sec:appendix-difficulty-scoring}).
-%
-% --- old Experimental Setup subsection (now Appendix C.1) ---
-% \subsection{Experimental Setup}
-% \label{sec:experimental-setup}
-% \label{sec:data-models}
-% \label{sec:data-judge}
-%
-% \textbf{Interpreters.} The 10 interpreter setups are Gemini 3.1 Pro and Gemini 3.1 Flash Lite
-% \citep{geminiteam-2023,gemini31-modelcard}, DeepSeek V4 Pro and Flash
-% \citep{deepseekv4-2026}, GPT-5.4 Mini \citep{gpt54mini-blog}, Qwen3.5 Flash
-% \citep{qwen3-2025}, Tiny Aya \citep{salamanca2026tinyayabridgingscale}, Google Translate
-% \citep{johnson-2017-googlenmt}, NLLB-200 3.3B \citep{nllb-2022}, and SeamlessM4T v2 Large
-% \citep{seamlessm4t-2023}, covering LLM and dedicated MT models and both closed and
-% open-source setups. By default the interpreter uses a cultural-adaptation brief, which asks for a natural,
-% culturally adapted translation of the speaker's intent and includes the scenario context
-% (Appendix~\ref{sec:appendix-prompts}), except for the dedicated MT models, which receive only the source text and language pair. 
-% % We compare both groups under the same raw-text input in \S\ref{sec:analysis-prompting}.
-%
-% \textbf{Simulated Users and Judges.} Simulated users respond with one locally served model per
-% target language, namely Qwen SEA-LION v4 8B VL \citep{qwen3vl-2025,sealion-v4-modelcard} for Indonesian,
-% EXAONE 3.5 7.8B Instruct \citep{research-2024-exaone35} for Korean, Command R7B Arabic
-% \citep{cohere-2025-commandr7barabic} for Arabic, and TigerLLM 9B Instruct
-% \citep{raihan-2025-tigerllm} for Bengali.
-% % \rvold{We use Gemini 3.1 Pro as the primary judge, and each setup produced one output per scenario.}
-% % \rvold{We use Clef 27B \citep{clef-2026}, a decision model, as judge, run zero-shot in 4-bit precision on local GPUs with one call per scenario covering its whole checklist.}
-% The judge is Clef 27B \citep{clef-2026}, a decision model that returns a probability for each yes/no criterion. It runs zero-shot in 4-bit precision on local GPUs, with one call per scenario covering the whole checklist.
-% % Its input is the LLM judge prompt (Appendix~\ref{sec:appendix-prompts}) with only the answer-format instructions removed. 
-% Gemini 3.1 Pro, GPT-5.4, and DeepSeek V4 Pro serve as comparison judges (\S\ref{sec:judge-validation}).
-% Each setup produced one output per scenario.
-% Confidence intervals use 10,000 paired bootstrap resamples of scenarios, stratified by direction
-% (Appendix~\ref{sec:appendix-model-roster}).
-%
-% \textbf{Data.} The single-turn study uses 6,000 directed scenarios, with checklists averaging 16.1
-% criteria per scenario (range 7--34) on all 10 setups. 
-% % \rvold{Multi-turn conversations come from the same
-% % pool, with scripted transcripts augmented by an LLM to $n=6$ turns from the seeding context window
-% % and dynamic-mode transcripts produced live by the simulated users during evaluation
-% % (\S\ref{sec:method-multiturn}). Scripted multi-turn covers 5 interpreter configurations (Gemini 3.1
-% % Flash-Lite with and without history, Qwen3.5 Flash, NLLB-200 3.3B, Tiny Aya) over 3,675
-% % system-conversations, and dynamic mode covers 2 interpreters (Gemini 3.1 Flash-Lite and Qwen3.5
-% % Flash), guided vs.\ free, over 1,000. Multi-turn checklists are turn-level (5.5 criteria per turn,
-% % range 3--9) plus one conversation-level checklist (9.2 criteria, range 5--12).}
-% Scripted multi-turn uses 600 real six-turn OpenSubtitles dialogues, 100 per pair, with
-% speaker turns aligned across the subtitles of the two languages (Appendix~\ref{sec:appendix-multiturn-pilot}).
-% It covers
-% 5 interpreter setups (Gemini 3.1 Flash Lite with and without history, Qwen3.5 Flash, NLLB-200,
-% Tiny Aya) over 3,000 setup-conversations. Dynamic mode covers 2 interpreters (Gemini 3.1 Flash Lite and
-% Qwen3.5 Flash), guided and free, over 1,000 conversations. Turn-level checklists average
-% 8.5 L1--L3 criteria per scripted turn (range 5--17) and 10.4 per dynamic turn (range 6--22), and conversation-level
-% checklists 9.2 (range 6--18).
+\textbf{Data.} The single-turn study uses 6,000 directed scenarios, with checklists averaging 16.1 criteria per scenario (range 7--34). Scripted multi-turn uses 600 real six-turn OpenSubtitles dialogues, 100 per pair (Appendix~\ref{sec:appendix-multiturn-pilot}).
+% [cut 2026-12-18, details in 4.2 and App G] \textbf{Data.} The single-turn study uses 6,000 directed scenarios, with checklists averaging 16.1 criteria per scenario (range 7--34) on all 10 setups. Scripted multi-turn uses 600 real six-turn OpenSubtitles dialogues, 100 per pair, with speaker turns aligned across the subtitles of the two languages (Appendix~\ref{sec:appendix-multiturn-pilot}). It covers 5 interpreter setups (Gemini 3.1 Flash Lite with and without history, Qwen3.5 Flash, NLLB-200, Tiny Aya) over 3,000 setup-conversations. Dynamic mode covers 2 interpreters (Gemini 3.1 Flash Lite and Qwen3.5 Flash), guided and free, over 1,000 conversations. Turn-level checklists average 8.5 L1--L3 criteria per scripted turn (range 5--17) and 10.4 per dynamic turn (range 6--22), and conversation-level checklists 9.2 (range 6--18).
+% [old 2026-12-18, short version while the details were in Appendix C.1]
+% \textbf{Experimental setup.} Ten interpreter setups translate every scenario once. Seven are LLMs, and three are the dedicated MT models Google Translate, NLLB-200, and SeamlessM4T v2. The LLMs receive a cultural-adaptation brief together with the scenario context, and the MT models receive only the source text. The judge is Clef 27B \citep{clef-2026}, a decision model that returns a probability for each criterion and runs zero-shot on local GPUs. Gemini 3.1 Pro, GPT-5.4, and DeepSeek V4 Pro serve as comparison judges (\S\ref{sec:judge-validation}). Appendix~\ref{sec:appendix-experimental-setup} gives the simulated users, the scenario counts, and how we compute confidence intervals.

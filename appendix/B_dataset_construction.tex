@@ -36,22 +36,23 @@
 % also have missing embedding-similarity values, so the frozen evidence does not support claiming
 % that LaBSE selected the final records. LaBSE is verified for checklist deduplication.
 
-\subsection{Data Construction Overview}
-\label{sec:appendix-data-overview}
-\rvnote{moved from \S\ref{sec:data-construction}}
-We build the pipeline (Figure~\ref{fig:architecture}) from OpenSubtitles \citep{lison-2016-opensubtitles}, a movie- and
-television-subtitle corpus under the ODC-By 1.0 license, using 4 languages (Arabic \textsc{arb},
-Bengali \textsc{ben}, Indonesian \textsc{ind}, and Korean \textsc{kor}). A bilingual alignment
-check and heuristics based on LaBSE similarity \citep{feng-etal-2022-language}, length ratio, and word
-coverage yield segments that are cleaner, lower-risk, aligned, and challenging enough to separate
-literal fidelity from communicative success. Heuristic features come from each language's
-linguistic characteristics and cultural context, plus language-agnostic ones such as script,
-length, and pronoun asymmetries.
-Manually weighting these, we select the top 500 aligned segments per unordered pair. Bidirectional
-augmentation yields 6,000 scenarios. Segments removed by the post-hoc safety filter (Appendix~\ref{sec:appendix-content-filter}) are replaced by the next-ranked ones that pass it.
-We then augment each scenario with
-conversation context such as speaker roles, setting, relationship, and communicative purpose, drawn
-from up to 15 preceding segments.
+% [moved back to \S3.1 on 2026-12-18]
+% \subsection{Data Construction Overview}
+% \label{sec:appendix-data-overview}
+% \rvnote{moved from \S\ref{sec:data-construction}}
+% We build the pipeline (Figure~\ref{fig:architecture}) from OpenSubtitles \citep{lison-2016-opensubtitles}, a movie- and
+% television-subtitle corpus under the ODC-By 1.0 license, using 4 languages (Arabic \textsc{arb},
+% Bengali \textsc{ben}, Indonesian \textsc{ind}, and Korean \textsc{kor}). A bilingual alignment
+% check and heuristics based on LaBSE similarity \citep{feng-etal-2022-language}, length ratio, and word
+% coverage yield segments that are cleaner, lower-risk, aligned, and challenging enough to separate
+% literal fidelity from communicative success. Heuristic features come from each language's
+% linguistic characteristics and cultural context, plus language-agnostic ones such as script,
+% length, and pronoun asymmetries.
+% Manually weighting these, we select the top 500 aligned segments per unordered pair. Bidirectional
+% augmentation yields 6,000 scenarios. Segments removed by the post-hoc safety filter (Appendix~\ref{sec:appendix-content-filter}) are replaced by the next-ranked ones that pass it.
+% We then augment each scenario with
+% conversation context such as speaker roles, setting, relationship, and communicative purpose, drawn
+% from up to 15 preceding segments.
 
 \subsection{Worthiness Formula}
 \label{sec:appendix-worthiness-formula}
