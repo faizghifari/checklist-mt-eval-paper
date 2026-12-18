@@ -7,10 +7,13 @@
 \label{sec:results-headline}
 
 Figure~\ref{fig:central-results} reports the single-turn scenario pass rate for all 10 interpreter
-setups by language and checklist layer, from 81.6\% for Gemini 3.1 Pro to 32.3\% for SeamlessM4T v2. Under their default setups, most LLM interpreters,
-except the smallest, Tiny Aya, significantly outperform the dedicated MT models. 
-Every pair of setups differs significantly except Flash Lite and Qwen3.5 Flash, and efficient LLMs sit within 3.8 points of each other, while frontier models are stronger but considerably more expensive.
-However, LLMs use the scenario context and the cultural-adaptation brief, while the dedicated MT
+setups by language and checklist layer.
+% from 81.6\% for Gemini 3.1 Pro to 32.3\% for SeamlessM4T v2. 
+Under their default setups, most LLM interpreters,
+except Tiny Aya, significantly outperform the dedicated MT models. 
+Every pair of setups differs significantly except Flash Lite and Qwen3.5 Flash.
+Efficient LLMs performs similarly, while frontier models are stronger but more expensive.
+However, LLMs use the context and the cultural-adaptation brief, while the dedicated MT
 models get only the source text, which we discuss further in \S\ref{sec:analysis-prompting}.
 \label{sec:results-languages}%
 Language effect is significant in both roles (both $p<0.001$). Indonesian is easiest and Korean hardest in both roles, and Arabic is harder to translate \emph{into} than \emph{from}, which we attribute to a problem of adapting into Arabic (Appendix~\ref{sec:appendix-stats-source-lang}).
