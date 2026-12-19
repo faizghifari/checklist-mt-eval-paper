@@ -1,23 +1,24 @@
 \section{Multi-Turn Conversation Study}
 \label{sec:appendix-multiturn-pilot}
-\rvnote{Figure~\ref{fig:multiturn-combined} moved from \S\ref{sec:results-multiturn}}
-\begin{figure*}[t]
-  \centering
-  \begin{subfigure}[t]{0.49\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/fig-multiturn-overview-a-clef.pdf}
-    \caption{Real scripted dialogue.}
-    \label{fig:multiturn-main}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.49\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/fig-multiturn-overview-b-clef.pdf}
-    \caption{Dynamic conversations by guidance.}
-    \label{fig:multiturn-dynamic}
-  \end{subfigure}
-  \caption{Multi-turn results pooled over pairs. Per-pair results are in Appendices~\ref{sec:appendix-multiturn-scripted} and~\ref{sec:appendix-multiturn-dynamic}.}
-  \label{fig:multiturn-combined}
-\end{figure*}
+% [cut 2026-12-18] two-panel fig:multiturn-combined; panel (a) duplicated Figure fig:multiturn-scripted in 4.2, panel (b) now in G.3
+% \rvnote{Figure~\ref{fig:multiturn-combined} moved from \S\ref{sec:results-multiturn}}
+% \begin{figure*}[t]
+%   \centering
+%   \begin{subfigure}[t]{0.49\textwidth}
+%     \centering
+%     \includegraphics[width=\linewidth]{figures/fig-multiturn-overview-a-clef.pdf}
+%     \caption{Real scripted dialogue.}
+%     \label{fig:multiturn-main}
+%   \end{subfigure}\hfill
+%   \begin{subfigure}[t]{0.49\textwidth}
+%     \centering
+%     \includegraphics[width=\linewidth]{figures/fig-multiturn-overview-b-clef.pdf}
+%     \caption{Dynamic conversations by guidance.}
+%     \label{fig:multiturn-dynamic}
+%   \end{subfigure}
+%   \caption{Multi-turn results pooled over pairs. Per-pair results are in Appendices~\ref{sec:appendix-multiturn-scripted} and~\ref{sec:appendix-multiturn-dynamic}.}
+%   \label{fig:multiturn-combined}
+% \end{figure*}
 % [rv-removed] 
 % [rv-removed] % This section gives the per-pair results behind \S\ref{sec:results-multiturn}. Success rate is the
 % [rv-removed] % fraction of function-grounded checklist criteria met.
@@ -120,8 +121,7 @@
 % [rv-removed] % conversation's average score independently of checklist depth. We do not measure a per-turn
 % [rv-removed] % difficulty score for turns 1--5 in this work, so this remains a hypothesis rather than a tested
 % [rv-removed] % effect.
-% Table tab:prompt-ablation-full (Appendix H.1) is input here so it floats to the page where H starts
-\input{tables/prompt_ablation_full}
+% [moved 2026-12-18] \input{tables/prompt_ablation_full} now in Appendix H.1
 \subsection{Real Dialogue Construction}
 % [rev 2026-10-16] G.1 split into two paragraphs (construction; checklists and judging). Turn-checklist context
 % corrected to the 15 preceding subtitle lines (research/multiturn/stage4_real_dialogue/build_turn_rows.py, N_PREV=15).
@@ -150,7 +150,7 @@ Turn-level checklists use the single-turn template, with the 15 preceding subtit
 
 \subsection{Scripted Mode by Pair}
 \label{sec:appendix-multiturn-scripted}
-Flash Lite with history leads in every pair (75.1--80.1\%). \rv{Over the 3,600 matched turns, history raises its L1, L2, and L3 pass rates by 0.8 [0.4, 1.3], 5.2 [4.4, 6.1], and 5.0 [4.1, 5.9] points, and its turn-level gain is significant in all 6 pairs ($+3.5$ to $+5.3$ points per pair).} NLLB-200 and Tiny Aya are weakest on the three Korean pairs (47.1--55.6\%) and strongest on Arabic--Bengali, Arabic--Indonesian, and Bengali--Indonesian (60.9--70.0\%).
+Flash Lite with history leads in every pair (75.1--80.1\%). \rv{Over the 3,600 matched turns, history raises its L1, L2, and L3 pass rates by 0.8 [0.4, 1.3], 5.2 [4.4, 6.1], and 5.0 [4.1, 5.9] points, and its turn-level gain ranges from $+3.5$ to $+5.3$ points per pair, significant in each.} NLLB-200 and Tiny Aya are weakest on the three Korean pairs (47.1--55.6\%) and strongest on Arabic--Bengali, Arabic--Indonesian, and Bengali--Indonesian (60.9--70.0\%).
 % [rev 2026-12-01] moved back from \S5 (Figure 4 shows the pooled history gain)
 % [removed 2026-12-02, user] \input{tables/multiturn_context}
 
@@ -164,8 +164,17 @@ Flash Lite with history leads in every pair (75.1--80.1\%). \rv{Over the 3,600 m
 
 \subsection{Dynamic Mode}
 \label{sec:appendix-multiturn-dynamic}
-Dynamic conversations are produced live by the simulated users (\S\ref{sec:method-multiturn}) and scored with
-the single-turn template without a reference translation. Arabic simulated-user turns ended with a leaked
+\rv{Dynamic conversations are produced live by the simulated users (\S\ref{sec:method-multiturn}) for Flash Lite and Qwen3.5 Flash, with 73 to 89 conversations per setup and pair (500 per setup, 336 guided and 164 free), and scored with
+the single-turn template without a reference translation (Figure~\ref{fig:multiturn-dynamic}).}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig-multiturn-overview-b-clef.pdf}
+  \caption{\rv{Dynamic conversations by guidance, pooled over the 6 pairs.}}
+  \label{fig:multiturn-dynamic}
+\end{figure}
+% [old 2026-12-18] Dynamic conversations are produced live by the simulated users (\S\ref{sec:method-multiturn}) and scored with
+% the single-turn template without a reference translation.
+Arabic simulated-user turns ended with a leaked
 end-of-turn token, which we strip before checklist generation and judging (1,572 turns).
 Free conversations score higher than guided ones at conversation level in 5 of the 12 setup--pair combinations (Figure~\ref{fig:multiturn-guided-vs-free-main}).
 \begin{figure}[htbp]
