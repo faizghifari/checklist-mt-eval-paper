@@ -28,4 +28,5 @@
 .DS_Store
 Thumbs.db
 
-*.md_viz_options/
+*.md
+_viz_options/
