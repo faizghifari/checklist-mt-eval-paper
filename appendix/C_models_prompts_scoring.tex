@@ -235,7 +235,9 @@ We check the 60,000 single-turn simulated-user replies of the 10 setups. The ref
 
 \textbf{Safety refusals.} A multilingual keyword scan finds replies that break character with a safety refusal (``my programming forbids...''), from 1.1--2.6\% of Indonesian turns to 6.1--11.9\% of Bengali turns across setups. Excluding these turns raises each setup's pass rate by 0.15 to 0.27 points and Bengali's by 0.\rv{95 points, which is too small for the refusals to bias the pass rates.}
 
-\textbf{Context adherence.} The LaBSE similarity between each reply and its own conversation context exceeds a shuffled-context baseline in all 40 setup--language groups, by 0.14 to 0.21. Few replies are generic (0.5--8\%), and only SeamlessM4T v2 produces near-duplicate replies (1--1.5\%), which follow from its weaker translations. The simulated users therefore respond to their own context.
+\textbf{Context adherence.} The LaBSE similarity between each reply and its own conversation context exceeds a shuffled-context baseline in all 40 setup--language groups, by 0.14 to 0.21. Few replies are generic (0.5--8\%), and only SeamlessM4T v2 produces near-duplicate replies (1--1.5\%), which follow from its weaker translations.
+% [old 2026-12-18] The simulated users therefore respond to their own context.
+
 % [old 2026-12-02 C.4]
 % Since the user is simulated, we validate this design against all 60,000 single-turn
 % \texttt{user\_b\_response} records across the 10 interpreter setups before the post-hoc safety
@@ -301,6 +303,7 @@ L3 is the only layer tied to a specific prompt requirement. Before writing crite
 
 \paragraph{Layers under an independent generator.}
 \label{sec:appendix-generator-layers}
+\label{sec:appendix-selfpref}
 On the difficult scenarios of the generator test (\S\ref{sec:judge-validation-shared}) that have criteria in all three layers (465 under Clef and 462 under Gemini 3.1 Pro), we compare layer pass rates between the two checklist sets. With checklists written by GPT-5.4, L2 and L3 still stay below L1 for all 10 setups under both judges, but L2 and L3 become level (Table~\ref{tab:generator-layers}). GPT-5.4 writes fewer L3 criteria and phrases most of them as something to avoid (80\% against 53\% for Gemini 3.1 Pro), and its L3 criteria pass more often even when phrased positively (57.6\% against 30.1\% under Clef). How hard the cultural-social layer looks therefore depends on how strictly the generator writes it, while the gap between L1 and the two higher layers holds for both generators.
 
 The two checklist sets give almost the same setup pass rates (Pearson $r=0.96$ under both judges), and all three rank changes under Clef involve Gemini 3.1 Flash Lite, which falls from 3rd to 6th. The cultural-adaptation brief asks for clarifications in brackets (Appendix~\ref{sec:appendix-prompts}). Flash Lite adds them to 99\% of its translations, against 4--32\% for the other LLMs, and GPT-5.4 \rv{writes more criteria against added content, and Flash Lite passes only 48\%} of these criteria while the other LLMs pass 82--92\%.
@@ -363,8 +366,8 @@ L3 makes up 43--46\% of the criteria in every target language and the most in Ko
 \begin{table}[htbp]
   \centering
   \caption{Mean criteria per scenario by layer and target language, pooled over the
-  6{,}000-scenario dataset. L3 is 42.6--45.8\% of every language's checklist by count
-  (overall 44.0\%, with the L1/L2 shares given in the text).}
+  6{,}000-scenario dataset.}
+  % [old 2026-12-18] caption also said: L3 is 42.6--45.8\% of every language's checklist by count (overall 44.0\%, with the L1/L2 shares given in the text).
   \label{tab:layer-criteria-distribution}
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}lrrrr@{}}
