@@ -1,95 +1,104 @@
-\section{Prompt Ablation, Metric Correlations, and Judging Without a Checklist}
+\section{Brief Ablation and Post-Editing}
 \label{sec:appendix-prompt-ablation}
-
-\subsection{Prompt-Ablation Details}
-\input{tables/prompt_ablation_full}
-
-The ablation evaluates seven setups under six interpreter briefs on \rv{a random subset of 1,200 scenarios, 100 per direction, with all 1,200 scenarios paired across the setups. We check the subset against the main results on the full grid, which use the cultural-adaptation brief, and for every one of the 10 setups the mean over these 1,200 scenarios is within 0.6 points of the mean over all 6,000, with the same ranking of the setups.}
-It changes only the translation brief and available context. Checklist generation and judging
-remain fixed. Each output is scored like the main single-turn results, as the share of the scenario's deduplicated L1--L3 criteria met, without the LID filter. The two neutral briefs replace the literal-translation instruction with ``Translate the message from one language to the other.'' and are the shortest briefs (Appendix~\ref{sec:appendix-prompts}). \rv{A placebo brief of the same length shows that brief length does not explain the gains (Appendix~\ref{sec:appendix-length-placebo}).}
-% [old 2026-12-18]  \rv{With context, the neutral brief comes within 0.5 points of the much longer specification-aware brief, and brief length does not explain the gains (Appendix~\ref{sec:appendix-length-placebo}).} \rvcut{the same result under Gemini 3.1 Pro as judge}
-% [old 2026-12-02] \rv{The literal, specification-aware, and cultural-adaptation briefs grow progressively longer alongside their added content. The two neutral briefs are the shortest, and with context the neutral brief matches the much longer specification-aware brief, so length alone does not explain the gains.}\rvold{The four briefs also grow progressively longer alongside their added content, so the reported gains are not length-matched against a same-length control.}
-
-% [2026-12-02] \input{tables/prompt_ablation_full} moved to appendix/G_multiturn_study.tex so the table floats onto the page where H.1 starts
-
-\rv{In Table~\ref{tab:prompt-ablation-full}, the pass rate rises from the literal to the specification-aware to the cultural-adaptation brief for six of the seven setups. The largest gain from the cultural-adaptation brief goes to Gemini 3.1 Pro (+6.3 points), while Flash Lite's gain is not significant (+0.9, 95\% CI [$-0.2$, $+2.0$]). The exception is Tiny Aya, which scores 4.3 points lower under the cultural-adaptation brief than under the specification-aware brief (95\% CI [3.1, 5.6]) and adds bracketed notes to 28\% of its outputs under the cultural-adaptation brief, against 8\% under the specification-aware brief. Pooled over the seven setups, scenario context adds 1.4, 4.7, and 5.5 points on L1, L2, and L3, and the cultural-adaptation brief adds 1.9 and 3.7 points on L2 and L3 over the specification-aware brief while lowering L1 by 1.1 points.}
-% [old 2026-12-10] same content, split into many \rv{} fragments and short sentences
-% [removed 2026-12-04, subset v2 is a random sample]
-% 3.1 Flash Lite scores
-% 2.7 points higher under the specification-aware brief than under the cultural-adaptation brief, a difference that is significant (95\% CI $[+1.6, +3.9]$). The difficult subset holds the scenarios on which Gemini 3.1 Flash Lite scored lowest under the
-% \rv{cultural-adaptation brief, and selection lowers} its cultural-adaptation pass rate in particular. Its per-setup comparison therefore
-% contains a selection effect and should not be interpreted as a clean population estimate. The
-% pooled comparison in the main text is retained as an intervention study.
-
-% [removed 2026-12-02, folded into the first paragraph]
-% \paragraph{\rv{Neutral briefs.}} \rv{Both literal briefs ask the model to translate directly and literally. The two neutral briefs keep their first lines, with or without the context line, and replace the literal-translation instruction with ``Translate the message from one language to the other.'' (Appendix~\ref{sec:appendix-prompts}). On the same difficult scenarios, the seven setups score 49.3\% pooled under the neutral brief without context, 4.0 points above the literal brief without context (95\% CI $[+3.6, +4.4]$, higher for all seven setups) and 1.8 points above the literal brief with context. With context, the neutral brief scores 53.3\%, 4.0 points above the neutral brief without context ($[+3.6, +4.5]$, all seven setups) and 5.8 points above the literal brief with context ($[+5.4, +6.2]$, all seven setups). It matches the specification-aware brief ($0.0$, $[-0.4, +0.3]$; the specification-aware brief is higher for four of seven setups), and the cultural-adaptation brief scores 2.2 points above it ($[+1.8, +2.7]$, higher for five of seven setups). Gemini 3.1 Flash Lite (56.9\% against 54.6\%) and Tiny Aya (41.0\% against 38.7\%) score higher under the neutral brief with context than under the cultural-adaptation brief, and Gemini 3.1 Pro gains most from the cultural-adaptation brief (67.9\% against 61.0\%). Under Gemini 3.1 Pro as judge, on the 916 difficult scenarios outside Arabic--Bengali, the neutral brief with context scores 56.3\% against 56.2\% for the specification-aware brief and 58.0\% for the cultural-adaptation brief (Clef on the same scenarios: 51.5\%, 51.5\%, 53.9\%). The literal-translation instruction therefore lowers both literal baselines, the structured specification adds nothing over a neutral request with context, and the cultural-adaptation instruction adds a further gain that is largest for the strongest model.}\rvnote{rewritten 2026-12-01 to add neutral + context; rescored later the same day with the main-results score}
-
-\subsection{\texorpdfstring{\rv{LLM Post-Editing}}{LLM Post-Editing}}
-\label{sec:appendix-post-editing}
-
-\begin{rvblock}
-Gemini 3.1 Flash Lite post-edits six translations of each scenario in the ablation subset, with minimal thinking at temperature 0. Google Translate, NLLB-200, SeamlessM4T v2, Tiny Aya, and DeepSeek V4 Flash give their main-grid translations, and GPT-5.4 Mini gives its translation under the literal brief without context. The prompt (Appendix~\ref{sec:appendix-prompts}) asks for edits only to register and formality, politeness, speech-act force, tone, and cultural appropriateness, and tells the post-editor to keep the propositional content and not to retranslate. The post-editor sees the source and the translation, and never the checklist or the reference. We compare three conditions: no further input, the scenario's conversation context, and the context with the language pair's cultural notes that ground the checklist generator. The cultural-adaptation brief does not receive these notes. Clef scores every output as in the ablation, with a new simulated-recipient reply for both the unedited translations and the post-edits, and a missing post-edit fails every criterion (Table~\ref{tab:post-editing}).
-
-Post-editing without context already raises the dedicated MT models and Tiny Aya to 68.2--68.5\%, and DeepSeek V4 Flash gains only 1.2 points. The context adds 6.0 points pooled (95\% CI $[5.4, 6.6]$), between 4.2 and 6.9 per input. Pooled L1, L2, and L3 rise from 94.9, 71.5, and 57.0\% to 96.0, 77.3, and 64.9\%. Adding the cultural notes lowers the pooled pass rate by 1.5 points (95\% CI $[0.8, 2.3]$), with the largest drop on L1, from 96.0 to 93.4\%, and a smaller one on L2, from 77.3 to 75.3\%. The drop is significant for every input except SeamlessM4T v2.
-
-\rv{With context, the post-edits of the dedicated MT models and Tiny Aya end within 0.5 points of Flash Lite's own pass rate under the cultural-adaptation brief (74.5\%, Table~\ref{tab:prompt-ablation-full}), and no difference is significant. The post-edits of GPT-5.4 Mini and DeepSeek V4 Flash end 1.6 [0.5, 2.6] and 2.2 [1.2, 3.2] points higher (paired bootstrap, 10,000 resamples stratified by direction). On weak inputs, the post-editor goes beyond register, tone, and cultural fit.
-% [old 2026-12-18] \rv{With context, every input ends within about two points of Flash Lite's own pass rate when it translates under the cultural-adaptation brief (74.5\%, Table~\ref{tab:prompt-ablation-full}), which suggests that the post-editor's own translation quality sets the level the post-edits reach. On weak inputs, the post-editor also goes beyond the restriction to register, tone, and cultural fit.
-With context, the L1 pass rate of SeamlessM4T v2 rises from 58.5 to 95.4\%, and the median character-level similarity between a translation and its post-edit is 0.54 for SeamlessM4T v2 against 0.86 for DeepSeek V4 Flash, which means that post-editing a weak translation comes close to translating it again from the source.}
-\end{rvblock}
-% [old 2026-12-10]
-% Adding the cultural notes lowers the pooled pass rate by 1.5 points (95\% CI $[0.8, 2.3]$), L1 falls the most, from 96.0 to 93.4\%, and L2 falls from 77.3 to 75.3\%. The drop is significant for five of the six inputs, and SeamlessM4T v2 is the exception.
-% The post-editor does not keep to the restriction on weak inputs. With context, the L1 pass rate of SeamlessM4T v2 rises from 58.5 to 95.4\%. The median character-level similarity between a translation and its post-edit is 0.54 for SeamlessM4T v2 and 0.86 for DeepSeek V4 Flash. Post-editing of weak translations therefore comes close to translating again from the source.
 
 \input{tables/post_editing}
 
-\subsection{Power of the MT-Metric Correlations}
-\label{sec:appendix-stats-power}
-
-Mixing all 10 setups' outputs together ($n\approx60{,}000$) gives Spearman $\rho$ of 0.28 for CometKiwi, 0.36 for GEMBA-MQM, 0.29 for MQM-APE, and 0.44 for RATE (95\% CI within $\pm0.01$). Each of these exceeds every within-setup value \rv{for the two strongest interpreters. The pooled correlation comes almost entirely from} metrics ranking weak MT baselines below strong LLM interpreters.
-% [old 2026-12-02]
-% Table~\ref{tab:mt-metric-blindspots} reports the checklist failures among top-rated translations behind
-% \S\ref{sec:analysis-mtmetrics}, whose Spearman correlations each carry a bootstrap 95\%
-% CI no wider than $\pm0.01$ at the pooled level and $\pm0.02$--$0.03$ per setup over the 10 setups of the MT-metric comparison. The near-zero within-setup correlations for the two
-% strongest interpreters are therefore precise estimates of a near-null relationship, since about 6,000 paired scenario pass rates per setup are enough
-% to rule out a moderate correlation.
-% 
-% % Table moved to the main text (Section 5.1) for the camera-ready.
-% 
-% \textbf{Pooled correlation.} Mixing all 10 setups' outputs together ($n\approx60{,}000$) gives a
-% higher, but misleading, read of CometKiwi $\rho=$0.278 [0.270, 0.285], GEMBA-MQM $\rho=$0.356 [0.348, 0.363], MQM-APE $\rho=$0.289 [0.281, 0.297], RATE $\rho=$0.437 [0.430, 0.444]. Every one of these
-% pooled values exceeds every within-setup value for the two strongest interpreters
-% (\S\ref{sec:analysis-mtmetrics}), so the pooled correlation is driven almost entirely by
-% between-setup variation (a metric correctly ranking a weak MT baseline below a strong LLM
-% interpreter).
-
-\subsection{\texorpdfstring{\rv{Direct Judging Without a Checklist}}{Direct Judging Without a Checklist}}
-\label{sec:appendix-holistic}
-
-\begin{rvblock}
-\textbf{Yes/no questions.} \rv{Clef judged}
-% [old 2026-12-18] \textbf{Yes/no questions.} \rv{We ask whether the scenario context alone explains the gap between our checklist and the MT metrics, and Clef therefore judged}
-every translation with the same input as the main grid (scenario context, source, translation, recipient reply, and
-language checks) and two direct yes/no questions in place of the checklist. H1 is ``The translation lets the recipient
-understand what the speaker meant, with the same intent and tone, in a way that is natural and socially appropriate
-for this conversation'', and H2 is ``This is a good translation of the source message for this conversation''.
-Seven of Gemini 3.1 Pro's translations exceed the judge's input length, which leaves 5,992.
-
-\rv{H1} correlates with CometKiwi at Spearman $\rho=0.34$, against 0.11 for our
-checklist pass rate, and with GEMBA-MQM, MQM-APE, and RATE at 0.14--0.19, against 0.00--0.05. CometKiwi places 243 translations in its top quarter that our checklist fails (pass rate at most 0.6). H1 fails 10.7\% of them (H2 10.3\%), and 1.7\%
-of the top-quarter translations that pass the checklist (H2 1.9\%). Across all 10 setups (59,935 translations), H1 ranks the setups with Kendall
-$\tau=0.78$ against the checklist ranking (H2 0.73), and it fails 19.0\% of the 4,705 translations that CometKiwi
-places in its top quarter and the checklist fails.
-
-\textbf{Direct 0--10 scores.} We also ask for a score from 0 to 10 with the same input and no checklist. The scale is anchored at both ends. A score of 0 means the translation fails to convey what the speaker meant, and 10 means it conveys what the speaker meant with the same intent and tone, naturally and appropriately for this conversation. Gemini 3.1 Pro returns the score as a number, with decimals allowed, through the batch API with low thinking effort and temperature 0. Clef returns a probability for a yes/no statement. We therefore give it ten statements of the form ``This translation deserves a score of at least $k$'' for $k=1,\dots,10$, and its score is the sum of the ten probabilities. We compare both with the checklist pass rate multiplied by 10. Both judges score all of Gemini 3.1 Pro's translations (5,992) and a sample of 50 scenarios per direction for all 10 setups (600 scenarios).
-% [old 2026-12-18] (600 scenarios, seed 20261126), which gives \rv{the ranking of the 10 setups}. / On these, H1 passes 94.4\% and H2 93.5\%. H1 correlates
+% [moved 2026-12-21 from appendix/L_length_analyses.tex]
 
 
-The two judges fail in different ways. Gemini 3.1 Pro gives 99.0\% of the translations a score of 8 or more (mean 9.83) and gives exactly 10 to 82.7\%, 9.5 to 9.0\%, and 9 to 6.1\%. Clef gives only 1.1\% a score of 8 or more (mean 6.58), and half of its scores lie between 6.1 and 7.2. Its probability for ``at least $k$'' falls only from 0.82 at $k=1$ to 0.58 at $k=9$, which keeps the sum in the middle of the scale. The checklist gives 61.6\% a score of 8 or more (mean 7.96).
+\subsection{Brief-Ablation Details}
+% [moved 2026-12-21] \input{tables/prompt_ablation_full} now in appendix/G_multiturn_study.tex
 
-We compare the 243 top-quarter translations that our checklist fails with the other 1,255. Clef scores the failed ones 0.71 points lower and separates the two groups with an AUC of 0.72. Gemini 3.1 Pro scores them 0.15 points lower, with an AUC of 0.57. We also let each judgment flag its 243 lowest top-quarter translations, with ties split in proportion. Chance would catch 16\% of the failed translations, \rv{against 41\% for Clef's score, 27\% for Gemini's, 42\% for H1, and 39\% for H2, and every direct judgment therefore misses most of them even without a fixed threshold.}
+On the 1,200 scenarios of the subset, every setup scores within 0.6 points of its mean on all 6,000 scenarios, with the same ranking. Table~\ref{tab:prompt-ablation-full} scores the outputs without the LID filter. Tiny Aya, the only setup that loses under the cultural-adaptation brief ($-4.3$ points [$-5.6$, $-3.1$] against the specification-aware brief), adds bracketed notes to 28\% of its outputs under it, against 8\%.
 
-\rv{Both judges rank the 10 setups close to the checklist ranking on the 600 scenarios (Kendall $\tau=0.78$ for Clef and 0.73 for Gemini 3.1 Pro), and Gemini's pattern matches known issues with direct LLM scores, which cluster on a few values \citep{liu-2023-geval} and skew high in low-resource and non-Latin-script languages \citep{hada-etal-2024-large}.}
-% [old 2026-12-10] removed closers: "With the same context and no checklist, the judge behaves like a lenient fidelity judge." and "A direct score separates strong setups from weak ones and misses most of the failures inside a strong setup's translations."; opener was "To test whether the scenario context alone explains ..., Clef judged"
-% [old 2026-12-04, direct scoring]
-% The two judges fail in opposite directions. Gemini 3.1 Pro gives 99.0\% of the translations a score of 8 or more (mean 9.83), and Clef gives only 1.1\% a score of 8 or more (mean 6.58), while the checklist gives 61.6\% a score of 8 or more (mean 7.96). Neither direct score separates the 243 top-quarter translations that our checklist fails. Clef scores them 0.71 points lower than the other top-quarter translations, and Gemini 3.1 Pro 0.15 points lower. Both judges rank the 10 setups close to the checklist ranking (Kendall $\tau=0.78$ for Clef and 0.73 for Gemini 3.1 Pro on the 600 scenarios). Both failure patterns match known issues with direct LLM scores, which cluster on a few values \citep{liu-2023-geval} and skew high in low-resource and non-Latin-script languages \citep{hada-etal-2024-large}. A direct score separates strong setups from weak ones and misses the failures inside a strong setup's translations.
-\end{rvblock}
+\subsection{LLM Post-Editing}
+\label{sec:appendix-post-editing}
+% [2026-12-21] Translation Length table placed here so it floats to the right column of this page
+
+
+
+Gemini 3.1 Flash Lite post-edits the translations of six setups on the same subset, with minimal thinking at temperature 0. GPT-5.4 Mini gives its literal translation without context, and the other setups give their main-grid translations. The post-editor sees the source and the translation, never the checklist or the reference, and may edit only register, politeness, speech-act force, tone, and cultural fit (Appendix~\ref{sec:appendix-prompts}). It receives no further input, the scenario context, or the context with the cultural notes that also ground the checklist generator. Each output gets a new simulated-recipient reply and is judged by Clef (Table~\ref{tab:post-editing}).
+
+% [2026-12-21] Translation Length table placed here so it floats to the right column of this page
+\begin{table}[t]
+  \centering
+  \caption{Translation length by setup over the full grid, as the median ratio of output to reference characters, and share of outputs with a bracketed clarification.}
+  \label{tab:length-by-setup}
+  \small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Setup} & \textbf{Median ratio} & \textbf{Bracketed} \\
+    \midrule
+    Gemini 3.1 Flash Lite & 2.57 & 98\% \\
+    Gemini 3.1 Pro        & 1.32 & 20\% \\
+    Qwen3.5 Flash         & 1.30 & 27\% \\
+    Tiny Aya              & 1.21 & 29\% \\
+    GPT-5.4 mini          & 1.14 & 3.5\% \\
+    DeepSeek V4 Pro       & 1.11 & 8\% \\
+    DeepSeek V4 Flash     & 1.11 & 5\% \\
+    Google Translate      & 1.04 & 1\% \\
+    SeamlessM4T v2        & 1.02 & 3\% \\
+    NLLB-200              & 0.95 & 5\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+With context, no post-edit of the dedicated MT models or Tiny Aya differs significantly from Flash Lite's own 74.5\% under the cultural-adaptation brief, while those of GPT-5.4 Mini and DeepSeek V4 Flash are higher by 1.6 [0.5, 2.6] and 2.2 [1.2, 3.2] points (paired bootstrap, stratified by direction). The context gain (+6.0 [5.4, 6.6]) comes mostly from L2 and L3 (+5.8 and +7.9 points), and the cultural notes cost 1.5 points [0.8, 2.3], mostly on L1, significantly for every input except SeamlessM4T v2. On weak inputs, the post-editor translates again: the L1 pass rate of SeamlessM4T v2 rises from 58.5 to 95.4\%, and the median character similarity between a translation and its post-edit is 0.54, against 0.86 for DeepSeek V4 Flash.
+
+% [moved 2026-12-21] \input{tables/post_editing} now at the start of this appendix
+
+% ===== [old 2026-12-21b] previous version of this appendix, kept for recovery =====
+% \section{\rv{Brief Ablation and Post-Editing}}
+% % [old 2026-12-21] \section{\rv{Prompt Ablation and Post-Editing}}
+% % [old 2026-12-21] \section{Prompt Ablation, Metric Correlations, and Judging Without a Checklist}
+% \label{sec:appendix-prompt-ablation}
+%
+% \subsection{\rv{Brief-Ablation Details}}
+% % [old 2026-12-21] \subsection{Prompt-Ablation Details}
+% \input{tables/prompt_ablation_full}
+%
+% The ablation evaluates seven setups under six interpreter briefs on \rv{a random subset of 1,200 scenarios, 100 per direction, with all 1,200 scenarios paired across the setups. We check the subset against the main results on the full grid, which use the cultural-adaptation brief, and for every one of the 10 setups the mean over these 1,200 scenarios is within 0.6 points of the mean over all 6,000, with the same ranking of the setups.}
+% It changes only the translation brief and available context. Checklist generation and judging
+% remain fixed. Each output is scored like the main single-turn results, as the share of the scenario's deduplicated L1--L3 criteria met, without the LID filter. The two neutral briefs replace the literal-translation instruction with ``Translate the message from one language to the other.'' and are the shortest briefs (Appendix~\ref{sec:appendix-prompts}). \rv{A placebo brief of the same length shows that brief length does not explain the gains (Appendix~\ref{sec:appendix-length-placebo}).}
+% % [old 2026-12-18]  \rv{With context, the neutral brief comes within 0.5 points of the much longer specification-aware brief, and brief length does not explain the gains (Appendix~\ref{sec:appendix-length-placebo}).} \rvcut{the same result under Gemini 3.1 Pro as judge}
+% % [old 2026-12-02] \rv{The literal, specification-aware, and cultural-adaptation briefs grow progressively longer alongside their added content. The two neutral briefs are the shortest, and with context the neutral brief matches the much longer specification-aware brief, so length alone does not explain the gains.}\rvold{The four briefs also grow progressively longer alongside their added content, so the reported gains are not length-matched against a same-length control.}
+%
+% % [2026-12-02] \input{tables/prompt_ablation_full} moved to appendix/G_multiturn_study.tex so the table floats onto the page where H.1 starts
+%
+% \rv{In Table~\ref{tab:prompt-ablation-full}, the pass rate rises from the literal to the specification-aware to the cultural-adaptation brief for six of the seven setups. The largest gain from the cultural-adaptation brief goes to Gemini 3.1 Pro (+6.3 points), while Flash Lite's gain is not significant (+0.9, 95\% CI [$-0.2$, $+2.0$]). The exception is Tiny Aya, which scores 4.3 points lower under the cultural-adaptation brief than under the specification-aware brief (95\% CI [3.1, 5.6]) and adds bracketed notes to 28\% of its outputs under the cultural-adaptation brief, against 8\% under the specification-aware brief. Pooled over the seven setups, scenario context adds 1.4, 4.7, and 5.5 points on L1, L2, and L3, and the cultural-adaptation brief adds 1.9 and 3.7 points on L2 and L3 over the specification-aware brief while lowering L1 by 1.1 points.}
+%
+% % [moved 2026-12-21 to App M, Checklist Ablations]
+% % \paragraph{\rv{Checklists without the cultural context.}}
+% % \label{sec:appendix-ctx-ablation}
+% % \rv{The checklist generator receives the same cultural context as the cultural-adaptation brief (Appendix~\ref{sec:appendix-prompts}), which could favour that brief. Gemini 3.1 Pro regenerated the checklists of the 1,200 ablation scenarios without the context and, as a control, with it, both without failure-point grounding (Appendix~\ref{sec:appendix-layer-ablation}). Clef judged every brief and setup on the 1,062 scenarios with valid checklists under both. Without the context, the lead of the cultural-adaptation brief over the specification-aware brief falls from +1.2 to +0.7 points (95\% CI $[+0.3, +1.1]$), and the six briefs keep their order. The loss comes from the two Gemini setups, which share their model family with the generator (Pro $-1.4$, Flash Lite $-1.2$ points), while the other five setups change by at most 0.4 points. These checklists are 3.2 points easier, mostly on L3, yet L1 > L2 > L3 holds for every setup and the ranking of the 10 setups only swaps Gemini 3.1 Flash Lite and Qwen3.5 Flash, which lie within 0.9 points of each other ($\tau=0.956$, Table~\ref{tab:generator-layers}). The shared context therefore explains a small part of the cultural-adaptation gain.}
+% % [old 2026-12-21, paper-exp version] \rv{The checklist generator and the cultural-adaptation brief receive the same pair-specific cultural context (Appendix~\ref{sec:appendix-prompts}), which could favour that brief by construction. Gemini 3.1 Pro therefore regenerated the checklists of the 1,200 ablation scenarios once without the cultural context and once with it as a control, both with the prompt without failure-point grounding (Appendix~\ref{sec:appendix-layer-ablation}) and one draw each, and Clef judged all briefs and setups against both versions on the 1,062 scenarios with valid checklists under both. The control already gives the cultural-adaptation brief a smaller lead over the specification-aware brief than the production checklists do (+1.2 against +2.3 points on the same scenarios), since it drops the failure-point grounding and uses one draw instead of three. Without the context, the lead falls to +0.7 points (95\% CI $[+0.3, +1.1]$), the six briefs keep their order, and the other differences between briefs do not shrink. The 0.5-point loss comes from the two Gemini setups (Pro $-1.4$, $[-2.4, -0.5]$; Flash Lite $-1.2$, $[-2.3, -0.2]$), which share their model family with the generator, while the other five setups change by at most 0.4 points. Checklists without the context are 3.2 points easier ($[+2.4, +4.1]$), mostly on L3 (+5.2 points), yet L1 > L2 > L3 holds for all 10 setups and the ranking of the 10 setups swaps only GPT-5.4 Mini and Qwen3.5 Flash, which are 0.4 points apart ($\tau=0.956$). The shared context therefore explains a small part of the cultural-adaptation gain, concentrated in the Gemini setups.}
+% % [old 2026-12-10] same content, split into many \rv{} fragments and short sentences
+% % [removed 2026-12-04, subset v2 is a random sample]
+% % 3.1 Flash Lite scores
+% % 2.7 points higher under the specification-aware brief than under the cultural-adaptation brief, a difference that is significant (95\% CI $[+1.6, +3.9]$). The difficult subset holds the scenarios on which Gemini 3.1 Flash Lite scored lowest under the
+% % \rv{cultural-adaptation brief, and selection lowers} its cultural-adaptation pass rate in particular. Its per-setup comparison therefore
+% % contains a selection effect and should not be interpreted as a clean population estimate. The
+% % pooled comparison in the main text is retained as an intervention study.
+%
+% % [removed 2026-12-02, folded into the first paragraph]
+% % \paragraph{\rv{Neutral briefs.}} \rv{Both literal briefs ask the model to translate directly and literally. The two neutral briefs keep their first lines, with or without the context line, and replace the literal-translation instruction with ``Translate the message from one language to the other.'' (Appendix~\ref{sec:appendix-prompts}). On the same difficult scenarios, the seven setups score 49.3\% pooled under the neutral brief without context, 4.0 points above the literal brief without context (95\% CI $[+3.6, +4.4]$, higher for all seven setups) and 1.8 points above the literal brief with context. With context, the neutral brief scores 53.3\%, 4.0 points above the neutral brief without context ($[+3.6, +4.5]$, all seven setups) and 5.8 points above the literal brief with context ($[+5.4, +6.2]$, all seven setups). It matches the specification-aware brief ($0.0$, $[-0.4, +0.3]$; the specification-aware brief is higher for four of seven setups), and the cultural-adaptation brief scores 2.2 points above it ($[+1.8, +2.7]$, higher for five of seven setups). Gemini 3.1 Flash Lite (56.9\% against 54.6\%) and Tiny Aya (41.0\% against 38.7\%) score higher under the neutral brief with context than under the cultural-adaptation brief, and Gemini 3.1 Pro gains most from the cultural-adaptation brief (67.9\% against 61.0\%). Under Gemini 3.1 Pro as judge, on the 916 difficult scenarios outside Arabic--Bengali, the neutral brief with context scores 56.3\% against 56.2\% for the specification-aware brief and 58.0\% for the cultural-adaptation brief (Clef on the same scenarios: 51.5\%, 51.5\%, 53.9\%). The literal-translation instruction therefore lowers both literal baselines, the structured specification adds nothing over a neutral request with context, and the cultural-adaptation instruction adds a further gain that is largest for the strongest model.}\rvnote{rewritten 2026-12-01 to add neutral + context; rescored later the same day with the main-results score}
+%
+% \subsection{\texorpdfstring{\rv{LLM Post-Editing}}{LLM Post-Editing}}
+% \label{sec:appendix-post-editing}
+%
+% \begin{rvblock}
+% Gemini 3.1 Flash Lite post-edits six translations of each scenario in the ablation subset, with minimal thinking at temperature 0. Google Translate, NLLB-200, SeamlessM4T v2, Tiny Aya, and DeepSeek V4 Flash give their main-grid translations, and GPT-5.4 Mini gives its translation under the literal brief without context. The prompt (Appendix~\ref{sec:appendix-prompts}) asks for edits only to register and formality, politeness, speech-act force, tone, and cultural appropriateness, and tells the post-editor to keep the propositional content and not to retranslate. The post-editor sees the source and the translation, and never the checklist or the reference. We compare three conditions: no further input, the scenario's conversation context, and the context with the language pair's cultural notes that ground the checklist generator. The cultural-adaptation brief does not receive these notes. Clef scores every output as in the ablation, with a new simulated-recipient reply for both the unedited translations and the post-edits, and a missing post-edit fails every criterion (Table~\ref{tab:post-editing}).
+%
+% Post-editing without context already raises the dedicated MT models and Tiny Aya to 68.2--68.5\%, and DeepSeek V4 Flash gains only 1.2 points. The context adds 6.0 points pooled (95\% CI $[5.4, 6.6]$), between 4.2 and 6.9 per input. Pooled L1, L2, and L3 rise from 94.9, 71.5, and 57.0\% to 96.0, 77.3, and 64.9\%. Adding the cultural notes lowers the pooled pass rate by 1.5 points (95\% CI $[0.8, 2.3]$), with the largest drop on L1, from 96.0 to 93.4\%, and a smaller one on L2, from 77.3 to 75.3\%. The drop is significant for every input except SeamlessM4T v2.
+%
+% \rv{With context, the post-edits of the dedicated MT models and Tiny Aya end within 0.5 points of Flash Lite's own pass rate under the cultural-adaptation brief (74.5\%, Table~\ref{tab:prompt-ablation-full}), and no difference is significant. The post-edits of GPT-5.4 Mini and DeepSeek V4 Flash end 1.6 [0.5, 2.6] and 2.2 [1.2, 3.2] points higher (paired bootstrap, 10,000 resamples stratified by direction). On weak inputs, the post-editor goes beyond register, tone, and cultural fit.
+% % [old 2026-12-18] \rv{With context, every input ends within about two points of Flash Lite's own pass rate when it translates under the cultural-adaptation brief (74.5\%, Table~\ref{tab:prompt-ablation-full}), which suggests that the post-editor's own translation quality sets the level the post-edits reach. On weak inputs, the post-editor also goes beyond the restriction to register, tone, and cultural fit.
+% With context, the L1 pass rate of SeamlessM4T v2 rises from 58.5 to 95.4\%, and the median character-level similarity between a translation and its post-edit is 0.54 for SeamlessM4T v2 against 0.86 for DeepSeek V4 Flash, which means that post-editing a weak translation comes close to translating it again from the source.}
+% \end{rvblock}
+% % [old 2026-12-10]
+% % Adding the cultural notes lowers the pooled pass rate by 1.5 points (95\% CI $[0.8, 2.3]$), L1 falls the most, from 96.0 to 93.4\%, and L2 falls from 77.3 to 75.3\%. The drop is significant for five of the six inputs, and SeamlessM4T v2 is the exception.
+% % The post-editor does not keep to the restriction on weak inputs. With context, the L1 pass rate of SeamlessM4T v2 rises from 58.5 to 95.4\%. The median character-level similarity between a translation and its post-edit is 0.54 for SeamlessM4T v2 and 0.86 for DeepSeek V4 Flash. Post-editing of weak translations therefore comes close to translating again from the source.
+%
+% \input{tables/post_editing}
+%
+% % [moved 2026-12-21] Power of the MT-Metric Correlations and Direct Judging Without a Checklist moved to appendix/K_context_metrics.tex
+%
