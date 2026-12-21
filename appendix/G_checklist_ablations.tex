@@ -71,10 +71,7 @@ The cultural-adaptation brief gives every interpreter the same context, and Gemi
   }
 \end{table}
 
-% [old 2026-12-21c] \rv{GPT-5.4 wrote one run of checklists with the same prompt (Table~\ref{tab:generator-layers}). L2 and L3 stay below L1 for all 10 setups under both judges. GPT-5.4 phrases most L3 criteria as something to avoid (80\% against 53\% for Gemini 3.1 Pro), and its L3 criteria pass more often even when phrased positively (57.6\% against 29.8\% under Clef). How hard L3 looks therefore depends on how strictly the generator writes it, while the gap between L1 and the higher layers holds for both generators. The setup pass rates stay close (Pearson $r=0.96$ under both judges), and all three rank changes under Clef involve Gemini 3.1 Flash Lite, which adds bracketed clarifications to 99\% of its translations and passes only 48\% of GPT-5.4's criteria against added content (82--92\% for the other LLMs).}
-% [old 2026-12-22] \rv{GPT-5.4 wrote one run of checklists with the same prompt (Table~\ref{tab:generator-layers}). L2 and L3 stay below L1 for all 10 setups under both judges, and the setup pass rates stay close (Pearson $r=0.96$ under both judges). All three rank changes under Clef involve Gemini 3.1 Flash Lite, which adds bracketed clarifications to 99\% of its translations and passes only 48\% of GPT-5.4's criteria against added content (82--92\% for the other LLMs). GPT-5.4's L3 criteria are easier to pass: it phrases most of them as something to avoid (80\% against 53\% for Gemini 3.1 Pro), and they pass more often even when phrased positively (57.6\% against 29.8\% under Clef). How hard L3 looks therefore depends on how strictly the generator writes it, while the gap between L1 and the higher layers holds for both generators.}
-% numbers: interpreter-agent-eval/research/bengali_fix/43_selfpref_context_criteria.py (459 of the 462 scenarios, criteria aligned for all LLMs)
-To check whether our findings depend on Gemini 3.1 Pro as the generator, we asked GPT-5.4 to write the checklists of the difficult scenarios with the same prompt and cultural context, in one run (Table~\ref{tab:generator-layers}). The main conclusion still holds, with L1 having the highest pass rate for all 10 setups under both judges, and the setup pass rates correlate strongly between the two generators (Pearson $r=0.96$ under both judges). The difference is in the higher layers, where GPT-5.4 writes easier criteria. It phrases 80\% of its L3 criteria as something to avoid, against 53\% for Gemini 3.1 Pro, and L3 is then about as easy as L2. How hard L3 looks therefore depends on how strictly the generator writes it.
+To check whether our findings depend on Gemini 3.1 Pro as the generator, we asked GPT-5.4 to write the checklists of the difficult scenarios with the same prompt and cultural context, in one run (Table~\ref{tab:generator-layers}). The main conclusion still holds, with L1 having the highest pass rate for all 10 setups, and the setup pass rates correlate strongly between the two generators (Pearson $r=0.96$ under both judges). The difference is in the higher layers, where GPT-5.4 writes easier criteria. It phrases 80\% of its L3 criteria as something to avoid, against 53\% for Gemini 3.1 Pro, and L3 is then about as easy as L2. How hard L3 looks therefore depends on how strictly the generator writes it.
 
 For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural context with the independent generator. Under Clef, it still leads the four other LLMs (without Tiny Aya) by 8.2 points [6.2, 10.2] on the criteria closest to the context and by 4.8 points [3.5, 6.2] on the rest. With its own checklists, which are harder for every setup, these leads are 17.0 and 12.1 points. Gemini 3.1 Flash Lite falls from 0.8 to 10.0 points below the same LLMs, but its result is less conclusive because the difficult scenarios were selected from its lowest pass rates.
 
@@ -83,7 +80,7 @@ For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural contex
 
 \begin{table}[t]
   \centering
-  \caption{\rv{Pass rates (\%) by layer, averaged over the 10 setups, with one run or with at most $k$ random criteria per layer (mean over 20 seeds). The second block averages scenario-level rates.}}
+  \caption{\rv{Pass rates (\%) by layer, averaged over the 10 setups, with one run or with a random subset of the criteria (mean over 20 seeds).}}
   \label{tab:ablation-draws}
   \small
   \setlength{\tabcolsep}{4pt}
@@ -91,11 +88,11 @@ For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural contex
     \toprule
     \textbf{Checklists} & \textbf{L1} & \textbf{L2} & \textbf{L3} \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{\rv{589 random scenarios}}} \\
+    \multicolumn{4}{@{}l}{\textit{\rv{589 random scenarios (pooled criteria)}}} \\
     \rv{3 runs (main results)} & \rv{89.1} & \rv{65.9} & \rv{54.8} \\
     \rv{1 fresh run} & \rv{91.1} & \rv{68.4} & \rv{57.6} \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{\rv{All 6,000 scenarios}}} \\
+    \multicolumn{4}{@{}l}{\textit{\rv{All 6,000 scenarios (scenario average)}}} \\
     \rv{All criteria} & \rv{88.2} & \rv{64.5} & \rv{53.0} \\
     \rv{$\leq$3 per layer} & \rv{88.2} & \rv{64.5} & \rv{52.9} \\
     \rv{$\leq$2 per layer} & \rv{88.2} & \rv{64.5} & \rv{53.1} \\
@@ -104,7 +101,9 @@ For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural contex
   \end{tabular}
 \end{table}
 
-\rv{The main-results checklists consolidate three runs (Table~\ref{tab:ablation-draws}). With capped checklists, L1 > L2 > L3 holds for all 10 setups on every one of the 20 seeds, so the layer findings and the ranking depend neither on the number of runs nor on the checklist size.}
+The main-results checklists consolidate three runs of the generator, which gives 16.1 criteria per scenario against 9.0 for a single run. We check whether the findings depend on this larger checklist (Table~\ref{tab:ablation-draws}). With one fresh run, L1 > L2 > L3 holds for all 10 setups and the setup ranking stays identical. On 817 scenarios where we can trace each criterion to its run, keeping only the first run changes each layer's pass rate by at most 1.1 points.
+
+The number of criteria does not drive the findings either. We randomly keep at most three, two, or one criteria per layer, the same ones for every setup. Even with a single criterion per layer, L1 > L2 > L3 holds for all 10 setups on every one of the 20 seeds. The additional runs and criteria therefore make each checklist cover more details, while the conclusions stay the same.
 
 % ===== [old 2026-12-21b] previous version of this appendix, kept for recovery =====
 % % [2026-12-21] New appendix: checklist ablations. Collects the generator-prompt ablations (moved from
