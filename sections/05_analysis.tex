@@ -14,11 +14,11 @@
 We calculate the correlation between our checklist pass rate and existing MT metrics on the same translations, to see whether these metrics measure the same aspects.
 Figure~\ref{fig:mt-metric-orthogonality} shows that within individual setups, the correlation
 between our pass rate and existing MT metrics collapses
-as interpreter capability rises (all LLM-based metrics run on Gemini 3.1 Pro, statistical power of correlation on Appendix~\ref{sec:appendix-stats-power}).
+as interpreter capability rises (all LLM-based metrics run on Gemini 3.1 Pro; context-aware metrics and statistical power in Appendices~\ref{sec:appendix-context-metrics} and~\ref{sec:appendix-stats-power}).
 This is because bad translations are easy to detect (high correlation), but fluent translations are 
 harder to evaluate and existing metrics often miss fine-grained failures or rate a perfect translation poorly because of cultural-social adjustments (low correlation).
 
-We investigate this disagreement further on the strongest setup, Gemini 3.1 Pro (Figure~\ref{fig:disagreement}).
+We investigate this disagreement further on the strongest setup, Gemini 3.1 Pro (Figure~\ref{fig:disagreement}, examples in Appendix~\ref{sec:appendix-qualitative-examples}).
 Given translation subset with each highest metric score, 16.2--17.5\% of the translations fail our checklist, and 79--83\% of the others pass, when theoretically if a metric is good then the fail rate of its top-rated translations should be lower than the fail rate of overall translations (17.5\%). Therefore, these metrics fail to completely identify which translations fail in the conversation.
 
 \begin{figure}[t]
@@ -31,7 +31,7 @@ Given translation subset with each highest metric score, 16.2--17.5\% of the tra
 \subsection{Checklist and Direct Judging}
 \label{sec:analysis-holistic}
 
-There is a possibility that the gap to existing MT metrics comes from the provided context to the judge and not from the checklist itself. To test this, we give Clef the same input and replace the checklist with a direct judgment, either a yes/no question on whether the recipient understands the speaker's intent and tone also with cultural appropriateness (H1) or whether the translation is good for this conversation (H2), or a score from 0 to 10, which we also collect from Gemini 3.1 Pro (Figure~\ref{fig:disagreement}). H1, H2, and Gemini's score rate 93.5--99.0\% of the translations good, and Clef's score rates only 1.1\% at 8 or more, in line with known biases of direct LLM scores \citep{liu-2023-geval,hada-etal-2024-large}. H1 and H2 come closest to our checklist, and the translations they rate good still fail it 15.5--15.7\% of the time, against 17.5\% overall, which shows what the checklist adds beyond direct judging.
+There is a possibility that the gap to existing MT metrics comes from the provided context to the judge and not from the checklist itself. To test this, we give Clef the same input and replace the checklist with a direct judgment, either a yes/no question on whether the recipient understands the speaker's intent and tone also with cultural appropriateness (H1) or whether the translation is good for this conversation (H2), or a score from 0 to 10, which we also collect from Gemini 3.1 Pro (Figure~\ref{fig:disagreement}, Appendix~\ref{sec:appendix-holistic}). H1, H2, and Gemini's score rate 93.5--99.0\% of the translations good, and Clef's score rates only 1.1\% at 8 or more, in line with known biases of direct LLM scores \citep{liu-2023-geval,hada-etal-2024-large}. H1 and H2 come closest to our checklist, and the translations they rate good still fail it 15.5--15.7\% of the time, against 17.5\% overall, which shows what the checklist adds beyond direct judging.
 
 \subsection{Criteria Weights}
 \label{sec:analysis-weights}

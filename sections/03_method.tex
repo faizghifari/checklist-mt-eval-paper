@@ -34,7 +34,7 @@ the requirement is met.
 The generator produces 3 sets of criteria for each single-turn scenario, merged with LaBSE
 \citep{feng-etal-2022-language} at cosine similarity 0.72 and deduplicated again at 0.80 before scoring, and one set per turn and conversation in multi-turn data.
 Across the 6,000 scenarios, L1, L2, and L3 make up 18.1\%, 37.8\%, and 44.0\% of all criteria (Table~\ref{tab:layer-criteria-distribution}).
-Criteria testing the same recurring evaluation question (e.g.\ ``uses polite Korean speech level'') are pooled across scenarios into a \emph{function}, the unit used later for function-level analysis and human calibration (Appendix~\ref{sec:appendix-terminology}).
+Criteria testing the same recurring evaluation question (e.g.\ ``uses polite Korean speech level'') are pooled across scenarios into a \emph{function}, the unit used later for function-level analysis and human calibration (Appendix~\ref{sec:appendix-function-construction}).
 The generator is Gemini 3.1 Pro \citep{gemini31-modelcard} with high thinking effort, grounded in a pair-specific cultural context that a locally run LLM agent (Qwen3.6-27B \citep{qwen3.6-27b}) drafted from published literature and one native speaker per language reviewed (Appendices~\ref{sec:appendix-annotation-protocol} and~\ref{sec:appendix-prompts}).
 
 \subsection{Interpreter-Mediated Conversation}
@@ -43,7 +43,7 @@ The generator is Gemini 3.1 Pro \citep{gemini31-modelcard} with high thinking ef
 The framework involves three actors. \textbf{Two users} each produce an utterance in one language
 and only observe translated messages from the other, and both can be actual humans or simulated by an
 LLM. An \textbf{InterpreterAgent} bridges them by translating and relaying messages according to a
-configurable translation brief. A \textbf{Judge} observes the interaction and evaluates both
+configurable translation brief (the interpreter's system prompt). A \textbf{Judge} observes the interaction and evaluates both
 each turn's translation and the conversation overall, using the conversation context, original
 message, and recipient response against the checklists.
 
