@@ -46,5 +46,5 @@ Dynamic conversations are produced live by the simulated users (\S\ref{sec:metho
 We strip a leaked end-of-turn token from 1,572 Arabic simulated-user turns before checklist generation and judging. 
 Free conversations score higher than guided ones at conversation level in 5 of the 12 setup--pair combinations, and no guided--free difference is significant, including the largest ones.
 
-% [moved 2026-12-21] subsection "Clef and Gemini 3.1 Pro on Multi-Turn" now in appendix/D_judge_validation_detail.tex after the single-turn comparison
+% [moved 2026-12-21] subsection "Clef and Gemini 3.1 Pro on Multi-Turn" now in appendix/J_judge_validation_detail.tex after the single-turn comparison
 % [old 2026-12-02] Under Gemini 3.1 Pro as judge, the LLM setups score 78.7--83.7\% at turn level and NLLB-200 and Tiny Aya 63.6\% and 57.8\%, in the same setup order as under Clef. Against Gemini's own single-turn pass rates, turn-level pass rates change by $-1.9$ to $+3.2$ points for the LLM setups and rise by 6.7 and 6.6 points for NLLB-200 and Tiny Aya. History adds 5.1 [4.2, 5.9] points, and the whole conversation scores 4.8 to 8.3 points above its turns for the LLM setups. At criterion level, Clef agrees with Gemini at $\kappa=0.60$ on real turns and $\kappa=0.46$ on real conversations (AUROC 0.90 and 0.84).

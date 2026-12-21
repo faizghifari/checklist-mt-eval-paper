@@ -3,11 +3,11 @@
 
 \input{tables/post_editing}
 
-% [moved 2026-12-21 from appendix/L_length_analyses.tex]
+% [moved 2026-12-21 from appendix/F_length_analyses.tex]
 
 
 \subsection{Brief-Ablation Details}
-% [moved 2026-12-21] \input{tables/prompt_ablation_full} now in appendix/G_multiturn_study.tex
+% [moved 2026-12-21] \input{tables/prompt_ablation_full} now in appendix/D_multiturn_study.tex
 
 On the 1,200 scenarios of the subset, every setup scores within 0.6 points of its mean on all 6,000 scenarios, with the same ranking. Table~\ref{tab:prompt-ablation-full} scores the outputs without the LID filter. Tiny Aya, the only setup that loses under the cultural-adaptation brief ($-4.3$ points [$-5.6$, $-3.1$] against the specification-aware brief), adds bracketed notes to 28\% of its outputs under it, against 8\%.
 
@@ -59,7 +59,7 @@ With context, no post-edit of the dedicated MT models or Tiny Aya differs signif
 % % [old 2026-12-18]  \rv{With context, the neutral brief comes within 0.5 points of the much longer specification-aware brief, and brief length does not explain the gains (Appendix~\ref{sec:appendix-length-placebo}).} \rvcut{the same result under Gemini 3.1 Pro as judge}
 % % [old 2026-12-02] \rv{The literal, specification-aware, and cultural-adaptation briefs grow progressively longer alongside their added content. The two neutral briefs are the shortest, and with context the neutral brief matches the much longer specification-aware brief, so length alone does not explain the gains.}\rvold{The four briefs also grow progressively longer alongside their added content, so the reported gains are not length-matched against a same-length control.}
 %
-% % [2026-12-02] \input{tables/prompt_ablation_full} moved to appendix/G_multiturn_study.tex so the table floats onto the page where H.1 starts
+% % [2026-12-02] \input{tables/prompt_ablation_full} moved to appendix/D_multiturn_study.tex so the table floats onto the page where H.1 starts
 %
 % \rv{In Table~\ref{tab:prompt-ablation-full}, the pass rate rises from the literal to the specification-aware to the cultural-adaptation brief for six of the seven setups. The largest gain from the cultural-adaptation brief goes to Gemini 3.1 Pro (+6.3 points), while Flash Lite's gain is not significant (+0.9, 95\% CI [$-0.2$, $+2.0$]). The exception is Tiny Aya, which scores 4.3 points lower under the cultural-adaptation brief than under the specification-aware brief (95\% CI [3.1, 5.6]) and adds bracketed notes to 28\% of its outputs under the cultural-adaptation brief, against 8\% under the specification-aware brief. Pooled over the seven setups, scenario context adds 1.4, 4.7, and 5.5 points on L1, L2, and L3, and the cultural-adaptation brief adds 1.9 and 3.7 points on L2 and L3 over the specification-aware brief while lowering L1 by 1.1 points.}
 %
@@ -97,5 +97,5 @@ With context, no post-edit of the dedicated MT models or Tiny Aya differs signif
 %
 % \input{tables/post_editing}
 %
-% % [moved 2026-12-21] Power of the MT-Metric Correlations and Direct Judging Without a Checklist moved to appendix/K_context_metrics.tex
+% % [moved 2026-12-21] Power of the MT-Metric Correlations and Direct Judging Without a Checklist moved to appendix/H_context_metrics.tex
 %
