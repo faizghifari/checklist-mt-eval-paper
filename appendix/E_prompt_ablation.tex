@@ -22,7 +22,7 @@ GPT-5.4 Mini uses its literal translation without context, and the other setups 
   \caption{Translation length by setup over the full grid, as the median ratio of output to reference characters, and share of outputs with a bracketed clarification.}
   \label{tab:length-by-setup}
   \small
-  \begin{tabular}{@{}lcc@{}}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
     \toprule
     \textbf{Setup} & \textbf{Median ratio} & \textbf{Bracketed} \\
     \midrule
@@ -37,7 +37,7 @@ GPT-5.4 Mini uses its literal translation without context, and the other setups 
     SeamlessM4T v2        & 1.02 & 3\% \\
     NLLB-200              & 0.95 & 5\% \\
     \bottomrule
-  \end{tabular}
+  \end{tabular*}
 \end{table}
 With context, no post-edit of the dedicated MT models or Tiny Aya differs significantly from Flash Lite's own 74.5\% under the cultural-adaptation brief, while those of GPT-5.4 Mini and DeepSeek V4 Flash are higher by 1.6 [0.5, 2.6] and 2.2 [1.2, 3.2] points (paired bootstrap, stratified by direction). The context gain (+6.0 [5.4, 6.6]) comes mostly from L2 and L3 (+5.8 and +7.9 points), and the cultural notes cost 1.5 points [0.8, 2.3], mostly on L1, significantly for every input except SeamlessM4T v2. On weak inputs, the post-editor translates again: the L1 pass rate of SeamlessM4T v2 rises from 58.5 to 95.4\%, and the median character similarity between a translation and its post-edit is 0.54, against 0.86 for DeepSeek V4 Flash.
 
