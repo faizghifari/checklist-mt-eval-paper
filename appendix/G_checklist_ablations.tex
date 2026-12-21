@@ -84,7 +84,7 @@ For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural contex
   \label{tab:ablation-draws}
   \small
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lccc@{}}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
     \toprule
     \textbf{Checklists} & \textbf{L1} & \textbf{L2} & \textbf{L3} \\
     \midrule
@@ -98,7 +98,7 @@ For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural contex
     $\leq$2 per layer & 88.2 & 64.5 & 53.1 \\
     $\leq$1 per layer & 88.2 & 64.5 & 53.1 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular*}
 \end{table}
 
 The main-results checklists consolidate three runs of the generator, which gives 16.1 criteria per scenario against 9.0 for a single run. We check whether the findings depend on this larger checklist (Table~\ref{tab:ablation-draws}). With one fresh run, L1 > L2 > L3 holds for all 10 setups and the setup ranking stays identical. On 817 scenarios where we can trace each criterion to its run, keeping only the first run changes each layer's pass rate by at most 1.1 points.
