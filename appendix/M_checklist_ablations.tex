@@ -50,28 +50,29 @@ Under every prompt, main conclusion of L1 > L2 > L3 holds with L1 still much hig
 
 \begin{table}[t]
   \centering
-  \caption{\rv{Criteria per scenario and pooled pass rates (\%) by layer on the difficult scenarios of the generator test (\S\ref{sec:judge-validation-shared}) with criteria in all three layers (465 under Clef, 462 under Gemini 3.1 Pro). The Gemini 3.1 Pro rows use the main-results checklists. $\tau$ is Kendall's rank correlation of the 10 setups with the row above.}}
+  \caption{Criteria per scenario and pass rates (\%) by layer with checklists from Gemini 3.1 Pro (main results) and GPT-5.4, on 462 difficult scenarios.}
   \label{tab:generator-layers}
   \small
   \setlength{\tabcolsep}{3pt}
   \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{@{}llccccccc@{}}
+  \begin{tabular}{@{}llcccccc@{}}
     \toprule
-    & & \multicolumn{3}{c}{\textbf{Criteria}} & \multicolumn{3}{c}{\textbf{Pass rate (\%)}} & \\
+    & & \multicolumn{3}{c}{\textbf{Criteria}} & \multicolumn{3}{c}{\textbf{Pass rate (\%)}} \\
     \cmidrule(lr){3-5}\cmidrule(lr){6-8}
-    \textbf{Generator} & \textbf{Judge} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{$\tau$} \\
+    \textbf{Generator} & \textbf{Judge} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{L1} & \textbf{L2} & \textbf{L3} \\
     \midrule
-    Gemini 3.1 Pro & Clef & 2.9 & 6.3 & 7.6 & 83.9 & 48.5 & 33.0 & -- \\
-    GPT-5.4 & Clef & 4.2 & 5.0 & 6.0 & 81.7 & 64.0 & 65.0 & 0.867 \\
+    Gemini 3.1 Pro & Clef & 2.9 & 6.3 & 7.6 & 83.9 & \rv{48.4} & \rv{32.8} \\
+    GPT-5.4 & Clef & 4.2 & 5.0 & 6.0 & 81.7 & \rv{63.9} & 65.0 \\
     \midrule
-    Gemini 3.1 Pro & Gemini 3.1 Pro & 2.9 & 6.3 & 7.6 & 79.8 & 53.3 & 37.5 & -- \\
-    GPT-5.4 & Gemini 3.1 Pro & 4.2 & 5.0 & 6.0 & 81.3 & 70.7 & 69.8 & 0.911 \\
+    Gemini 3.1 Pro & Gemini 3.1 Pro & 2.9 & 6.3 & 7.6 & 79.8 & 53.3 & 37.5 \\
+    GPT-5.4 & Gemini 3.1 Pro & 4.2 & 5.0 & 6.0 & 81.3 & 70.7 & 69.8 \\
     \bottomrule
   \end{tabular}%
   }
 \end{table}
 
-\rv{GPT-5.4 wrote one draw of checklists with the same prompt (Table~\ref{tab:generator-layers}). L2 and L3 stay below L1 for all 10 setups under both judges. GPT-5.4 phrases most L3 criteria as something to avoid (80\% against 53\% for Gemini 3.1 Pro), and its L3 criteria pass more often even when phrased positively (57.6\% against 30.1\% under Clef). How hard L3 looks therefore depends on how strictly the generator writes it, while the gap between L1 and the higher layers holds for both generators. The setup pass rates stay close (Pearson $r=0.96$ under both judges), and all three rank changes under Clef involve Gemini 3.1 Flash Lite, which adds bracketed clarifications to 99\% of its translations and passes only 48\% of GPT-5.4's criteria against added content (82--92\% for the other LLMs).}
+% [old 2026-12-21c] \rv{GPT-5.4 wrote one run of checklists with the same prompt (Table~\ref{tab:generator-layers}). L2 and L3 stay below L1 for all 10 setups under both judges. GPT-5.4 phrases most L3 criteria as something to avoid (80\% against 53\% for Gemini 3.1 Pro), and its L3 criteria pass more often even when phrased positively (57.6\% against 29.8\% under Clef). How hard L3 looks therefore depends on how strictly the generator writes it, while the gap between L1 and the higher layers holds for both generators. The setup pass rates stay close (Pearson $r=0.96$ under both judges), and all three rank changes under Clef involve Gemini 3.1 Flash Lite, which adds bracketed clarifications to 99\% of its translations and passes only 48\% of GPT-5.4's criteria against added content (82--92\% for the other LLMs).}
+\rv{GPT-5.4 wrote one run of checklists with the same prompt (Table~\ref{tab:generator-layers}). L2 and L3 stay below L1 for all 10 setups under both judges, and the setup pass rates stay close (Pearson $r=0.96$ under both judges). All three rank changes under Clef involve Gemini 3.1 Flash Lite, which adds bracketed clarifications to 99\% of its translations and passes only 48\% of GPT-5.4's criteria against added content (82--92\% for the other LLMs). GPT-5.4's L3 criteria are easier to pass: it phrases most of them as something to avoid (80\% against 53\% for Gemini 3.1 Pro), and they pass more often even when phrased positively (57.6\% against 29.8\% under Clef). How hard L3 looks therefore depends on how strictly the generator writes it, while the gap between L1 and the higher layers holds for both generators.}
 
 \subsection{\rv{Draws and Criteria per Scenario}}
 \label{sec:appendix-draws}
