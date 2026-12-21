@@ -1,156 +1,14 @@
 \section{Multi-Turn Conversation Study}
 \label{sec:appendix-multiturn-pilot}
-% [cut 2026-12-18] two-panel fig:multiturn-combined; panel (a) duplicated Figure fig:multiturn-scripted in 4.2, panel (b) now in G.3
-% \rvnote{Figure~\ref{fig:multiturn-combined} moved from \S\ref{sec:results-multiturn}}
-% \begin{figure*}[t]
-%   \centering
-%   \begin{subfigure}[t]{0.49\textwidth}
-%     \centering
-%     \includegraphics[width=\linewidth]{figures/fig-multiturn-overview-a-clef.pdf}
-%     \caption{Real scripted dialogue.}
-%     \label{fig:multiturn-main}
-%   \end{subfigure}\hfill
-%   \begin{subfigure}[t]{0.49\textwidth}
-%     \centering
-%     \includegraphics[width=\linewidth]{figures/fig-multiturn-overview-b-clef.pdf}
-%     \caption{Dynamic conversations by guidance.}
-%     \label{fig:multiturn-dynamic}
-%   \end{subfigure}
-%   \caption{Multi-turn results pooled over pairs. Per-pair results are in Appendices~\ref{sec:appendix-multiturn-scripted} and~\ref{sec:appendix-multiturn-dynamic}.}
-%   \label{fig:multiturn-combined}
-% \end{figure*}
-% [rv-removed] 
-% [rv-removed] % This section gives the per-pair results behind \S\ref{sec:results-multiturn}. Success rate is the
-% [rv-removed] % fraction of function-grounded checklist criteria met.
-% [rv-removed] 
-% [rv-removed] \subsection{Part A, Scripted Mode Across All 6 Pairs}
-% [rv-removed] 
-% [rv-removed] % \input{tables/multiturn_scripted_ranking}
-% [rv-removed] 
-% [rv-removed] \begin{figure*}[htbp]
-% [rv-removed]   \centering
-% [rv-removed]   \includegraphics[width=0.85\textwidth]{figures/fig-scripted-canonical-by-pair.pdf}
-% [rv-removed]   \caption{Scripted-mode mean turn-level success rate by pair and system, canonical roster.}
-% [rv-removed]   \label{fig:multiturn-scripted-by-pair}
-% [rv-removed] \end{figure*}
-% [rv-removed] 
-% [rv-removed] Figure~\ref{fig:multiturn-scripted-by-pair} shows a consistent separation across the six pairs.
-% [rv-removed] The three LLM interpreter configurations score 0.87--0.97, well above NLLB and Tiny Aya. The ordering
-% [rv-removed] between the two floor systems varies by pair. Tiny Aya exceeds NLLB for Arabic--Indonesian,
-% [rv-removed] Arabic--Korean, and Indonesian--Korean, while NLLB leads on the other three pairs.
-% [rv-removed] Translated history improves Flash-Lite's performance for every pair. The improvement is
-% [rv-removed] significant for Arabic--Indonesian (+2.44 points), Bengali--Indonesian (+1.52), and
-% [rv-removed] Arabic--Bengali (+1.27). The remaining three effects are smaller or not distinguishable from zero
-% [rv-removed] under the corrected test. Table~\ref{tab:multiturn-context} gives the per-pair values.
-% [rv-removed] 
-% [rv-removed] 
-% [rv-removed] % \input{tables/multiturn_vs_single}
-% [rv-removed] % The corresponding ranking scatter is omitted because cross-setting scores use different
-% [rv-removed] % checklist-generation procedures and are summarized descriptively in \S\ref{sec:results-multiturn}.
-% [rv-removed] 
-% [rv-removed] % \input{tables/multiturn_consistency_gap}
-% [rv-removed] % A turn-index test finds no roster-wide decline, but Tiny Aya declines significantly for
-% [rv-removed] % Arabic--Bengali and Arabic--Korean after Holm correction.
-% [rv-removed] 
-% [rv-removed] \subsection{Part B, Dynamic Mode Across All 6 Pairs}
-% [rv-removed] \label{sec:appendix-multiturn-dynamic}
-% [rv-removed] 
-% [rv-removed] We evaluate Flash-Lite and Qwen3.5-Flash with full transcript context. Each system--pair retains
-% [rv-removed] 73--89 conversations, of which 50--60 are guided conversations with a per-turn intent outline and
-% [rv-removed] 23--30 are free conversations scored with a post-hoc checklist.
-% [rv-removed] Scripted and dynamic scores are close for most system--pair combinations
-% [rv-removed] (Figure~\ref{fig:multiturn-scripted-vs-dynamic}). Four of twelve unpaired
-% [rv-removed] comparisons are Holm-significant, all favoring dynamic mode, namely Flash-Lite on Arabic--Indonesian
-% [rv-removed] and Qwen3.5-Flash on Arabic--Indonesian, Bengali--Indonesian, and Indonesian--Korean.
-% [rv-removed] % \input{tables/multiturn_guided_vs_free}
-% [rv-removed] % Guided--free results are reported in Figure~\ref{fig:multiturn-guided-vs-free-main}.
-% [rv-removed] 
-% [rv-removed] % \input{tables/multiturn_scripted_vs_dynamic}
-% [rv-removed] 
-% [rv-removed] \begin{figure}[htbp]
-% [rv-removed]   \centering
-% [rv-removed]   \includegraphics[width=0.95\columnwidth]{figures/fig-scripted-vs-dynamic.pdf}
-% [rv-removed]   \caption{Scripted vs.\ dynamic turn-level success, all system$\times$pair combinations. Note the truncated $y$-axis (0.85--1.0).}
-% [rv-removed]   \label{fig:multiturn-scripted-vs-dynamic}
-% [rv-removed] \end{figure}
-% [rv-removed] 
-% [rv-removed] \subsection{Single-Turn vs.\ Multi-Turn Gap}
-% [rv-removed] \label{sec:appendix-multiturn-checklist-caveat}
-% [rv-removed] 
-% [rv-removed] % \S\ref{sec:results-multiturn} reports that Flash-Lite and Qwen3.5-Flash score substantially higher
-% [rv-removed] % in multi-turn than in the matching single-turn grid, while NLLB scores lower. Single-turn and
-% [rv-removed] % multi-turn checklists are generated by different procedures, so this comparison does not by
-% [rv-removed] % itself isolate a causal multi-turn effect. 
-% [rv-removed] We ran a follow-up pilot on Indonesian--Korean to test
-% [rv-removed] how much of the gap the checklist procedure itself explains.
-% [rv-removed] We built matched conversations from real OpenSubtitles transcripts
-% [rv-removed] % rather
-% [rv-removed] % than LLM-authored ones, so any easier premise in the multi-turn dialogue cannot be a generation
-% [rv-removed] % artifact. 
-% [rv-removed] Turn 0 of each conversation is the same segment as an existing single-turn record. Group
-% [rv-removed] A scores every turn with the standard multi-turn checklist procedure. Group B instead reuses that
-% [rv-removed] record's published single-turn checklist verbatim for turn 0, so turn 0 gives a directly paired
-% [rv-removed] comparison against the same record's published single-turn score.
-% [rv-removed] 
-% [rv-removed] On 5 conversations per system, Group A's turn 0 scores \rev{$+20$ to $+22$} points
-% [rv-removed] above the paired single-turn record for both Flash-Lite and Qwen3.5-Flash. Group B's turn 0,
-% [rv-removed] scored with the single-turn checklist on the identical transcript, lands within a few points of
-% [rv-removed] the published single-turn score for both systems. 
-% [rv-removed] We then tested whether a deeper multi-turn checklist prompt (adding the
-% [rv-removed] forced pragmatic-analysis step and difficulty tagging that the single-turn procedure already has,
-% [rv-removed] still generated in one pass) narrows the gap at scale. Across 125 real Indonesian--Korean
-% [rv-removed] conversations for Flash-Lite and 124 for Qwen3.5-Flash, the deeper prompt reduces the gap to
-% [rv-removed] \rev{7.1 points for Flash-Lite (95\% CI $[3.3, 10.8]$) and 3.7 points for Qwen3.5-Flash
-% [rv-removed] ($[-0.2, 7.7]$).}
-% [rv-removed] We hypothesize the remainder reflects turn difficulty rather than checklist depth, 
-% [rv-removed] supported by fewer criteria being generated.
-% [rv-removed] Our worthiness score only targets the seed turn, so the subsequent turns could be easier, although
-% [rv-removed] a separate analysis of our worthiness score (Appendix~\ref{sec:appendix-worthiness-validation}) showed
-% [rv-removed] it is not correlated with performance.
-% [rv-removed] % \textbf{Scope.} This pilot covers one language pair and two of the three systems the main grid
-% [rv-removed] % flags (Flash-Lite, Qwen3.5-Flash); NLLB's fall in the main multi-turn grid is not tested by this
-% [rv-removed] % design. The results narrow the confound to a largely checklist-driven effect with a smaller,
-% [rv-removed] % unexplained residual, rather than closing it at full-grid scale.
-% [rv-removed] 
-% [rv-removed] % \textbf{Residual gap.} A 6 to 9 point residual is still a substantial rise, not noise. We
-% [rv-removed] % hypothesize this reflects turn difficulty rather than checklist depth: the worthiness score
-% [rv-removed] % (Appendix~\ref{sec:appendix-worthiness-formula}) that selects the hardest 500 segments per pair
-% [rv-removed] % is computed only for the seed turn, turn 0, and does not score turns 1--5, which the scripted
-% [rv-removed] % transcript generator produces from that seed without any difficulty targeting. A turn drawn this
-% [rv-removed] % way can be substantially easier than the hard turn 0 it follows, which would raise the
-% [rv-removed] % conversation's average score independently of checklist depth. We do not measure a per-turn
-% [rv-removed] % difficulty score for turns 1--5 in this work, so this remains a hypothesis rather than a tested
-% [rv-removed] % effect.
-% [moved 2026-12-18] \input{tables/prompt_ablation_full} now in Appendix H.1
+
 \subsection{Real Dialogue Construction}
-% [rev 2026-10-16] G.1 split into two paragraphs (construction; checklists and judging). Turn-checklist context
-% corrected to the 15 preceding subtitle lines (research/multiturn/stage4_real_dialogue/build_turn_rows.py, N_PREV=15).
-% [rev 2026-11-25] Bengali line-quality gate (U3) added, appendix only (user decision): every Bengali line of the
-% 13-line window passes the vowel-sign ratio >= 0.25 check (build_candidates.py side_clean, applied in build_w13.py).
-Each conversation is a window of 13 subtitle lines from the segment pool of \S\ref{sec:data-construction}. Consecutive lines of one speaker are merged into one turn, since strict alternation occurs in only about 1\% of windows, and the first six turns are kept. Every Bengali line in a window must pass the vowel-sign check of Appendix~\ref{sec:appendix-bengali-repair}. Gemini 3.1 Flash Lite keeps windows with two speakers and aligned turns, Gemini 3.8 Flash labels the speakers, and we keep 100 conversations per pair. Each conversation gets only a neutral context line (``A conversation between two people, from a film'').
+Each conversation is a window of 13 subtitle lines from the segment pool of \S\ref{sec:data-construction}. Consecutive lines of one speaker are merged into one turn, since strict alternation occurs in only about 1\% of windows, and the first six turns are kept. Gemini 3.1 Flash Lite keeps windows with two speakers and aligned turns, Gemini 3.8 Flash labels the speakers, and we keep 100 conversations per pair. Each conversation gets only a neutral context line (``A conversation between two people, from a film'').
 
 Turn-level checklists use the single-turn template, with the 15 preceding subtitle lines as context and the other language's line as reference. GPT-5.4 wrote the 25 checklists that Gemini 3.1 Pro failed to produce. For ten Qwen3.5 Flash judgments that exceeded the judge's GPU memory, we cut returned reasoning to 300 characters and earlier turns to 600 (1,000 at conversation level).
-% [old 2026-12-02]
-% Each conversation is a window of 13 subtitle lines from the segment pool of \S\ref{sec:data-construction},
-% in which consecutive lines of one speaker are merged into one turn and the first six turns are kept. Lines
-% that alternate strictly between two speakers, one line per turn, make up only about 1\% of candidate windows,
-% hence the merge. \rv{Every Bengali line in a window must pass the vowel-sign check of
-% Appendix~\ref{sec:appendix-bengali-repair}.} An LLM filter (Gemini 3.1 Flash Lite) and an LLM speaker labeler (Gemini 3.8 Flash)
-% select windows with two speakers and aligned turns, and 600 conversations are kept, 100 per pair.
-% Each conversation gets a neutral context line (``A conversation between two people, from a film'') with no
-% LLM-written scene description.
-% 
-% Turn-level checklists use the single-turn template with the 15 subtitle lines before the turn as context and
-% the other language's subtitle line as the reference. For 25 units whose Gemini checklist failed (15 scripted
-% turns, 7 dynamic turns, and 3 conversation-level checklists), GPT-5.4 wrote the checklist with the same prompt.
-% Ten judgments of Qwen3.5 Flash outputs had inputs that exceeded the judge's GPU memory, so we shortened them.
-% Model reasoning that Qwen3.5 Flash returned in place of a translation is cut to its first 300 characters, and
-% earlier turns in the history to 600 characters (1,000 for conversation-level judgments). The judged turn is
-% kept in full unless it is itself returned reasoning.
 
 \subsection{Scripted Mode by Pair}
 \label{sec:appendix-multiturn-scripted}
-Flash Lite with history leads in every pair (75.1--80.1\%). \rv{Over the 3,600 matched turns, history raises its L1, L2, and L3 pass rates by 0.8 [0.4, 1.3], 5.2 [4.4, 6.1], and 5.0 [4.1, 5.9] points, and its turn-level gain ranges from $+3.5$ to $+5.3$ points per pair, significant in each.} NLLB-200 and Tiny Aya are weakest on the three Korean pairs (47.1--55.6\%) and strongest on Arabic--Bengali, Arabic--Indonesian, and Bengali--Indonesian (60.9--70.0\%).
+Flash Lite with history leads in every pair (75.1--80.1\%). Over the 3,600 matched turns, history raises its L1, L2, and L3 pass rates by 0.8 [0.4, 1.3], 5.2 [4.4, 6.1], and 5.0 [4.1, 5.9] points, and its turn-level gain ranges from $+3.5$ to $+5.3$ points per pair, significant in each. NLLB-200 and Tiny Aya are weakest on the three Korean pairs (47.1--55.6\%) and strongest on Arabic--Bengali, Arabic--Indonesian, and Bengali--Indonesian (60.9--70.0\%).
 % [rev 2026-12-01] moved back from \S5 (Figure 4 shows the pooled history gain)
 % [removed 2026-12-02, user] \input{tables/multiturn_context}
 
@@ -162,29 +20,31 @@ Flash Lite with history leads in every pair (75.1--80.1\%). \rv{Over the 3,600 m
 %   \label{fig:multiturn-scripted-by-pair}
 % \end{figure*}
 
+% [moved 2026-12-21] Table 8 (brief ablation) input here so it floats onto the page where Appendix E starts
+\input{tables/prompt_ablation_full}
+
 \subsection{Dynamic Mode}
 \label{sec:appendix-multiturn-dynamic}
-\rv{Dynamic conversations are produced live by the simulated users (\S\ref{sec:method-multiturn}) for Flash Lite and Qwen3.5 Flash, with 73 to 89 conversations per setup and pair (500 per setup, 336 guided and 164 free), and scored with
-the single-turn template without a reference translation (Figure~\ref{fig:multiturn-dynamic}).}
-\begin{figure}[htbp]
+
+\begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/fig-multiturn-overview-b-clef.pdf}
-  \caption{\rv{Dynamic conversations by guidance, pooled over the 6 pairs.}}
+  \includegraphics[width=\columnwidth]{figures/fig-multiturn-dynamic.pdf}
+  \caption{Dynamic conversations: turn-level and conversation-level pass rates by pair and guidance.}
   \label{fig:multiturn-dynamic}
-\end{figure}
-% [old 2026-12-18] Dynamic conversations are produced live by the simulated users (\S\ref{sec:method-multiturn}) and scored with
-% the single-turn template without a reference translation.
-Arabic simulated-user turns ended with a leaked
-end-of-turn token, which we strip before checklist generation and judging (1,572 turns).
-Free conversations score higher than guided ones at conversation level in 5 of the 12 setup--pair combinations (Figure~\ref{fig:multiturn-guided-vs-free-main}).
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/fig-guided-vs-free.pdf}
-  \caption{Dynamic conversations, conversation-level pass rate by pair, guided and free (Clef judge, 95\% bootstrap CI).}
   \label{fig:multiturn-guided-vs-free-main}
 \end{figure}
-The largest guided--free differences are for Qwen3.5 Flash on Bengali--Indonesian, where free conversations score 7.5 points below guided ones, and on Arabic--Indonesian (5.9 points below), and neither difference is significant.
+% [old 2026-12-21, two-panel version] \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{figures/fig-multiturn-overview-b-clef.pdf}\\[2pt]
+%   \includegraphics[width=\columnwidth]{figures/fig-guided-vs-free.pdf}
+%   \caption{Dynamic conversations. (a) Turn- and conversation-level pass rates by guidance, pooled over the 6 pairs. (b) Conversation-level pass rate by pair, guided and free, with 95\% bootstrap CIs.}
+%   \label{fig:multiturn-dynamic}
+%   \label{fig:multiturn-guided-vs-free-main}
+% \end{figure}
 
-\subsection{Clef and Gemini 3.1 Pro on Multi-Turn}
-Under Gemini 3.1 Pro as judge, the setups keep the same order as under Clef. Against Gemini's own single-turn pass rates, turn-level pass rates change by $-1.9$ to $+3.2$ points for the LLM setups and rise by 6.7 and 6.6 points for NLLB-200 and Tiny Aya, as under Clef. Agreement with Clef and the history and conversation-level effects are in Table~\ref{tab:clef-vs-llm}.
+Dynamic conversations are produced live by the simulated users (\S\ref{sec:method-multiturn}) for Flash Lite and Qwen3.5 Flash, with 73 to 89 conversations per setup and pair (500 per setup, 336 guided and 164 free), as results shown in Figure~\ref{fig:multiturn-dynamic}. 
+We strip a leaked end-of-turn token from 1,572 Arabic simulated-user turns before checklist generation and judging. 
+Free conversations score higher than guided ones at conversation level in 5 of the 12 setup--pair combinations, and no guided--free difference is significant, including the largest ones.
+
+% [moved 2026-12-21] subsection "Clef and Gemini 3.1 Pro on Multi-Turn" now in appendix/D_judge_validation_detail.tex after the single-turn comparison
 % [old 2026-12-02] Under Gemini 3.1 Pro as judge, the LLM setups score 78.7--83.7\% at turn level and NLLB-200 and Tiny Aya 63.6\% and 57.8\%, in the same setup order as under Clef. Against Gemini's own single-turn pass rates, turn-level pass rates change by $-1.9$ to $+3.2$ points for the LLM setups and rise by 6.7 and 6.6 points for NLLB-200 and Tiny Aya. History adds 5.1 [4.2, 5.9] points, and the whole conversation scores 4.8 to 8.3 points above its turns for the LLM setups. At criterion level, Clef agrees with Gemini at $\kappa=0.60$ on real turns and $\kappa=0.46$ on real conversations (AUROC 0.90 and 0.84).
