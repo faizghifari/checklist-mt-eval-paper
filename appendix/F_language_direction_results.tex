@@ -4,7 +4,7 @@
 \subsection{Target- and Source-Language Effects}
 \label{sec:appendix-stats-lid-lang}
 \label{sec:appendix-stats-source-lang}
-We run one Friedman test per role over the 10 setups' mean pass rate in each language. The language effect is large in both roles (target $\chi^2(3)=21.96$, Kendall's $W=0.73$; source $\chi^2(3)=22.56$, $W=0.75$; both $p<0.001$)\rv{, which means the setups largely agree on which languages are hard.} Compared with each setup's own mean, Indonesian is easier and Korean harder as target in all 10 setups. As source, Arabic, Indonesian, and Korean differ significantly from the setup mean while Bengali does not. \rv{Arabic is harder as target and easier as source.} Under Gemini 3.1 Pro as judge, Korean is also the hardest and Indonesian the easiest language in both roles.
+We run one Friedman test per role over the 10 setups' mean pass rate in each language. The language effect is large in both roles (target $\chi^2(3)=21.96$, Kendall's $W=0.73$; source $\chi^2(3)=22.56$, $W=0.75$; both $p<0.001$), which means the setups largely agree on which languages are hard. Compared with each setup's own mean, Indonesian is easier and Korean harder as target in all 10 setups. As source, Arabic, Indonesian, and Korean differ significantly from the setup mean while Bengali does not. Arabic is harder as target and easier as source. Under Gemini 3.1 Pro as judge, Korean is also the hardest and Indonesian the easiest language in both roles.
 % [old 2026-12-18] Arabic is harder as target and easier as source, which points to a problem of adapting into Arabic.
 
 \subsection{LID Acceptance and Filter}
@@ -18,10 +18,11 @@ Indonesian target, a ``Malay-cluster'' set (standard Malay, Betawi, and several 
 accepted outright, since these are mutually intelligible with Indonesian.
 Bengali and Korean targets use a single-code match, since GlotLID's label set has no such dialect ambiguity for them.
 
-The main results do not filter by LID. The strict filter, which gives a pass rate of zero to every translation LID rejects, lowers each setup's pass rate by 0.9 to 2.1 points, significant for every setup. The drop depends on both how often a setup is rejected and how well its rejected translations \rv{would have scored. SeamlessM4T v2,} rejected most often, loses only 1.1 points. Most of the drop falls on Indonesian targets (4.9 points against 0.1--0.6 for the other languages), where GlotLID's confidence threshold rejects many correct translations. The hatched end of each bar in Figure~\ref{fig:central-results} shows the pass rate each setup loses to the filter.
+The main results do not filter by LID. The strict filter, which gives a pass rate of zero to every translation LID rejects, lowers each setup's pass rate by 0.9 to 2.1 points, significant for every setup. The drop depends on both how often a setup is rejected and how well its rejected translations would have scored. SeamlessM4T v2, rejected most often, loses only 1.1 points. Most of the drop falls on Indonesian targets (4.9 points against 0.1--0.6 for the other languages), where GlotLID's confidence threshold rejects many correct translations. The hatched end of each bar in Figure~\ref{fig:central-results} shows the pass rate each setup loses to the filter.
 
 \subsection{Function-Level Results}
 \label{sec:appendix-function-results}
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.78\textwidth]{figures/fig-function-ranked-bars.pdf}
@@ -29,7 +30,8 @@ The main results do not filter by LID. The strict filter, which gives a pass rat
 by layer. The dashed line marks the language's mean.}
 \label{fig:function-ranked-bars}
 \end{figure*}
-To show what the layer averages hide, we pool the criteria of each target language by function. For each function we compute its pass rate within each setup and average it over the 10 setups, which gives pass rates for 159 active functions. Figure~\ref{fig:function-ranked-bars} ranks the 39--41 functions of each target language. Weak functions differ by language, such as casual register in Arabic and speech-level formality and \rv{emotion-marking endings in Korean, and the same layer therefore fails} for different reasons in each language. Function labels are short descriptions.
+
+To show what the layer averages hide, we pool the criteria of each target language by function. For each function we compute its pass rate within each setup and average it over the 10 setups, which gives pass rates for 159 active functions. Figure~\ref{fig:function-ranked-bars} ranks the 39--41 functions of each target language. Weak functions differ by language, such as casual register in Arabic and speech-level formality and emotion-marking endings in Korean, and the same layer therefore fails for different reasons in each language. Function labels are short descriptions.
 
 % Figure 9 (fig:function-ranked-bars) is input at the end of appendix E so it floats to the page where F starts
 
