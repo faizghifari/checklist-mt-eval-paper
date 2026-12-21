@@ -1,7 +1,32 @@
-\section{\rv{Checklist Ablations}}
+\section{Checklist Ablations}
 \label{sec:appendix-checklist-ablations}
 
-\rv{We ablate three rules of the generator prompt, the generator model, and the number of draws. Each ablation keeps the stored translations of the 10 setups and changes only the checklists.}
+\begin{table}[t]
+  \centering
+  \caption{\rv{Lead of the cultural-adaptation brief over the specification-aware brief (points), with checklists generated with and without the cultural context.}}
+  \label{tab:ablation-context}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Setup} & \textbf{With context} & \textbf{Without} & \textbf{Without $-$ with} \\
+    \midrule
+    \rv{Gemini 3.1 Pro} & \rv{+4.3} & \rv{+2.9} & \rv{$-$1.4 [$-$2.4, $-$0.5]} \\
+    \rv{DeepSeek V4 Pro} & \rv{+3.0} & \rv{+2.6} & \rv{$-$0.4 [$-$1.4, +0.5]} \\
+    \rv{GPT-5.4 Mini} & \rv{+0.9} & \rv{+0.7} & \rv{$-$0.2 [$-$1.0, +0.7]} \\
+    \rv{DeepSeek V4 Flash} & \rv{+2.3} & \rv{+2.0} & \rv{$-$0.3 [$-$1.2, +0.6]} \\
+    \rv{Gemini 3.1 Flash Lite} & \rv{+0.6} & \rv{$-$0.7} & \rv{$-$1.2 [$-$2.3, $-$0.2]} \\
+    \rv{Qwen3.5 Flash} & \rv{+2.1} & \rv{+2.0} & \rv{$-$0.1 [$-$1.1, +0.8]} \\
+    \rv{Tiny Aya} & \rv{$-$4.8} & \rv{$-$4.7} & \rv{+0.0 [$-$1.1, +1.1]} \\
+    \midrule
+    \rv{7 LLMs pooled} & \rv{+1.2} & \rv{+0.7} & \rv{$-$0.5 [$-$0.9, $-$0.1]} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+We ablate the generator prompt rules, the cultural context, the generator model, and the number of runs. Each ablation keeps the stored translations of the 10 setups and changes only the checklists.
 
 \subsection{\rv{Generator Prompt Rules}}
 \label{sec:appendix-layer-ablation}
@@ -18,34 +43,10 @@ Without the count rules, only 39\% of the scenarios keep L3 $\geq$ L2 $\geq$ L1 
 \subsection{\rv{Cultural Context and the Brief Comparison}}
 \label{sec:appendix-ctx-ablation}
 
-\begin{table}[t]
-  \centering
-  \caption{\rv{Lead of the cultural-adaptation brief over the specification-aware brief (points) on the 1,062 brief-ablation scenarios with valid checklists under both one-draw prompts, which drop the failure-point grounding. The last column gives a 95\% paired-bootstrap CI.}}
-  \label{tab:ablation-context}
-  \small
-  \setlength{\tabcolsep}{3pt}
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{@{}lcccc@{}}
-    \toprule
-    & \textbf{Production} & \multicolumn{2}{c}{\textbf{Cultural context}} & \\
-    \cmidrule(lr){3-4}
-    \textbf{Setup} & \textbf{3 draws} & \textbf{With} & \textbf{Without} & \textbf{Without $-$ with} \\
-    \midrule
-    \rv{Gemini 3.1 Pro} & \rv{+6.5} & \rv{+4.3} & \rv{+2.9} & \rv{$-$1.4 [$-$2.4, $-$0.5]} \\
-    \rv{DeepSeek V4 Pro} & \rv{+3.5} & \rv{+3.0} & \rv{+2.6} & \rv{$-$0.4 [$-$1.4, +0.5]} \\
-    \rv{GPT-5.4 Mini} & \rv{+1.9} & \rv{+0.9} & \rv{+0.7} & \rv{$-$0.2 [$-$1.0, +0.7]} \\
-    \rv{DeepSeek V4 Flash} & \rv{+3.1} & \rv{+2.3} & \rv{+2.0} & \rv{$-$0.3 [$-$1.2, +0.6]} \\
-    \rv{Gemini 3.1 Flash Lite} & \rv{+0.9} & \rv{+0.6} & \rv{$-$0.7} & \rv{$-$1.2 [$-$2.3, $-$0.2]} \\
-    \rv{Qwen3.5 Flash} & \rv{+4.3} & \rv{+2.1} & \rv{+2.0} & \rv{$-$0.1 [$-$1.1, +0.8]} \\
-    \rv{Tiny Aya} & \rv{$-$4.2} & \rv{$-$4.8} & \rv{$-$4.7} & \rv{+0.0 [$-$1.1, +1.1]} \\
-    \midrule
-    \rv{7 LLMs pooled} & \rv{+2.3} & \rv{+1.2} & \rv{+0.7} & \rv{$-$0.5 [$-$0.9, $-$0.1]} \\
-    \bottomrule
-  \end{tabular}%
-  }
-\end{table}
 
-\rv{The checklist generator receives the same cultural context as the cultural-adaptation brief, which could favor that brief. We regenerated the checklists of the 1,200 brief-ablation scenarios with and without the context and judged the six briefs of the seven LLMs against both (Table~\ref{tab:ablation-context}). Without the context, the six briefs keep their order, and the other differences between briefs do not change significantly. The shared context therefore explains only a small part of the cultural-adaptation gain, concentrated in the two Gemini setups, which share their model family with the generator.}
+\rv{The checklist generator receives the same cultural context as the cultural-adaptation brief, which could favor that brief. We regenerated the checklists of 1,062 brief-ablation scenarios with and without the context and judged the six briefs of the seven LLMs against both (Table~\ref{tab:ablation-context}). Without the context, the six briefs keep their order, and the other differences between briefs do not change significantly. The lead of the cultural-adaptation brief shrinks significantly only for Gemini 3.1 Pro (Holm-adjusted $p=0.02$ over the seven setups).}
+
+\rv{This smaller lead reflects how well Gemini 3.1 Pro uses the context. The cultural-adaptation brief gives every interpreter the same context, and it raises the criteria closest to that context (top quarter by LaBSE similarity) most for Gemini 3.1 Pro (+7.8 points, against +2.3 to +4.4 for the other LLMs). These criteria are the hardest for every setup, so the shared context explains only a small part of the cultural-adaptation gain.}
 
 \subsection{\rv{Independent Generator}}
 \label{sec:appendix-generator-layers}
