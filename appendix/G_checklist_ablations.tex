@@ -75,12 +75,12 @@ To check whether our findings depend on Gemini 3.1 Pro as the generator, we aske
 
 For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural context with the independent generator. Under Clef, it still leads the four other LLMs (without Tiny Aya) by 8.2 points [6.2, 10.2] on the criteria closest to the context and by 4.8 points [3.5, 6.2] on the rest. With its own checklists, which are harder for every setup, these leads are 17.0 and 12.1 points. Gemini 3.1 Flash Lite falls from 0.8 to 10.0 points below the same LLMs, but its result is less conclusive because the difficult scenarios were selected from its lowest pass rates.
 
-\subsection{\rv{Runs and Criteria per Scenario}}
+\subsection{Runs and Criteria per Scenario}
 \label{sec:appendix-draws}
 
 \begin{table}[t]
   \centering
-  \caption{\rv{Pass rates (\%) by layer, averaged over the 10 setups, with one run or with a random subset of the criteria (mean over 20 seeds).}}
+  \caption{Pass rates (\%) by layer, averaged over the 10 setups, with one run or with a random subset of the criteria (mean over 20 seeds).}
   \label{tab:ablation-draws}
   \small
   \setlength{\tabcolsep}{4pt}
@@ -88,15 +88,15 @@ For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural contex
     \toprule
     \textbf{Checklists} & \textbf{L1} & \textbf{L2} & \textbf{L3} \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{\rv{589 random scenarios (pooled criteria)}}} \\
-    \rv{3 runs (main results)} & \rv{89.1} & \rv{65.9} & \rv{54.8} \\
-    \rv{1 fresh run} & \rv{91.1} & \rv{68.4} & \rv{57.6} \\
+    \multicolumn{4}{@{}l}{\textit{589 random scenarios (pooled criteria)}} \\
+    3 runs (main results) & 89.1 & 65.9 & 54.8 \\
+    1 fresh run & 91.1 & 68.4 & 57.6 \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{\rv{All 6,000 scenarios (scenario average)}}} \\
-    \rv{All criteria} & \rv{88.2} & \rv{64.5} & \rv{53.0} \\
-    \rv{$\leq$3 per layer} & \rv{88.2} & \rv{64.5} & \rv{52.9} \\
-    \rv{$\leq$2 per layer} & \rv{88.2} & \rv{64.5} & \rv{53.1} \\
-    \rv{$\leq$1 per layer} & \rv{88.2} & \rv{64.5} & \rv{53.1} \\
+    \multicolumn{4}{@{}l}{\textit{All 6,000 scenarios (scenario average)}} \\
+    All criteria & 88.2 & 64.5 & 53.0 \\
+    $\leq$3 per layer & 88.2 & 64.5 & 52.9 \\
+    $\leq$2 per layer & 88.2 & 64.5 & 53.1 \\
+    $\leq$1 per layer & 88.2 & 64.5 & 53.1 \\
     \bottomrule
   \end{tabular}
 \end{table}
