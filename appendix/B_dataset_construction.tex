@@ -84,8 +84,7 @@ morphological ambiguity) is available in the supplementary scoring code.
 
 \begin{table}[htbp]
   \centering
-  \caption{Representative difficulty-scoring features \rv{and their weights.}}
-  % [old 2026-12-18] caption repeated the citations of the text above: Korean honorific weighting is grounded in \citet{hwang-2021-honorific}, the evidential feature in \citet{chung-2010-evidentials} and \citet{song-2010-evidentials}, and Arabic diglossia/negation grounding in \citet{ferguson-1959-diglossia} and \citet{soudi-2012-challenges}.
+  \caption{Representative difficulty-scoring features and their weights.}
   \label{tab:difficulty-features}
   \resizebox{\columnwidth}{!}{%
   \begin{tabular}{@{}llc@{}}
@@ -103,62 +102,9 @@ morphological ambiguity) is available in the supplementary scoring code.
   \end{tabular}}
 \end{table}
 
-\subsection{Worthiness Score as a Predictor of Pass Rate}
-\label{sec:appendix-worthiness-validation}
-
-The feature weights above are grounded in linguistics literature describing what makes a
-construction hard for a human, but not in any measurement of what is hard for
-an LLM or MT model. Matching the 500 selected segments per pair back to their worthiness score
-and correlating against mean pass rate across all 10 interpreter setups, within-pair Spearman correlations
-are weak (all six negative and at most 0.16 in magnitude), so the score should
-not be read as a validated predictor of setup difficulty.
-We take this as an expected consequence of the score's grounding.
-% since these a system with a very different failure profile.
-
-% [2026-12-02 merged into Worthiness Formula]
-% \subsection{Alignment-Risk and Quality Heuristics}
-% 
-% The $\mathit{quality}$ variable penalizes candidate pairs for length-ratio deviation from a per-language
-% expected ratio, script-ratio mismatches (e.g.\ unexpected Latin-script fraction in an Arabic-script
-% target), and an alignment-risk term computed from punctuation/digit-count mismatch between source
-% and target lines, a cheap proxy for a misaligned subtitle pair. A separate refiltering pass uses
-% LaBSE cross-lingual embedding similarity, calibrated against a labeled aligned/misaligned reference
-% distribution, to drop badly misaligned TMX pairs before the worthiness ranking is computed.
-
-\subsection{PII and Offensive-Content Filter}
-\label{sec:appendix-content-filter}
-
-A rule-based post-hoc filter scans source and
-reference text, translations, and simulated-user responses for high-confidence PII and offensive content, including
-ordinary profanity, insults, and slurs in the four study languages and English. Blocking matches
-remove both directions of a single-turn base example from every setup. For multi-turn data, a
-match removes the entire conversation from every setup. 
-
-The filter removes 188 single-turn
-base examples (185 offensive-content, 3 PII) and 40 dynamic
-conversations. 
-A real scripted dialogue is excluded when any setup's translation of any turn is blocked, and is replaced by an unused dialogue of the same pair and direction. 
-For single-turn, we replace each removed base example with the next-ranked segment of the same pair in the same worthiness ordering that passes the filter. 
-% on its source and reference text, the translations of all 10 systems, and every simulated-recipient response, so every pair keeps 500 base examples. 
-The replacements are scored with the same checklist generator, interpreters, simulated users, and judges as the rest of the benchmark.
-The filter is heuristic and can miss indirect or novel
-expressions and overflag context-dependent usage.
-Table~\ref{tab:retained-data-by-pair} gives the evaluation units per language pair.
-
-\subsection{Bengali Source Repair}
-\label{sec:appendix-bengali-repair}
-
-In the OpenSubtitles release we use, many Bengali lines of the Arabic--Bengali pair lost their dependent vowel
-signs, which leaves consonant skeletons that a reader cannot parse. We flag a Bengali line when it has fewer than
-0.25 vowel signs per consonant, which flags 410 of the 500 Arabic--Bengali base examples. We replace each with the
-next-ranked Arabic--Bengali segment in the same worthiness ordering whose Bengali line passes this check and the
-content filter, and score the replacements with the same checklist generator, interpreters, simulated users,
-and judges as the rest of the benchmark. The replacements rank lower than the segments they replace (mean worthiness
-1.77 against 2.32), and every pair keeps 500 base examples.
-
-\begin{table}[htbp]
+\begin{table}[t]
   \centering
-  \caption{Evaluation units by language pair after content filtering and replacement for single-turn data.}
+  \caption{Evaluation units by language pair after content filtering and replacement.}
   \label{tab:retained-data-by-pair}
   \setlength{\tabcolsep}{2.5pt}
   \resizebox{\columnwidth}{!}{%
@@ -176,3 +122,110 @@ and judges as the rest of the benchmark. The replacements rank lower than the se
     \bottomrule
   \end{tabular}}
 \end{table}
+
+% [moved 2026-12-21 from appendix/C_models_prompts_scoring.tex, floats to the next page]
+\begin{table*}[t]
+  \centering
+  \small
+  \caption{Models by access method, with thinking effort for API models and decoding for local ones.}
+  \label{tab:model-access}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
+  \toprule
+  \textbf{Model} & \textbf{Access name} & \textbf{Effort/decoding} & \textbf{Role} \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Google AI Studio}} \\
+  Gemini 3.1 Pro & \texttt{gemini-3.1-pro-preview} & Low & Interpreter, comparison judge \\
+   &  & High & Checklist generator \\
+  Gemini 3.1 Flash Lite & \texttt{gemini-3.1-flash-lite-preview} & Minimal & Interpreter \\
+   &  & Low & Filtering multi-turn windows \\
+  Gemini 3.8 Flash & \texttt{gemini-3.8-flash} & Low & Speaker labels of real dialogue \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{OpenAI API}} \\
+  GPT-5.4 & \texttt{gpt-5.4-2026-03-05} & High & Comparison judge \\
+   &  &  & Fallback multi-turn generator \\
+  GPT-5.4 Mini & \texttt{gpt-5.4-mini-2026-03-17} & Minimal & Interpreter \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{OpenRouter}} \\
+  DeepSeek V4 Pro & \texttt{deepseek/deepseek-v4-pro} & Minimal & Interpreter \\
+  DeepSeek V4 Flash & \texttt{deepseek/deepseek-v4-flash} & Minimal & Interpreter \\
+  Qwen3.5 Flash & \texttt{qwen/qwen3.5-flash-02-23} & Minimal & Interpreter \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Local, Transformers fp16}} \\
+  Tiny Aya & \texttt{CohereLabs/tiny-aya-global} & Greedy, 256 tokens & Interpreter \\
+  NLLB-200 3.3B & \texttt{facebook/nllb-200-3.3B} & Beam 4, 512 tokens & Interpreter \\
+  SeamlessM4T v2 Large & \texttt{facebook/seamless-m4t-v2-large} & Beam 4, 512 tokens & Interpreter \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Local, 4-bit (bitsandbytes), four RTX 2080 Ti 11\,GB}} \\
+  Clef 27B \citep{clef-2026} & \texttt{Cloudflare/clef} & Zero-shot & Judge, one call per scenario \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Google Cloud API}} \\
+  Google Translate & -- & -- & Interpreter \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Simulated users, local, llama.cpp, 4-bit (\texttt{Q4\_K\_M}), one RTX 4060 Ti 16\,GB}} \\
+  Qwen SEA-LION v4 8B VL & \texttt{qwen-sea-lion-v4-8b-vl} & Default, 32K context & Indonesian user \\
+  EXAONE 3.5 7.8B & \texttt{exaone-3.5-7.8b-instruct} & Default, 16K context & Korean user \\
+  Command R7B Arabic & \texttt{c4ai-command-r7b-arabic-02-2025} & Default, 16K context & Arabic user \\
+  TigerLLM 9B & \texttt{tigerllm-9b-it} & Default, 16K context & Bengali user \\
+  \bottomrule
+  \end{tabular*}
+\end{table*}
+
+% [cut 2026-12-21, not important enough] \subsection{Worthiness Score as a Predictor of Pass Rate}
+% [cut 2026-12-21, not important enough] \label{sec:appendix-worthiness-validation}
+
+% [cut 2026-12-21, not important enough] The feature weights above are grounded in linguistics literature describing what makes a
+% [cut 2026-12-21, not important enough] construction hard for a human, but not in any measurement of what is hard for
+% [cut 2026-12-21, not important enough] an LLM or MT model. Matching the 500 selected segments per pair back to their worthiness score
+% [cut 2026-12-21, not important enough] and correlating against mean pass rate across all 10 interpreter setups, within-pair Spearman correlations
+% [cut 2026-12-21, not important enough] are weak (all six negative and at most 0.16 in magnitude), so the score should
+% [cut 2026-12-21, not important enough] not be read as a validated predictor of setup difficulty.
+% [cut 2026-12-21, not important enough] We take this as an expected consequence of the score's grounding.
+% [cut 2026-12-21, not important enough] % since these a system with a very different failure profile.
+
+% [2026-12-02 merged into Worthiness Formula]
+% \subsection{Alignment-Risk and Quality Heuristics}
+% 
+% The $\mathit{quality}$ variable penalizes candidate pairs for length-ratio deviation from a per-language
+% expected ratio, script-ratio mismatches (e.g.\ unexpected Latin-script fraction in an Arabic-script
+% target), and an alignment-risk term computed from punctuation/digit-count mismatch between source
+% and target lines, a cheap proxy for a misaligned subtitle pair. A separate refiltering pass uses
+% LaBSE cross-lingual embedding similarity, calibrated against a labeled aligned/misaligned reference
+% distribution, to drop badly misaligned TMX pairs before the worthiness ranking is computed.
+
+\subsection{PII and Offensive-Content Filter}
+\label{sec:appendix-content-filter}
+
+A rule-based filter scans source and reference text, translations, and simulated-user responses for high-confidence PII and offensive content, including profanity, insults, and slurs in the four study languages and English. It removes 188 single-turn base examples (185 offensive, 3 PII) in both directions from every setup, and we replace each with the next-ranked segment of the same pair that passes the filter. It also removes 40 dynamic conversations, and a scripted dialogue with any blocked turn is replaced by an unused dialogue of the same pair and direction. The filter can still miss indirect expressions and overflag context-dependent usage, which we acknowledge as limitations. Table~\ref{tab:retained-data-by-pair} gives the evaluation units per language pair.
+% [old 2026-12-21] A rule-based post-hoc filter scans source and
+% reference text, translations, and simulated-user responses for high-confidence PII and offensive content, including
+% ordinary profanity, insults, and slurs in the four study languages and English. Blocking matches
+% remove both directions of a single-turn base example from every setup. For multi-turn data, a
+% match removes the entire conversation from every setup. 
+% 
+% The filter removes 188 single-turn
+% base examples (185 offensive-content, 3 PII) and 40 dynamic
+% conversations. 
+% A real scripted dialogue is excluded when any setup's translation of any turn is blocked, and is replaced by an unused dialogue of the same pair and direction. 
+% For single-turn, we replace each removed base example with the next-ranked segment of the same pair in the same worthiness ordering that passes the filter. 
+% % on its source and reference text, the translations of all 10 systems, and every simulated-recipient response, so every pair keeps 500 base examples. 
+% The replacements are scored with the same checklist generator, interpreters, simulated users, and judges as the rest of the benchmark.
+% The filter is heuristic and can miss indirect or novel
+% expressions and overflag context-dependent usage.
+% Table~\ref{tab:retained-data-by-pair} gives the evaluation units per language pair.
+
+\subsection{Bengali Source Repair}
+\label{sec:appendix-bengali-repair}
+
+Many Bengali lines of the Arabic--Bengali pair in our OpenSubtitles release lost their vowel signs. We flag a Bengali line with fewer than 0.25 vowel signs per consonant, which flags 410 of the 500 Arabic--Bengali base examples, and replace each with the next-ranked segment whose Bengali line passes this check and the content filter. 
+% The replacements rank lower (mean worthiness 1.77 against 2.32). 
+All replacements, here and in Appendix~\ref{sec:appendix-content-filter}, are scored like the rest of the benchmark, and every pair keeps 500 base examples.
+% [old 2026-12-21] In the OpenSubtitles release we use, many Bengali lines of the Arabic--Bengali pair lost their dependent vowel
+% signs, which leaves consonant skeletons that a reader cannot parse. We flag a Bengali line when it has fewer than
+% 0.25 vowel signs per consonant, which flags 410 of the 500 Arabic--Bengali base examples. We replace each with the
+% next-ranked Arabic--Bengali segment in the same worthiness ordering whose Bengali line passes this check and the
+% content filter, and score the replacements with the same checklist generator, interpreters, simulated users,
+% and judges as the rest of the benchmark. The replacements rank lower than the segments they replace (mean worthiness
+% 1.77 against 2.32), and every pair keeps 500 base examples.
+
+
