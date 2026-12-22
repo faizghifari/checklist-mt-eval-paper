@@ -6,21 +6,20 @@
 \subsection{Conversation Success Across Interpreters}
 \label{sec:results-headline}
 
-Figure~\ref{fig:central-results} reports the single-turn scenario pass rate for all 10 interpreter
+Figure~\ref{fig:central-results} reports the single-turn scenario pass rate for all 10
 interpreters by language and checklist layer.
 % from 81.6\% for Gemini 3.1 Pro to 32.3\% for SeamlessM4T v2. 
 Under the cultural-adaptation brief, most LLM interpreters,
 except Tiny Aya, significantly outperform the dedicated MT models. 
-Every pair of interpreters differs significantly except Flash Lite and Qwen3.5 Flash.
+Every pair of interpreters differs significantly except Gemini 3.1 Flash Lite and Qwen3.5 Flash.
 Efficient LLMs perform similarly, while frontier models are stronger but more expensive.
 However, LLMs use the context and the cultural-adaptation brief, while the dedicated MT
 models get only the source text, which we discuss further in \S\ref{sec:analysis-prompting}.
 \label{sec:results-languages}%
 Language effect is significant in both roles (both $p<0.001$). Indonesian is easiest and Korean hardest in both roles, and Arabic is harder to translate \emph{into} than \emph{from}, which we attribute to a problem of adapting into Arabic (Appendix~\ref{sec:appendix-stats-source-lang}).
 \label{sec:results-layers}%
-% [old 2026-12-21] Across layers, L2 and L3 are consistently harder than L1 for every setup, even with different judges, checklist generator, and without the generator's failure-point grounding or count rules (Appendices~\ref{sec:appendix-judge-choice} and~\ref{sec:appendix-layer-ablation}).
 Across layers, L2 and L3 are consistently harder than L1 for every interpreter, even in all of our ablation studies (Appendices~\ref{sec:appendix-judge-choice} and~\ref{sec:appendix-checklist-ablations}).
-Layer performance differences also reflect gaps between models, as Gemini 3.1 Pro's 9.1-point lead over the efficient LLMs comes 56\% from L3.
+This also reflect gaps between models, as Gemini 3.1 Pro's 9.1-point lead over the efficient LLMs comes 56\% from L3.
 
 
 \subsection{Multi-Turn Evaluation}
@@ -33,7 +32,7 @@ Layer performance differences also reflect gaps between models, as Gemini 3.1 Pr
   \label{fig:multiturn-scripted}
 \end{figure}
 
-We also run the framework over six-turn conversations, scoring every turn with the single-turn checklist template (\S\ref{sec:method-multiturn}, Figure~\ref{fig:multiturn-scripted}). On real scripted dialogue, the LLMs' turn-level pass rates stay close to their single-turn pass rates, while NLLB-200 and Tiny Aya improve by about 8 points, which we attribute to the scripted consecutive lines being much easier without the difficulty selection of \S\ref{sec:data-construction}. Conversation history gives better translations, raising Flash Lite's turn-level pass rate significantly in all 6 pairs. For conversation-level pass rates, LLMs prove to be much better in aligning translation through whole conversation than dedicated MT models compared to turn-level pass rates, even better with history. In dynamic mode, which has no reference translation, Flash Lite and Qwen3.5 Flash score 4.4 and 4.6 points higher at conversation level than at turn level, and guided and free conversations differ by at most 1.6 points (detail in Appendix~\ref{sec:appendix-multiturn-dynamic}).
+We also run the framework over six-turn conversations, scoring every turn with the single-turn checklist template (\S\ref{sec:method-multiturn}, Figure~\ref{fig:multiturn-scripted}). On real scripted dialogue, the LLMs' turn-level pass rates stay close to their single-turn pass rates, while NLLB-200 and Tiny Aya improve by about 8 points, which we attribute to the scripted consecutive lines being much easier without the difficulty selection of \S\ref{sec:data-construction}. Conversation history gives better translations, raising Gemini 3.1 Flash Lite's turn-level pass rate significantly in all 6 pairs. For conversation-level, LLMs prove to be better in aligning translation through conversation than dedicated MT models compared to turn-level, even better with history. In dynamic mode without reference translation, Gemini 3.1 Flash Lite and Qwen3.5 Flash score 4.4 and 4.6 points higher at conversation level than at turn level, and guided and free conversations differ by at most 1.6 points (Appendix~\ref{sec:appendix-multiturn-dynamic}).
 
 \subsection{Context and Briefs}
 \label{sec:analysis-prompting}
@@ -41,13 +40,13 @@ We also run the framework over six-turn conversations, scoring every turn with t
 
 We compare six interpreter briefs on a random brief-ablation subset of 1,200 scenarios (100 per direction), paired across seven LLM interpreters (Table~\ref{tab:prompt-ablation}). When using literal brief without context, we find LLMs to perform much closer to dedicated MT models, which explains LLM advantage in utilizing brief and scenario context. With context, the short neutral brief comes close to the specification-aware brief, which means that the structured specification adds little beyond the context itself, while the cultural-adaptation brief improves further except for Tiny Aya (Appendix~\ref{sec:appendix-prompt-ablation}). Generating the checklists without the cultural context lowers the cultural-adaptation lead by only 0.5 points (Appendix~\ref{sec:appendix-ctx-ablation}). Adjusting the pass rates for the longer translations of complex briefs changes neither the findings nor the ranking (Kendall $\tau=1.00$, Appendix~\ref{sec:appendix-length}).
 
-\textbf{Post-editing.} On this subset, we add a post-editing step with Flash Lite to address the limitation of dedicated MT models (Figure~\ref{fig:post-editing}, Appendix~\ref{sec:appendix-post-editing}). The results show that post-editing can significantly improve translations, but we hypothesize that the improvement is limited by the quality of the post-editor itself. This is shown by the post-edits of dedicated MT models and Tiny Aya, which end within 0.5 points of Flash Lite's best pass rate under the cultural-adaptation brief, although post-edits of better LLM translations end significantly higher (+1.6 and +2.2 points).
+\textbf{Post-editing.} On this subset, we add a post-editing step with Gemini 3.1 Flash Lite to address the limitation of dedicated MT models (Figure~\ref{fig:post-editing}, Appendix~\ref{sec:appendix-post-editing}). The results show that post-editing can significantly improve translations, but we hypothesize that the improvement is limited by the quality of the post-editor itself. This is shown by the post-edits of dedicated MT models and Tiny Aya, which end within 0.5 points of Gemini 3.1 Flash Lite's best pass rate under the cultural-adaptation brief, although post-edits of better LLM translations are higher (+1.6 and +2.2).
 
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/fig-post-editing.pdf}
-  \caption{Pass rate of six interpreters' translations before and after post-editing by Flash Lite.}
+  \caption{Pass rate of six interpreters' translations before and after post-editing by Gemini 3.1 Flash Lite.}
   \label{fig:post-editing}
 \end{figure}
 

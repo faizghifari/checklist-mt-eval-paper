@@ -19,7 +19,7 @@ This is because bad translations are easy to detect (high correlation), but flue
 harder to evaluate and existing metrics often miss fine-grained failures or rate a perfect translation poorly because of cultural-social adjustments (low correlation).
 
 We investigate this disagreement further on the strongest interpreter, Gemini 3.1 Pro (Figure~\ref{fig:disagreement}, examples in Appendix~\ref{sec:appendix-qualitative-examples}).
-Given translation subset with each highest metric score, 16.2--17.5\% of the translations fail our checklist, and 79--83\% of the others pass, when theoretically if a metric is good then the fail rate of its top-rated translations should be lower than the fail rate of overall translations (17.5\%). Therefore, these metrics fail to completely identify which translations fail in the conversation.
+Given translation subset with each highest metric score, 16.2--17.5\% of the translations fail our checklist, and 79--83\% of the others pass, when theoretically if a metric is good then the fail rate of its top-rated translations should be lower than the fail rate of overall translations (17.5\%). Therefore, these metrics miss many of the translations that fail in the conversation.
 
 \begin{figure}[t]
   \centering
