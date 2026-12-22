@@ -12,7 +12,7 @@ We validate the checklist and the judge with native speakers of the four target 
 
 Annotators then gave 3,477 labels on 2,089 criteria in real translations. They agree with each other on 72.5\% of items (pairwise Cohen's $\kappa=0.21$, Krippendorff's $\alpha=0.25$). We count a judge as reliable when it agrees with the annotators at least as well as they agree with each other. All four candidate judges, Clef 27B, Gemini 3.1 Pro, GPT-5.4 \citep{gpt54-systemcard}, and DeepSeek V4 Pro \citep{deepseekv4-2026}, meet this bar (Table~\ref{tab:judge-reliability}).
 Each reaches $\kappa$ of 0.33 to 0.40 against the annotators and raises $\alpha$ when added as one more rater.
-Calibrating Clef to these labels over the full dataset raises its pass rate by 13.9 to 24.7 points per language, toward the annotators, and leaves the setup ranking unchanged (Appendix~\ref{sec:appendix-cascade}).
+Calibrating Clef to these labels over all 6,000 scenarios raises its pass rate by 13.9 to 24.7 points per language, toward the annotators, and leaves the setup ranking unchanged (Appendix~\ref{sec:appendix-cascade}).
 % We expect the moderate agreement and the stricter judge, because the annotators see only the target text \rv{(see Limitations)}, while 18--43\% of the functions need the source to be checked (Appendix~\ref{sec:appendix-checklist-meaningfulness}).
 
 \subsection{Adversarial Judge Tests}
