@@ -1,13 +1,13 @@
 \begin{table}[t]
   \centering
-  \caption{Pass rate (\%) after post-editing by Gemini 3.1 Flash Lite with the source and translation (Edit), plus context (+\,Ctx) or context and cultural notes (+\,Notes).}
+  \caption{Pass rate (\%) after post-editing by Gemini 3.1 Flash Lite with the source and translation (Edit), plus scenario context (+\,Ctx) or scenario and cultural context (+\,Culture).}
   % [old 2026-12-21] \caption{\rv{Pass rate (\%) of LLM post-editing with Gemini 3.1 Flash Lite on the random subset of 1,200 scenarios. As is: the unedited translation. Edit: the post-editor receives the source and the translation. +\,Ctx adds the conversation context, and +\,Notes adds the context and the cultural notes.}}
   \label{tab:post-editing}
   \small
   \setlength{\tabcolsep}{2pt}
   \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
     \toprule
-    \textbf{Input} & \textbf{As is} & \textbf{Edit} & \textbf{+ Ctx} & \textbf{+ Notes} \\
+    \textbf{Input} & \textbf{As is} & \textbf{Edit} & \textbf{+ Ctx} & \textbf{+ Culture} \\
     \midrule
     SeamlessM4T v2 & 32.6 & 68.2 & 74.1 & 73.6 \\
     Tiny Aya & 50.2 & 68.5 & 74.6 & 73.3 \\

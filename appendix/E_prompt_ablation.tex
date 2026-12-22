@@ -15,7 +15,7 @@ On the 1,200 scenarios of the subset, every setup scores within 0.6 points of it
 \label{sec:appendix-post-editing}
 
 Gemini 3.1 Flash Lite post-edits the translations of six setups on the same subset, with minimal thinking at temperature 0. 
-GPT-5.4 Mini uses its literal translation without context, and the other setups use their default translations. The post-editor is given the source and the translation without the checklist or the reference, and may edit only register, politeness, speech-act force, tone, and cultural fit (Appendix~\ref{sec:appendix-prompts}). It receives no further input, the scenario context, or the context with the cultural notes that also ground the checklist generator. Each output gets a new simulated-recipient reply and is judged by Clef (Table~\ref{tab:post-editing}).
+GPT-5.4 Mini uses its literal translation without context, and the other setups use their default translations. The post-editor is given the source and the translation without the checklist or the reference, and may edit only register, politeness, speech-act force, tone, and cultural fit (Appendix~\ref{sec:appendix-prompts}). It receives no further input, the scenario context, or the scenario context with the cultural context that also grounds the checklist generator. Each output gets a new simulated-recipient reply and is judged by Clef (Table~\ref{tab:post-editing}).
 
 \begin{table}[t]
   \centering
@@ -39,7 +39,7 @@ GPT-5.4 Mini uses its literal translation without context, and the other setups 
     \bottomrule
   \end{tabular*}
 \end{table}
-With context, no post-edit of the dedicated MT models or Tiny Aya differs significantly from Flash Lite's own 74.5\% under the cultural-adaptation brief, while those of GPT-5.4 Mini and DeepSeek V4 Flash are higher by 1.6 [0.5, 2.6] and 2.2 [1.2, 3.2] points (paired bootstrap, stratified by direction). The context gain (+6.0 [5.4, 6.6]) comes mostly from L2 and L3 (+5.8 and +7.9 points), and the cultural notes cost 1.5 points [0.8, 2.3], mostly on L1, significantly for every input except SeamlessM4T v2. On weak inputs, the post-editor translates again: the L1 pass rate of SeamlessM4T v2 rises from 58.5 to 95.4\%, and the median character similarity between a translation and its post-edit is 0.54, against 0.86 for DeepSeek V4 Flash.
+With context, no post-edit of the dedicated MT models or Tiny Aya differs significantly from Flash Lite's own 74.5\% under the cultural-adaptation brief, while those of GPT-5.4 Mini and DeepSeek V4 Flash are higher by 1.6 [0.5, 2.6] and 2.2 [1.2, 3.2] points (paired bootstrap, stratified by direction). The context gain (+6.0 [5.4, 6.6]) comes mostly from L2 and L3 (+5.8 and +7.9 points), and the cultural context costs 1.5 points [0.8, 2.3], mostly on L1, significantly for every input except SeamlessM4T v2. On weak inputs, the post-editor translates again: the L1 pass rate of SeamlessM4T v2 rises from 58.5 to 95.4\%, and the median character similarity between a translation and its post-edit is 0.54, against 0.86 for DeepSeek V4 Flash.
 
 % [moved 2026-12-21] \input{tables/post_editing} now at the start of this appendix
 
