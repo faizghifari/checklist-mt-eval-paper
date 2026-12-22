@@ -1,8 +1,7 @@
 \section{Qualitative Examples}
 \label{sec:appendix-qualitative-examples}
 
-\rv{Table~\ref{tab:qualitative-blindspots} shows four Gemini 3.1 Pro translations that the MT metrics rate highest and our checklist fails (\S\ref{sec:analysis-mtmetrics}).}
-% [old 2026-12-18] \rv{\S\ref{sec:analysis-mtmetrics} reports} that 16.2--17.5\% of the Gemini 3.1 Pro interpreter's translations a metric rates highest still fail our checklist. Table~\ref{tab:qualitative-blindspots} shows four such cases from the 6,000-scenario correlation study (\S\ref{sec:analysis-mtmetrics}).
+Table~\ref{tab:qualitative-blindspots} shows four Gemini 3.1 Pro translations that the MT metrics rate highest and our checklist fails (\S\ref{sec:analysis-mtmetrics}).
 In each row
 CometKiwi places the output in its top quartile and both GEMBA-MQM and MQM-APE annotate zero errors, while
 our checklist scores it 0.33--0.50. Each translation is fluent and semantically accurate, which the
@@ -14,10 +13,7 @@ zero errors from both MQM metrics and a checklist pass rate of at most 0.5.
 
 \begin{table*}[t]
   \centering
-  \caption{Four scenarios translated by the Gemini 3.1 Pro interpreter where CometKiwi ranks the output in its top
-  quartile and GEMBA-MQM / MQM-APE annotate zero errors, yet our checklist
-  passes only the fraction shown in \textbf{Chk.} (L1--L3 criteria met / total). \textbf{Kiwi} is the CometKiwi score. English glosses are in italics.
-  Full checklists, per-criterion Clef probabilities, and Gemini 3.1 Pro reasoning are available in the supplementary data.}
+  \caption{Gemini 3.1 Pro translations that the MT metrics rate highest and our checklist fails. \textbf{Kiwi} is the CometKiwi score, and \textbf{Chk.} is the share of L1--L3 criteria met. English glosses are in italics. Full checklists and judge outputs are in the supplementary data.}
   \label{tab:qualitative-blindspots}
   \small
   % top-align each non-Latin snippet with the first text line of its cell
