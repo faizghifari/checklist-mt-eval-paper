@@ -13,7 +13,7 @@ coverage yield segments that are cleaner, lower-risk, aligned, and challenging e
 literal fidelity from communicative success. Weighting language-specific and language-agnostic features (e.g., script, length, pronoun asymmetries) by hand, we select the top 500 aligned segments per unordered pair. Bidirectional
 augmentation yields 6,000 scenarios. Segments removed by the post-hoc safety filter (Appendix~\ref{sec:appendix-content-filter}) are replaced by the next-ranked ones that pass it.
 We then augment each scenario with
-conversation context such as speaker roles, setting, relationship, and communicative purpose, drawn
+scenario context such as speaker roles, setting, relationship, and communicative purpose, drawn
 from up to 15 preceding segments (Appendix~\ref{sec:appendix-difficulty-scoring}).
 
 \subsection{Communicative-Goal Checklists}
@@ -22,7 +22,7 @@ from up to 15 preceding segments (Appendix~\ref{sec:appendix-difficulty-scoring}
 At the core of the evaluation, we generate checklists as a proxy for communicative success.
 A checklist generator first analyzes the setting, speech act, speaker relationship, register, and
 pair-specific cultural context, then writes scenario-specific criteria with access to the source text,
-conversational context, and reference translation if available. Each
+scenario context, and reference translation if available. Each
 scenario has binary criteria at three scored layers. \textbf{L1 semantic} checks propositions,
 entities, quantities, and grammatical distinctions when they alter source meaning.
 \textbf{L2 pragmatic} checks whether the intended speech act, tone, and interactional purpose are
@@ -44,7 +44,7 @@ The framework involves three actors. \textbf{Two users} each produce an utteranc
 and only observe translated messages from the other, and both can be actual humans or simulated by an
 LLM. An \textbf{InterpreterAgent} bridges them by translating and relaying messages according to a
 configurable translation brief (the interpreter's system prompt). A \textbf{Judge} observes the interaction and evaluates both
-each turn's translation and the conversation overall, using the conversation context, original
+each turn's translation and the conversation overall, using the scenario context, original
 message, and recipient response against the checklists.
 
 \label{sec:method-multiturn}

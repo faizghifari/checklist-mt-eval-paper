@@ -42,7 +42,7 @@ With about 6,000 scenarios per setup, the 95\% CIs of the within-setup correlati
     \midrule
     \multicolumn{5}{@{}l}{\emph{CometKiwi}} \\
     No context           & 0.278 & 0.340 & 0.277 & 0.224 \\
-    Description          & 0.249 & 0.213 & 0.250 & 0.200 \\
+    Scenario context     & 0.249 & 0.213 & 0.250 & 0.200 \\
     2 prev.\ both sides  & 0.233 & 0.180 & 0.233 & 0.205 \\
     2 prev.\ source      & 0.228 & 0.228 & 0.235 & 0.187 \\
     4 prev.\ source      & 0.185 & 0.178 & 0.186 & 0.159 \\
@@ -57,7 +57,7 @@ With about 6,000 scenarios per setup, the 95\% CIs of the within-setup correlati
 \end{table}
 
 % [old 2026-12-22b] The context is the real preceding subtitle lines of each scenario's segment. The COMET variants run the released checkpoints (unbabel-comet 2.2.7) with the context joined by \texttt{</s>}, following Doc-COMET \citep{vernikos-etal-2022-embarrassingly}. CometKiwi receives the 2 or 4 previous source lines, the 2 previous lines on both sides, or the scenario description, and XCOMET-XL \citep{guerreiro-etal-2024-xcomet} receives the 2 previous source lines, with and without the reference. ContextMQM adds the 8 previous bilingual lines and an instruction to annotate only the current segment to the GEMBA-MQM prompt \citep{agrawal-etal-2024-assessing}, with the same judge and settings.
-We test whether context closes the gap by giving existing metrics the real preceding subtitle lines (Table~\ref{tab:context-variants}). CometKiwi receives the 2 or 4 previous source lines, the 2 previous lines on both sides, or the scenario description, and XCOMET-XL \citep{guerreiro-etal-2024-xcomet} receives the 2 previous lines, with and without the reference. Both use the released checkpoints with the context joined by \texttt{</s>}, following Doc-COMET \citep{vernikos-etal-2022-embarrassingly}. ContextMQM \citep{agrawal-etal-2024-assessing} adds the 8 previous bilingual lines to the GEMBA-MQM prompt and annotates only the current segment, with the same judge and settings.
+We test whether context closes the gap by giving existing metrics the real preceding subtitle lines (Table~\ref{tab:context-variants}). CometKiwi receives the 2 or 4 previous source lines, the 2 previous lines on both sides, or the scenario context, and XCOMET-XL \citep{guerreiro-etal-2024-xcomet} receives the 2 previous lines, with and without the reference. Both use the released checkpoints with the context joined by \texttt{</s>}, following Doc-COMET \citep{vernikos-etal-2022-embarrassingly}. ContextMQM \citep{agrawal-etal-2024-assessing} adds the 8 previous bilingual lines to the GEMBA-MQM prompt and annotates only the current segment, with the same judge and settings.
 
 % [old 2026-12-22b] Every drop from adding context to a COMET variant (Table~\ref{tab:context-variants}) excludes zero under a paired bootstrap ($-0.036$ to $-0.134$). This matches the loss that \citet{hu-etal-2023-exploring} report for COMET without context training and the missing gain for reference-based COMET in chat \citep{agrawal-etal-2024-assessing}. The gain of ContextMQM over GEMBA-MQM ($+0.046$ [0.040, 0.052]) holds in all 12 directions.
 % numbers: interpreter-agent-eval/outputs/paper_improvements/context_metrics/strict_deltas.json (same score as Table 15)
