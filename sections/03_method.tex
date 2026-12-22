@@ -13,7 +13,7 @@ coverage yield segments that are cleaner, lower-risk, aligned, and challenging e
 literal fidelity from communicative success. Weighting language-specific and language-agnostic features (e.g., script, length, pronoun asymmetries) by hand, we select the top 500 aligned segments per unordered pair. Bidirectional
 augmentation yields 6,000 scenarios. Segments removed by the post-hoc safety filter (Appendix~\ref{sec:appendix-content-filter}) are replaced by the next-ranked ones that pass it.
 We then augment each scenario with
-scenario context such as speaker roles, setting, relationship, and communicative purpose, drawn
+context such as speaker roles, setting, relationship, and communicative purpose, drawn
 from up to 15 preceding segments (Appendix~\ref{sec:appendix-difficulty-scoring}).
 
 \subsection{Communicative-Goal Checklists}
@@ -100,7 +100,7 @@ EXAONE 3.5 7.8B Instruct \citep{research-2024-exaone35} for Korean, Command R7B 
 The judge is Clef 27B \citep{clef-2026}, a decision model that returns a probability for each yes/no criterion. 
 It runs zero-shot in 4-bit precision on local GPUs, with one call per scenario covering the whole checklist.
 Gemini 3.1 Pro, GPT-5.4, and DeepSeek V4 Pro serve as comparison judges (\S\ref{sec:judge-validation}).
-Confidence intervals use 10,000 paired bootstrap resamples of scenarios, stratified by direction (Appendix~\ref{sec:appendix-model-roster}).
+Confidence intervals use 10,000 paired bootstrap resamples of scenarios, stratified by direction.
 
 \textbf{Data.} The single-turn study uses 6,000 directed scenarios, with checklists averaging 16.1 criteria per scenario (range 7--34). Scripted multi-turn uses 600 real six-turn OpenSubtitles dialogues, 100 per pair (Appendix~\ref{sec:appendix-multiturn-pilot}).
 % [cut 2026-12-18, details in 4.2 and App G] \textbf{Data.} The single-turn study uses 6,000 directed scenarios, with checklists averaging 16.1 criteria per scenario (range 7--34) on all 10 setups. Scripted multi-turn uses 600 real six-turn OpenSubtitles dialogues, 100 per pair, with speaker turns aligned across the subtitles of the two languages (Appendix~\ref{sec:appendix-multiturn-pilot}). It covers 5 interpreter setups (Gemini 3.1 Flash Lite with and without history, Qwen3.5 Flash, NLLB-200, Tiny Aya) over 3,000 setup-conversations. Dynamic mode covers 2 interpreters (Gemini 3.1 Flash Lite and Qwen3.5 Flash), guided and free, over 1,000 conversations. Turn-level checklists average 8.5 L1--L3 criteria per scripted turn (range 5--17) and 10.4 per dynamic turn (range 6--22), and conversation-level checklists 9.2 (range 6--18).
