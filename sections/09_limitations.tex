@@ -11,7 +11,7 @@
 \textbf{Data contamination.} OpenSubtitles is a common component of LLM pretraining corpora, and we cannot rule out that every model, including the judge, saw this exact corpus during pretraining. A model that memorized subtitle translation patterns could therefore score well without reasoning about pragmatics or culture. Since our approach does not
 rely on a single reference translation and decomposes the evaluation into criteria, we expect a limited contamination effect. 
 
-\textbf{Scripted OpenSubtitles dialogue.} Scripted OpenSubtitles dialogue is another limitation. Despite our alignment checks and filtering
+\textbf{Scripted OpenSubtitles dialogue.} Our data comes from film and television subtitles. Despite our alignment checks and filtering
 heuristics, some segments remain imperfectly aligned, and since most films originate outside these
 4 languages, many subtitles are themselves third-language translations, making dialogue less
 natural than spontaneous speech. We take this as the best available data for this work, but do not
