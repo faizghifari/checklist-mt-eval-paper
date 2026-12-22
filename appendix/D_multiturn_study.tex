@@ -2,7 +2,7 @@
 \label{sec:appendix-multiturn-pilot}
 
 \subsection{Real Dialogue Construction}
-Each conversation is a window of 13 subtitle lines from the segment pool of \S\ref{sec:data-construction}. Consecutive lines of one speaker are merged into one turn, since strict alternation occurs in only about 1\% of windows, and the first six turns are kept. Gemini 3.1 Flash Lite keeps windows with two speakers and aligned turns, Gemini 3.8 Flash labels the speakers, and we keep 100 conversations per pair. Each conversation gets only a neutral context line (``A conversation between two people, from a film'').
+Each conversation is a window of 13 subtitle lines from the segment pool of \S\ref{sec:data-construction}. Consecutive lines of one speaker are merged into one turn, since strict alternation occurs in only about 1\% of windows, and the first six turns are kept. Flash Lite keeps windows with two speakers and aligned turns, Gemini 3.8 Flash labels the speakers, and we keep 100 conversations per pair. Each conversation gets only a neutral context line (``A conversation between two people, from a film'').
 
 Turn-level checklists use the single-turn template, with the 15 preceding subtitle lines as context and the other language's line as reference. GPT-5.4 wrote the 25 checklists that Gemini 3.1 Pro failed to produce. For ten Qwen3.5 Flash judgments that exceeded the judge's GPU memory, we cut returned reasoning to 300 characters and earlier turns to 600 (1,000 at conversation level).
 

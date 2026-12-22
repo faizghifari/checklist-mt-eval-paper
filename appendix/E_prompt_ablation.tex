@@ -14,7 +14,7 @@ On the brief-ablation subset, every setup scores within 0.6 points of its mean o
 \subsection{LLM Post-Editing}
 \label{sec:appendix-post-editing}
 
-Gemini 3.1 Flash Lite post-edits the translations of six setups on the brief-ablation subset, with minimal thinking at temperature 0. 
+Flash Lite post-edits the translations of six setups on the brief-ablation subset, with minimal thinking at temperature 0. 
 GPT-5.4 Mini uses its literal translation without context, and the other setups use their translations from the main results. The post-editor is given the source and the translation without the checklist or the reference, and may edit only register, politeness, speech-act force, tone, and cultural fit (Appendix~\ref{sec:appendix-prompts}). It receives no further input, the scenario context, or the scenario context with the cultural context that also grounds the checklist generator. Each output gets a new reply from the simulated user and is judged by Clef (Table~\ref{tab:post-editing}).
 
 \begin{table}[t]
@@ -26,11 +26,11 @@ GPT-5.4 Mini uses its literal translation without context, and the other setups 
     \toprule
     \textbf{Setup} & \textbf{Median ratio} & \textbf{Bracketed} \\
     \midrule
-    Gemini 3.1 Flash Lite & 2.57 & 98\% \\
+    Flash Lite            & 2.57 & 98\% \\
     Gemini 3.1 Pro        & 1.32 & 20\% \\
     Qwen3.5 Flash         & 1.30 & 27\% \\
     Tiny Aya              & 1.21 & 29\% \\
-    GPT-5.4 mini          & 1.14 & 3.5\% \\
+    GPT-5.4 Mini          & 1.14 & 3.5\% \\
     DeepSeek V4 Pro       & 1.11 & 8\% \\
     DeepSeek V4 Flash     & 1.11 & 5\% \\
     Google Translate      & 1.04 & 1\% \\

@@ -16,7 +16,7 @@
     DeepSeek V4 Pro & +3.0 & +2.6 & $-$0.4 [$-$1.4, +0.5] \\
     GPT-5.4 Mini & +0.9 & +0.7 & $-$0.2 [$-$1.0, +0.7] \\
     DeepSeek V4 Flash & +2.3 & +2.0 & $-$0.3 [$-$1.2, +0.6] \\
-    Gemini 3.1 Flash Lite & +0.6 & $-$0.7 & $-$1.2 [$-$2.3, $-$0.2] \\
+    Flash Lite & +0.6 & $-$0.7 & $-$1.2 [$-$2.3, $-$0.2] \\
     Qwen3.5 Flash & +2.1 & +2.0 & $-$0.1 [$-$1.1, +0.8] \\
     Tiny Aya & $-$4.8 & $-$4.7 & +0.0 [$-$1.1, +1.1] \\
     \midrule
@@ -73,7 +73,7 @@ The cultural-adaptation brief gives every interpreter the same context, and Gemi
 
 To check whether our findings depend on Gemini 3.1 Pro as the generator, we asked GPT-5.4 to write the checklists of the difficult scenarios with the same prompt and cultural context, in one run (Table~\ref{tab:generator-layers}). The main conclusion still holds, with L1 having the highest pass rate for all 10 setups, and the setup pass rates correlate strongly between the two generators (Pearson $r=0.96$ under both judges). The difference is in the higher layers, where GPT-5.4 writes easier criteria. It phrases 80\% of its L3 criteria as something to avoid, against 53\% for Gemini 3.1 Pro, and L3 is then about as easy as L2. How hard L3 looks therefore depends on how strictly the generator writes it.
 
-For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural context with the independent generator. Under Clef, it still leads the four other LLMs (without Tiny Aya) by 8.2 points [6.2, 10.2] on the criteria closest to the context and by 4.8 points [3.5, 6.2] on the rest. With its own checklists, which are harder for every setup, these leads are 17.0 and 12.1 points. Gemini 3.1 Flash Lite falls from 0.8 to 10.0 points below the same LLMs, but its result is less conclusive because the difficult scenarios were selected from its lowest pass rates.
+For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural context with the independent generator. Under Clef, it still leads the four other LLMs (without Tiny Aya) by 8.2 points [6.2, 10.2] on the criteria closest to the context and by 4.8 points [3.5, 6.2] on the rest. With its own checklists, which are harder for every setup, these leads are 17.0 and 12.1 points. Flash Lite falls from 0.8 to 10.0 points below the same LLMs, but its result is less conclusive because the difficult scenarios were selected from its lowest pass rates.
 
 \subsection{Runs and Criteria per Scenario}
 \label{sec:appendix-draws}
