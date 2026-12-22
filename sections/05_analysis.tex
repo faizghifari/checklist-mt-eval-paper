@@ -4,7 +4,7 @@
 \begin{figure}[t]
   \centering 
   \includegraphics[width=\columnwidth]{figures/fig-mt-metric-orthogonality.pdf}% [rev 2026-12-01] was 0.6\linewidth
-  \caption{Within-setup correlation between existing MT metrics and our checklist pass rate.}
+  \caption{Within-interpreter correlation between existing MT metrics and our checklist pass rate.}
   \label{fig:mt-metric-orthogonality}
 \end{figure}
 
@@ -12,13 +12,13 @@
 \label{sec:analysis-mtmetrics}
 
 We calculate the correlation between our checklist pass rate and existing MT metrics on the same translations, to see whether these metrics measure the same aspects.
-Figure~\ref{fig:mt-metric-orthogonality} shows that within individual setups, the correlation
+Figure~\ref{fig:mt-metric-orthogonality} shows that within individual interpreters, the correlation
 between our pass rate and existing MT metrics collapses
 as interpreter capability rises (all LLM-based metrics run on Gemini 3.1 Pro; context-aware metrics and statistical power in Appendices~\ref{sec:appendix-context-metrics} and~\ref{sec:appendix-stats-power}).
 This is because bad translations are easy to detect (high correlation), but fluent translations are 
 harder to evaluate and existing metrics often miss fine-grained failures or rate a perfect translation poorly because of cultural-social adjustments (low correlation).
 
-We investigate this disagreement further on the strongest setup, Gemini 3.1 Pro (Figure~\ref{fig:disagreement}, examples in Appendix~\ref{sec:appendix-qualitative-examples}).
+We investigate this disagreement further on the strongest interpreter, Gemini 3.1 Pro (Figure~\ref{fig:disagreement}, examples in Appendix~\ref{sec:appendix-qualitative-examples}).
 Given translation subset with each highest metric score, 16.2--17.5\% of the translations fail our checklist, and 79--83\% of the others pass, when theoretically if a metric is good then the fail rate of its top-rated translations should be lower than the fail rate of overall translations (17.5\%). Therefore, these metrics fail to completely identify which translations fail in the conversation.
 
 \begin{figure}[t]
@@ -38,8 +38,8 @@ There is a possibility that the gap to existing MT metrics comes from the provid
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/fig-weights.pdf}
-  \caption{Pass rates of the 10 setups under each weighting of the criteria (before LaBSE deduplication).}
+  \caption{Pass rates of the 10 interpreters under each weighting of the criteria (before LaBSE deduplication).}
   \label{fig:weights}
 \end{figure}
 
-We experiment weighting the criteria by their importance for the conversation before LaBSE deduplication. Weighting by the human-rated Meaningfulness of each function, or keeping only functions rated 4 or higher, changes the pass rates by at most 1.9 points, since annotators rate most functions as meaningful (\S\ref{sec:judge-validation-human}). For a weight per criterion, we asked Clef how important each criterion is for the translation to make the conversation succeed. It rates L1 criteria above L2 and L3 (0.81 against 0.68 and 0.66) but only raises all pass rates by 2.0--2.7 points. Averaging over functions or weighting the three layers equally raises them by up to 4.0 and 10.6 points. However, none of these weightings change the overall conclusion and the setup ranking (Kendall $\tau=1.00$; Figure~\ref{fig:weights}).
+We experiment weighting the criteria by their importance for the conversation before LaBSE deduplication. Weighting by the human-rated Meaningfulness of each function, or keeping only functions rated 4 or higher, changes the pass rates by at most 1.9 points, since annotators rate most functions as meaningful (\S\ref{sec:judge-validation-human}). For a weight per criterion, we asked Clef how important each criterion is for the translation to make the conversation succeed. It rates L1 criteria above L2 and L3 (0.81 against 0.68 and 0.66) but only raises all pass rates by 2.0--2.7 points. Averaging over functions or weighting the three layers equally raises them by up to 4.0 and 10.6 points. However, none of these weightings change the overall conclusion and the ranking (Kendall $\tau=1.00$; Figure~\ref{fig:weights}).

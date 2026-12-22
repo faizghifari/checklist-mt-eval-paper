@@ -12,7 +12,7 @@ We validate the checklist and the judge with native speakers of the four target 
 
 Annotators then gave 3,477 labels on 2,089 criteria in real translations. They agree with each other on 72.5\% of the shared criteria (pairwise Cohen's $\kappa=0.21$, Krippendorff's $\alpha=0.25$). We count a judge as reliable when it agrees with the annotators at least as well as they agree with each other. All four candidate judges, Clef 27B, Gemini 3.1 Pro, GPT-5.4 \citep{gpt54-systemcard}, and DeepSeek V4 Pro \citep{deepseekv4-2026}, meet this bar (Table~\ref{tab:judge-reliability}).
 Each reaches $\kappa$ of 0.33 to 0.40 against the annotators and raises $\alpha$ when added as one more rater.
-Calibrating Clef to these labels over all 6,000 scenarios raises its pass rate by 13.9 to 24.7 points per language, toward the annotators, and leaves the setup ranking unchanged (Appendix~\ref{sec:appendix-cascade}).
+Calibrating Clef to these labels over all 6,000 scenarios raises its pass rate by 13.9 to 24.7 points per language, toward the annotators, and leaves the ranking unchanged (Appendix~\ref{sec:appendix-cascade}).
 % We expect the moderate agreement and the stricter judge, because the annotators see only the target text \rv{(see Limitations)}, while 18--43\% of the functions need the source to be checked (Appendix~\ref{sec:appendix-checklist-meaningfulness}).
 
 \subsection{Adversarial Judge Tests}
@@ -33,11 +33,11 @@ The LLM judges still pass most criteria without the translation, while Clef's ve
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.9\columnwidth]{figures/fig-selfpref-main.pdf}
-  \caption{Self-preference validation, one point per interpreter setup (pass rates in points).}
+  \caption{Self-preference validation, one point per interpreter (pass rates in points).}
   \label{fig:selfpref-main}
 \end{figure}
 
 We investigate for any possibility of self-preference in the evaluation process, since Clef is post-trained from Qwen3.8-27B \citep{qwen3.8-2026} and Gemini 3.1 Pro is the checklist generator, while there are Qwen and Gemini models tested as interpreters.
 On identical translations, Clef's gap to the three LLM judges differs by only 0.7 points (95\% CI $[-0.5, +1.9]$) between Qwen3.5 Flash and Flash Lite, and neither Clef nor Gemini 3.1 Pro as judge favors its own family off the shared trend (Figure~\ref{fig:selfpref-main}a).
 % [old 2026-12-22] For the checklist generator, we had GPT-5.4 rewrite the checklists of 463 difficult scenarios with the same prompt. These checklists raise every setup by 18 to 28 points and keep most of the setup ranking intact (Kendall $\tau$ of 0.867 and 0.911 with Clef and Gemini 3.1 Pro as judge). Gemini 3.1 Pro also closes more of its remaining headroom than the other setups (Figure~\ref{fig:selfpref-main}b), which shows that Gemini-written checklists do not favor Gemini translations (Appendix~\ref{sec:appendix-selfpref}).
-For the checklist generator, we had GPT-5.4 rewrite the checklists of 462 difficult scenarios with the same prompt. These checklists raise every setup by 18 to 28 points and keep most of the setup ranking intact (Kendall $\tau$ of 0.867 and 0.911 with Clef and Gemini 3.1 Pro as judge). Gemini 3.1 Pro also closes more headroom than the average setup (Figure~\ref{fig:selfpref-main}b), which shows that Gemini-written checklists do not favor Gemini 3.1 Pro's own translations (Appendix~\ref{sec:appendix-selfpref}).
+For the checklist generator, we had GPT-5.4 rewrite the checklists of 462 difficult scenarios with the same prompt. These checklists raise every interpreter by 18 to 28 points and keep most of the ranking intact (Kendall $\tau$ of 0.867 and 0.911 with Clef and Gemini 3.1 Pro as judge). Gemini 3.1 Pro also closes more headroom than the average interpreter (Figure~\ref{fig:selfpref-main}b), which shows that Gemini-written checklists do not favor Gemini 3.1 Pro's own translations (Appendix~\ref{sec:appendix-selfpref}).
