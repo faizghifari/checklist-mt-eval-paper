@@ -191,15 +191,15 @@ Each target language has its own locally served simulated-user model (Table~\ref
 \subsection{User Simulation Validation}
 \label{sec:appendix-simuser-validation}
 
-We check the 60,000 single-turn simulated-user replies of the 10 setups. The refusal scan uses the final dataset, and the language and context checks use the replies from before the safety filter and the Bengali repair (Appendix~\ref{sec:appendix-bengali-repair}).
+We check the 60,000 single-turn simulated-user replies of the 10 interpreters. The refusal scan uses the final dataset, and the language and context checks use the replies from before the safety filter and the Bengali repair (Appendix~\ref{sec:appendix-bengali-repair}).
 
 \textbf{Model choice.} Each simulated-user model is a monolingual or regional specialist, with limited cross-lingual capabilities especially in the source language. This is to prevent or limit confounding effect in case of an incomplete translation that still carries aspects from the source language.
 
-\textbf{Language fidelity.} GlotLID \citep{glotlid-2023}, with the same accepted dialect codes as \S\ref{sec:method-judge}, flags at most 3.7\% of Arabic, Bengali, and Korean replies in every setup. It flags 7.6--12.9\% of Indonesian replies because casual register falls just under the 0.9 confidence cutoff, although GlotLID still labels them Indonesian.
+\textbf{Language fidelity.} GlotLID \citep{glotlid-2023}, with the same accepted dialect codes as \S\ref{sec:method-judge}, flags at most 3.7\% of Arabic, Bengali, and Korean replies in every interpreter. It flags 7.6--12.9\% of Indonesian replies because casual register falls just under the 0.9 confidence cutoff, although GlotLID still labels them Indonesian.
 
-\textbf{Safety refusals.} A multilingual keyword scan finds replies that break character with a safety refusal (``my programming forbids...''), from 1.1--2.6\% of Indonesian turns to 6.1--11.9\% of Bengali turns across setups. Excluding these turns raises each setup's pass rate by 0.15 to 0.27 points and Bengali's by 0.95 points, which is too small for the refusals to bias the pass rates.
+\textbf{Safety refusals.} A multilingual keyword scan finds replies that break character with a safety refusal (``my programming forbids...''), from 1.1--2.6\% of Indonesian turns to 6.1--11.9\% of Bengali turns across interpreters. Excluding these turns raises each interpreter's pass rate by 0.15 to 0.27 points and Bengali's by 0.95 points, which is too small for the refusals to bias the pass rates.
 
-\textbf{Context adherence.} The LaBSE similarity between each reply and its own scenario context exceeds a shuffled-context baseline in all 40 setup--language groups, by 0.14 to 0.21. Few replies are generic (0.5--8\%), and only SeamlessM4T v2 produces near-duplicate replies (1--1.5\%), which follow from its weaker translations.
+\textbf{Context adherence.} The LaBSE similarity between each reply and its own scenario context exceeds a shuffled-context baseline in all 40 interpreter--language groups, by 0.14 to 0.21. Few replies are generic (0.5--8\%), and only SeamlessM4T v2 produces near-duplicate replies (1--1.5\%), which follow from its weaker translations.
 % [old 2026-12-18] The simulated users therefore respond to their own context.
 
 % [old 2026-12-02 C.4]
@@ -253,7 +253,7 @@ We check the 60,000 single-turn simulated-user replies of the 10 setups. The ref
 \label{sec:appendix-scoring-details}
 
 \paragraph{Failure handling.}
-All setups keep the same 6,000-scenario denominator. Five requests returned no usable translation (3 empty NLLB-200 outputs, and one Gemini 3.1 Pro and one SeamlessM4T v2 translation request that returned nothing) and fail every criterion with a pass rate of 0. No scenario is dropped.
+All interpreters keep the same 6,000-scenario denominator. Five requests returned no usable translation (3 empty NLLB-200 outputs, and one Gemini 3.1 Pro and one SeamlessM4T v2 translation request that returned nothing) and fail every criterion with a pass rate of 0. No scenario is dropped.
 
 % [moved 2026-12-18] criteria weighting now in \S5.3 (Layers), with numbers
 % \paragraph{Criteria-weighting sensitivity.}

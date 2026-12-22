@@ -18,12 +18,12 @@ On the 2,175 translations that all three LLM judges scored, Clef agrees with eac
 
 \subsection{Clef and Gemini 3.1 Pro on Single-Turn}
 \label{sec:appendix-clef-grid}
-Over all 1.43 million judged criteria, the two judges agree on 82.2\% ($\kappa=0.62$), and Clef passes fewer criteria (60.9\% against 67.1\%). The two judges rank the 10 setups in the same order except for places 3--5 (Spearman $\rho=0.964$). Clef is stricter on the LLM interpreters than on dedicated MT models, and it is more lenient only on SeamlessM4T v2 (Table~\ref{tab:clef-vs-gemini}).
+Over all 1.43 million judged criteria, the two judges agree on 82.2\% ($\kappa=0.62$), and Clef passes fewer criteria (60.9\% against 67.1\%). The two judges rank the 10 interpreters in the same order except for places 3--5 (Spearman $\rho=0.964$). Clef is stricter on the LLM interpreters than on dedicated MT models, and it is more lenient only on SeamlessM4T v2 (Table~\ref{tab:clef-vs-gemini}).
 \input{tables/clef_vs_gemini}
 
 \subsection{\rv{Clef and Gemini 3.1 Pro on Multi-Turn}}
 \label{sec:appendix-clef-multiturn}
-Under Gemini 3.1 Pro as judge, the setups keep the same order as under Clef. Against Gemini 3.1 Pro's own single-turn pass rates, turn-level pass rates change by $-1.9$ to $+3.2$ points for the LLM setups and rise by 6.7 and 6.6 points for NLLB-200 and Tiny Aya, as under Clef. Agreement with Clef and the history and conversation-level effects are in Table~\ref{tab:clef-vs-llm}.
+Under Gemini 3.1 Pro as judge, the interpreters keep the same order as under Clef. Against Gemini 3.1 Pro's own single-turn pass rates, turn-level pass rates change by $-1.9$ to $+3.2$ points for the LLM interpreters and rise by 6.7 and 6.6 points for NLLB-200 and Tiny Aya, as under Clef. Agreement with Clef and the history and conversation-level effects are in Table~\ref{tab:clef-vs-llm}.
 
 \subsection{\rv{Planted Violations by Layer}}
 % [old 2026-12-18] \subsection{Adversarial Judge Tests by Layer}

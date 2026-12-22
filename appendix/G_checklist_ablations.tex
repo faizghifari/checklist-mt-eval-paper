@@ -10,7 +10,7 @@
   \resizebox{\columnwidth}{!}{%
   \begin{tabular}{@{}lccc@{}}
     \toprule
-    \textbf{Setup} & \textbf{With context} & \textbf{Without} & \textbf{Without $-$ with} \\
+    \textbf{Interpreter} & \textbf{With context} & \textbf{Without} & \textbf{Without $-$ with} \\
     \midrule
     Gemini 3.1 Pro & +4.3 & +2.9 & $-$1.4 [$-$2.4, $-$0.5] \\
     DeepSeek V4 Pro & +3.0 & +2.6 & $-$0.4 [$-$1.4, +0.5] \\
@@ -26,7 +26,7 @@
   }
 \end{table}
 
-We ablate the generator prompt rules, the cultural context, the generator model, and the number of runs. Each ablation keeps the stored translations of the 10 setups and changes only the checklists.
+We ablate the generator prompt rules, the cultural context, the generator model, and the number of runs. Each ablation keeps the stored translations and changes only the checklists.
 
 \subsection{Generator Prompt Rules}
 \label{sec:appendix-layer-ablation}
@@ -40,7 +40,7 @@ Under every prompt, main conclusion of L1 > L2 > L3 holds with L1 still much hig
 \label{sec:appendix-ctx-ablation}
 
 
-The checklist generator receives the same cultural context as the cultural-adaptation brief, which could favor that brief. We regenerated the checklists of 1,062 brief-ablation scenarios with and without the context and judged the six briefs of the seven LLMs against both (Table~\ref{tab:ablation-context}). Without the context, the six briefs keep their order, and the other differences between briefs do not change significantly. The lead of the cultural-adaptation brief shrinks significantly only for Gemini 3.1 Pro (Holm-adjusted $p=0.02$ over the seven setups).
+The checklist generator receives the same cultural context as the cultural-adaptation brief, which could favor that brief. We regenerated the checklists of 1,062 brief-ablation scenarios with and without the context and judged the six briefs of the seven LLMs against both (Table~\ref{tab:ablation-context}). Without the context, the six briefs keep their order, and the other differences between briefs do not change significantly. The lead of the cultural-adaptation brief shrinks significantly only for Gemini 3.1 Pro (Holm-adjusted $p=0.02$ over the seven LLMs).
 
 The cultural-adaptation brief gives every interpreter the same context, and Gemini 3.1 Pro benefits the most from it. The brief raises the criteria closest to the context (top quarter by LaBSE similarity) by 7.8 points for Gemini 3.1 Pro, against 2.3 to 4.4 points for the other LLMs except Tiny Aya. However, since Gemini 3.1 Pro also wrote these checklists, there is a possibility this benefit is due to self-preference bias, which we check with an independent generator (Appendix~\ref{sec:appendix-selfpref}).
 
@@ -71,16 +71,16 @@ The cultural-adaptation brief gives every interpreter the same context, and Gemi
   }
 \end{table}
 
-To check whether our findings depend on Gemini 3.1 Pro as the generator, we asked GPT-5.4 to write the checklists of the difficult scenarios with the same prompt and cultural context, in one run (Table~\ref{tab:generator-layers}). The main conclusion still holds, with L1 having the highest pass rate for all 10 setups, and the setup pass rates correlate strongly between the two generators (Pearson $r=0.96$ under both judges). The difference is in the higher layers, where GPT-5.4 writes easier criteria. It phrases 80\% of its L3 criteria as something to avoid, against 53\% for Gemini 3.1 Pro, and L3 is then about as easy as L2. How hard L3 looks therefore depends on how strictly the generator writes it.
+To check whether our findings depend on Gemini 3.1 Pro as the generator, we asked GPT-5.4 to write the checklists of the difficult scenarios with the same prompt and cultural context, in one run (Table~\ref{tab:generator-layers}). The main conclusion still holds, with L1 having the highest pass rate for all 10 interpreters, and the pass rates correlate strongly between the two generators (Pearson $r=0.96$ under both judges). The difference is in the higher layers, where GPT-5.4 writes easier criteria. It phrases 80\% of its L3 criteria as something to avoid, against 53\% for Gemini 3.1 Pro, and L3 is then about as easy as L2. How hard L3 looks therefore depends on how strictly the generator writes it.
 
-For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural context with the independent generator. Under Clef, it still leads the four other LLMs (without Tiny Aya) by 8.2 points [6.2, 10.2] on the criteria closest to the context and by 4.8 points [3.5, 6.2] on the rest. With its own checklists, which are harder for every setup, these leads are 17.0 and 12.1 points. Flash Lite falls from 0.8 to 10.0 points below the same LLMs, but its result is less conclusive because the difficult scenarios were selected from its lowest pass rates.
+For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural context with the independent generator. Under Clef, it still leads the four other LLMs (without Tiny Aya) by 8.2 points [6.2, 10.2] on the criteria closest to the context and by 4.8 points [3.5, 6.2] on the rest. With its own checklists, which are harder for every interpreter, these leads are 17.0 and 12.1 points. Flash Lite falls from 0.8 to 10.0 points below the same LLMs, but its result is less conclusive because the difficult scenarios were selected from its lowest pass rates.
 
 \subsection{Runs and Criteria per Scenario}
 \label{sec:appendix-draws}
 
 \begin{table}[t]
   \centering
-  \caption{Pass rates (\%) by layer, averaged over the 10 setups, with one run or with a random subset of the criteria (mean over 20 seeds).}
+  \caption{Pass rates (\%) by layer, averaged over the 10 interpreters, with one run or with a random subset of the criteria (mean over 20 seeds).}
   \label{tab:ablation-draws}
   \small
   \setlength{\tabcolsep}{4pt}
@@ -101,6 +101,6 @@ For the Gemini models, Gemini 3.1 Pro keeps its benefit from the cultural contex
   \end{tabular*}
 \end{table}
 
-The main-results checklists consolidate three runs of the generator, which gives 16.1 criteria per scenario against 9.0 for a single run. We check whether the findings depend on this larger checklist (Table~\ref{tab:ablation-draws}). With one fresh run, L1 > L2 > L3 holds for all 10 setups and the setup ranking stays identical. On 817 scenarios where we can trace each criterion to its run, keeping only the first run changes each layer's pass rate by at most 1.1 points.
+The main-results checklists consolidate three runs of the generator, which gives 16.1 criteria per scenario against 9.0 for a single run. We check whether the findings depend on this larger checklist (Table~\ref{tab:ablation-draws}). With one fresh run, L1 > L2 > L3 holds for all 10 interpreters and the ranking stays identical. On 817 scenarios where we can trace each criterion to its run, keeping only the first run changes each layer's pass rate by at most 1.1 points.
 
-The number of criteria does not drive the findings either. We randomly keep at most three, two, or one criteria per layer, the same ones for every setup. Even with a single criterion per layer, L1 > L2 > L3 holds for all 10 setups on every one of the 20 seeds. The additional runs and criteria therefore make each checklist cover more details, while the conclusions stay the same.
+The number of criteria does not drive the findings either. We randomly keep at most three, two, or one criteria per layer, the same ones for every interpreter. Even with a single criterion per layer, L1 > L2 > L3 holds for all 10 interpreters on every one of the 20 seeds. The additional runs and criteria therefore make each checklist cover more details, while the conclusions stay the same.

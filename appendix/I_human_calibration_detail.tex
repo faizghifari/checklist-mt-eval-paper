@@ -15,7 +15,7 @@ Functions are the only unit that recurs across scenarios. A function covers a me
 \subsection{Annotation Protocol}
 \label{sec:appendix-annotation-protocol}
 
-For each function, we sample translations the judge marked as met and as not met, spread evenly over source directions and the 10 interpreter setups, with extra samples for loosely cohesive functions (Appendix~\ref{sec:appendix-function-construction}).
+For each function, we sample translations the judge marked as met and as not met, spread evenly over source directions and the 10 interpreters, with extra samples for loosely cohesive functions (Appendix~\ref{sec:appendix-function-construction}).
 % [old 2026-12-02]
 % For each \texttt{(function, Judge verdict)} cell (met/not-met scored separately), we sample $K$
 % exemplars round-robin across source direction and all 10 interpreter setups, with adaptive extra
@@ -147,7 +147,7 @@ instance of that function dataset-wide, including scenarios no annotator ever re
 $\hat p_{\text{true met}} = a(f,\text{met})$ if the judge said met, else $1-a(f,\neg\text{met})$,
 with an empirical-Bayes Beta-Binomial fit shrinking small-$n$ functions toward their layer mean.
 
-Calibration changes the layer profile without changing the ranking (\rv{Table~\ref{tab:cascade-shift} and} Figure~\ref{fig:cascade-layer-shift}). After calibration L1 and L2 are level, L3 stays the lowest layer for 9 of the 10 setups (SeamlessM4T v2 is the exception), and the ranking of the 10 setups is unchanged (Kendall $\tau=1$).
+Calibration changes the layer profile without changing the ranking (\rv{Table~\ref{tab:cascade-shift} and} Figure~\ref{fig:cascade-layer-shift}). After calibration L1 and L2 are level, L3 stays the lowest layer for 9 of the 10 interpreters (SeamlessM4T v2 is the exception), and the ranking of the 10 interpreters is unchanged (Kendall $\tau=1$).
 % [old 2026-12-02]
 % Layer~1 shifts slightly downward in every language ($-3.9$ to $-8.1$ points), where Clef credits more than the annotators do, and Layers~2/3 carry the larger upward shifts ($+10.2$ to $+29.3$ points; Figure~\ref{fig:cascade-layer-shift}).
 % \rv{After calibration the pooled L1/L2/L3 pass rates are 82.2/83.4/75.1\% (Clef 88.0/65.4/53.8\% before calibration, on the function instances the calibration uses), so L1 and L2 become level, and L3 stays the lowest layer for 9 of the 10 setups. SeamlessM4T v2 is the exception, with calibrated L1 below L3. The 10-setup ranking is unchanged after calibration (Kendall $\tau=1$).}
