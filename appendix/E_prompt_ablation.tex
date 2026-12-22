@@ -15,7 +15,7 @@ On the brief-ablation subset, every setup scores within 0.6 points of its mean o
 \label{sec:appendix-post-editing}
 
 Flash Lite post-edits the translations of six setups on the brief-ablation subset, with minimal thinking at temperature 0. 
-GPT-5.4 Mini uses its literal translation without context, and the other setups use their translations from the main results. The post-editor is given the source and the translation without the checklist or the reference, and may edit only register, politeness, speech-act force, tone, and cultural fit (Appendix~\ref{sec:appendix-prompts}). It receives no further input, the scenario context, or the scenario context with the cultural context that also grounds the checklist generator. Each output gets a new reply from the simulated user and is judged by Clef (Table~\ref{tab:post-editing}).
+GPT-5.4 Mini uses its literal translation without context, and the other setups use their main-results translations. The post-editor is given the source and the translation without the checklist or the reference, and may edit only register, politeness, speech-act force, tone, and cultural fit (Appendix~\ref{sec:appendix-prompts}). It receives no further input, the scenario context, or both the scenario and the cultural context. Each output gets a new simulated-user reply and is judged by Clef (Table~\ref{tab:post-editing}).
 
 \begin{table}[t]
   \centering

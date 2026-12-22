@@ -31,8 +31,8 @@ management, relational stance, and other context-dependent expectations.
 
 Criteria across all three layers are concrete yes/no claims, with yes consistently denoting that
 the requirement is met. 
-The generator writes the criteria of each single-turn scenario in three runs, merged with LaBSE
-\citep{feng-etal-2022-language} at cosine similarity 0.72 and deduplicated again at 0.80 before scoring, and in one run per turn and conversation in multi-turn data.
+The generator writes each single-turn checklist in three runs, merged with LaBSE
+\citep{feng-etal-2022-language} at cosine similarity 0.72 and deduplicated again at 0.80 before scoring, and each multi-turn checklist in one run.
 Across the 6,000 scenarios, L1, L2, and L3 make up 18.1\%, 37.8\%, and 44.0\% of all criteria (Table~\ref{tab:layer-criteria-distribution}).
 Criteria testing the same recurring evaluation question (e.g.\ ``uses polite Korean speech level'') are pooled across scenarios into a \emph{function}, the unit used later for function-level analysis and human calibration (Appendix~\ref{sec:appendix-function-construction}).
 The generator is Gemini 3.1 Pro \citep{gemini31-modelcard} with high thinking effort, grounded in a pair-specific cultural context that a locally run LLM agent (Qwen3.6-27B \citep{qwen3.6-27b}) drafted from published literature and one native speaker per language reviewed (Appendices~\ref{sec:appendix-annotation-protocol} and~\ref{sec:appendix-prompts}).
