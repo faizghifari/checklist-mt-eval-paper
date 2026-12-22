@@ -128,7 +128,7 @@ The threshold is $\tau=0.5$,
 with no tuning on our data.
 % [rev 2026-10-16 v3] old: 61 records have no Clef judgment (58 without a translation, 3 without criteria) and keep their zero-scored placeholders.
 % \rv{27 records have no usable translation (23 Google Translate outputs for Bengali$\to$Arabic, 3 empty NLLB-200 outputs, and one Gemini 3.1 Pro translation request that returned nothing) and fail every criterion. An output filter for mojibake had set aside 34 SeamlessM4T v2 and Tiny Aya outputs written in English or in the source language, and we score them as translations, so the language check fails them.} 
-For 26 records whose inputs exceeded the judge's GPU memory, we cut the simulated user's response to its first 2,000 characters, and the translation is kept in full. 
+For 26 translations whose inputs exceeded the judge's GPU memory, we cut the simulated user's response to its first 2,000 characters, and the translation is kept in full. 
 % Three Qwen3.5 Flash outputs that returned their reasoning in place of a translation are cut to their first 300 characters.
 
 \subsection{Simulated Users}
@@ -253,7 +253,7 @@ We check the 60,000 single-turn simulated-user replies of the 10 setups. The ref
 \label{sec:appendix-scoring-details}
 
 \paragraph{Failure handling.}
-All setups keep the same 6,000-scenario denominator. 5 records have no usable translation (3 empty NLLB-200 outputs, and one Gemini 3.1 Pro and one SeamlessM4T v2 translation request that returned nothing) and fail every criterion with a pass rate of 0. No record is dropped.
+All setups keep the same 6,000-scenario denominator. Five requests returned no usable translation (3 empty NLLB-200 outputs, and one Gemini 3.1 Pro and one SeamlessM4T v2 translation request that returned nothing) and fail every criterion with a pass rate of 0. No scenario is dropped.
 
 % [moved 2026-12-18] criteria weighting now in \S5.3 (Layers), with numbers
 % \paragraph{Criteria-weighting sensitivity.}
