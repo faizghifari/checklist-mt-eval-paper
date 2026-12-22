@@ -1,24 +1,16 @@
 \begin{table}[t]
   \centering
-  \caption{\rv{Calibration of Clef to the target-only annotators, with function--verdict cells} with at least two annotations, Clef pass rate, and calibrated pass rate.}
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{@{}lccc@{}}
-    \toprule
-    \textbf{Lang.} & \textbf{Cells (n$\geq$2)} & \textbf{Clef} & \textbf{Calib.\ ($\Delta$)} \\
-    \midrule
-    Indonesian & 99/106 (93\%) & 0.658 & 0.813 (+0.155) \\
-    Korean     & 97/106 (92\%)   & 0.561 & 0.809 (+0.247) \\
-    Bengali    & 90/106 (85\%)   & 0.640 & 0.779 (+0.139) \\
-    Arabic     & 86/106 (81\%)   & 0.581 & 0.722 (+0.141) \\
-    \bottomrule
-  \end{tabular}}
-
-  % : fraction of the 106
-  % function$\times$verdict cells with $\geq$2 real annotations, mean judge pass rate, and mean
-  % cascaded (human-calibrated) pass rate across all scenario$\times$model instances for that
-  % language. The judge under-scores relative to human calibration in Indonesian, Korean, and
-  % Bengali; Arabic's shift is an order of magnitude smaller, consistent with its much higher raw
-  % human--judge agreement (Table~\ref{tab:human-calibration}). See
-  % Figure~\ref{fig:cascade-layer-shift} for the by-layer breakdown.}
+  \caption{Clef's pass rate (\%) before and after calibration to the annotators. Cells are function--verdict pairs with at least two labels, out of 106.}
   \label{tab:cascade-shift}
+  \small
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+    \toprule
+    \textbf{Target} & \textbf{Cells} & \textbf{Clef} & \textbf{Calibrated} \\
+    \midrule
+    Arabic     & 86 & 58.1 & 72.2 (+14.1) \\
+    Bengali    & 90 & 64.0 & 77.9 (+13.9) \\
+    Indonesian & 99 & 65.8 & 81.3 (+15.5) \\
+    Korean     & 97 & 56.1 & 80.9 (+24.7) \\
+    \bottomrule
+  \end{tabular*}
 \end{table}
