@@ -4,23 +4,7 @@
 \subsection{Power of the MT-Metric Correlations}
 \label{sec:appendix-stats-power}
 
-% [old 2026-12-22b] Mixing all 10 setups' outputs together ($n\approx60{,}000$) gives Spearman $\rho$ of 0.28 for CometKiwi, 0.36 for GEMBA-MQM, 0.29 for MQM-APE, and 0.44 for RATE (95\% CI within $\pm0.01$). Each of these exceeds every within-setup value \rv{for the two strongest interpreters. The pooled correlation comes almost entirely from} metrics ranking weak MT baselines below strong LLM interpreters.
 With about 6,000 scenarios per setup, the 95\% CIs of the within-setup correlations are at most $\pm0.03$, so the low values for the strongest setups are precise. Pooling all 10 setups gives higher Spearman $\rho$ (0.28 for CometKiwi, 0.36 for GEMBA-MQM, 0.29 for MQM-APE, and 0.44 for RATE), almost entirely because the metrics rank the dedicated MT models below the strong LLMs.
-% [old 2026-12-02]
-% Table~\ref{tab:mt-metric-blindspots} reports the checklist failures among top-rated translations behind
-% \S\ref{sec:analysis-mtmetrics}, whose Spearman correlations each carry a bootstrap 95\%
-% CI no wider than $\pm0.01$ at the pooled level and $\pm0.02$--$0.03$ per setup over the 10 setups of the MT-metric comparison. The near-zero within-setup correlations for the two
-% strongest interpreters are therefore precise estimates of a near-null relationship, since about 6,000 paired scenario pass rates per setup are enough
-% to rule out a moderate correlation.
-% 
-% % Table moved to the main text (Section 5.1) for the camera-ready.
-% 
-% \textbf{Pooled correlation.} Mixing all 10 setups' outputs together ($n\approx60{,}000$) gives a
-% higher, but misleading, read of CometKiwi $\rho=$0.278 [0.270, 0.285], GEMBA-MQM $\rho=$0.356 [0.348, 0.363], MQM-APE $\rho=$0.289 [0.281, 0.297], RATE $\rho=$0.437 [0.430, 0.444]. Every one of these
-% pooled values exceeds every within-setup value for the two strongest interpreters
-% (\S\ref{sec:analysis-mtmetrics}), so the pooled correlation is driven almost entirely by
-% between-setup variation (a metric correctly ranking a weak MT baseline below a strong LLM
-% interpreter).
 
 \subsection{Context-Aware Metrics}
 \label{sec:appendix-context-metrics}
@@ -56,136 +40,13 @@ With about 6,000 scenarios per setup, the 95\% CIs of the within-setup correlati
   \end{tabular*}
 \end{table}
 
-% [old 2026-12-22b] The context is the real preceding subtitle lines of each scenario's segment. The COMET variants run the released checkpoints (unbabel-comet 2.2.7) with the context joined by \texttt{</s>}, following Doc-COMET \citep{vernikos-etal-2022-embarrassingly}. CometKiwi receives the 2 or 4 previous source lines, the 2 previous lines on both sides, or the scenario description, and XCOMET-XL \citep{guerreiro-etal-2024-xcomet} receives the 2 previous source lines, with and without the reference. ContextMQM adds the 8 previous bilingual lines and an instruction to annotate only the current segment to the GEMBA-MQM prompt \citep{agrawal-etal-2024-assessing}, with the same judge and settings.
 We test whether context closes the gap by giving existing metrics the real preceding subtitle lines (Table~\ref{tab:context-variants}). CometKiwi receives the 2 or 4 previous source lines, the 2 previous lines on both sides, or the scenario context, and XCOMET-XL \citep{guerreiro-etal-2024-xcomet} receives the 2 previous lines, with and without the reference. Both use the released checkpoints with the context joined by \texttt{</s>}, following Doc-COMET \citep{vernikos-etal-2022-embarrassingly}. ContextMQM \citep{agrawal-etal-2024-assessing} adds the 8 previous bilingual lines to the GEMBA-MQM prompt and annotates only the current segment, with the same judge and settings.
 
-% [old 2026-12-22b] Every drop from adding context to a COMET variant (Table~\ref{tab:context-variants}) excludes zero under a paired bootstrap ($-0.036$ to $-0.134$). This matches the loss that \citet{hu-etal-2023-exploring} report for COMET without context training and the missing gain for reference-based COMET in chat \citep{agrawal-etal-2024-assessing}. The gain of ContextMQM over GEMBA-MQM ($+0.046$ [0.040, 0.052]) holds in all 12 directions.
-% numbers: interpreter-agent-eval/outputs/paper_improvements/context_metrics/strict_deltas.json (same score as Table 15)
 Context lowers the correlation of every COMET variant, by 0.029 to 0.130 (all significant under a paired bootstrap), as \citet{hu-etal-2023-exploring} report for COMET without context training. The largest drop is for XCOMET-XL without the reference. ContextMQM gains 0.046 [0.040, 0.052] over GEMBA-MQM, in all 12 directions, and still reaches only $\rho=0.40$.
 
 \subsection{Direct Judging Without a Checklist}
 \label{sec:appendix-holistic}
 
-% [old 2026-12-22b] \textbf{Yes/no questions.} Clef judged every translation with the main-grid input and a direct question in place of the checklist. H1 is ``The translation lets the recipient understand what the speaker meant, with the same intent and tone, in a way that is natural and socially appropriate for this conversation'', and H2 is ``This is a good translation of the source message for this conversation''. Seven Gemini 3.1 Pro translations exceed the judge's input length, which leaves 5,992. H1 correlates with CometKiwi at Spearman $\rho=0.34$, against 0.11 for the checklist. Over all 10 setups (59,935 translations), H1 ranks the setups at Kendall $\tau=0.78$ against the checklist ranking (H2 0.73), and fails only 19.0\% of the 4,705 translations that CometKiwi places in its top quarter and the checklist fails.
 The full questions behind \S\ref{sec:analysis-holistic} are H1, ``The translation lets the recipient understand what the speaker meant, with the same intent and tone, in a way that is natural and socially appropriate for this conversation'', and H2, ``This is a good translation of the source message for this conversation''. On the 0--10 scale, 0 means the translation fails to convey what the speaker meant and 10 means it fully satisfies H1. Gemini 3.1 Pro returns the number, and Clef's score is the sum of its probabilities for ``This translation deserves a score of at least $k$'' ($k=1,\dots,10$).
 
-% [old 2026-12-22b] \textbf{Direct 0--10 scores.} The scale is anchored at both ends: 0 means the translation fails to convey what the speaker meant, and 10 means it conveys it with the same intent and tone, naturally and appropriately for this conversation. Gemini 3.1 Pro returns a number (low thinking, temperature 0). Clef returns probabilities, so its score is the sum of its probabilities for the ten statements ``This translation deserves a score of at least $k$'' ($k=1,\dots,10$). Both judges score the 5,992 Gemini 3.1 Pro translations and 600 sampled scenarios for all 10 setups. Gemini gives exactly 10 to 82.7\% of the translations, while Clef's probability falls only from 0.82 at $k=1$ to 0.58 at $k=9$, which keeps its scores in the middle of the scale.
 Direct judgments rank the 10 setups close to the checklist, but they miss most failures within a strong setup. Among the Gemini 3.1 Pro translations in CometKiwi's top quarter, our checklist fails 243 and passes 1,255. When each direct judgment flags its 243 lowest translations of this group, it catches only 27--42\% of the failed ones (16\% by chance). The 0--10 scores leave little room to separate translations. Gemini 3.1 Pro gives exactly 10 to 82.7\% of them, and Clef's probability falls only from 0.82 at $k=1$ to 0.58 at $k=9$.
-
-% [old 2026-12-22b] Among Gemini 3.1 Pro's translations in CometKiwi's top quarter, our checklist fails 243 and passes 1,255. Clef's score separates the two groups with an AUC of 0.72, and Gemini's with 0.57. When each direct judgment flags its 243 lowest translations of this top quarter, it catches 27--42\% of the failed ones (16\% by chance), so every direct judgment misses most of them even without a fixed threshold. On the 600 scenarios, both judges rank the 10 setups close to the checklist ranking (Kendall $\tau=0.78$ for Clef and 0.73 for Gemini 3.1 Pro).
-
-% ===== [old 2026-12-21b] previous version of this appendix, kept for recovery =====
-% % [rev 2026-12-04] new appendix: context-aware metrics (sources: outputs/paper_improvements/context_metrics/report.md,
-% % context_mqm/report_full.md)
-% \section{\rv{MT Metrics and Direct Judging}}
-% \label{sec:appendix-mt-metrics}
-%
-% \subsection{Power of the MT-Metric Correlations}
-% \label{sec:appendix-stats-power}
-%
-% Mixing all 10 setups' outputs together ($n\approx60{,}000$) gives Spearman $\rho$ of 0.28 for CometKiwi, 0.36 for GEMBA-MQM, 0.29 for MQM-APE, and 0.44 for RATE (95\% CI within $\pm0.01$). Each of these exceeds every within-setup value \rv{for the two strongest interpreters. The pooled correlation comes almost entirely from} metrics ranking weak MT baselines below strong LLM interpreters.
-% % [old 2026-12-02]
-% % Table~\ref{tab:mt-metric-blindspots} reports the checklist failures among top-rated translations behind
-% % \S\ref{sec:analysis-mtmetrics}, whose Spearman correlations each carry a bootstrap 95\%
-% % CI no wider than $\pm0.01$ at the pooled level and $\pm0.02$--$0.03$ per setup over the 10 setups of the MT-metric comparison. The near-zero within-setup correlations for the two
-% % strongest interpreters are therefore precise estimates of a near-null relationship, since about 6,000 paired scenario pass rates per setup are enough
-% % to rule out a moderate correlation.
-% % 
-% % % Table moved to the main text (Section 5.1) for the camera-ready.
-% % 
-% % \textbf{Pooled correlation.} Mixing all 10 setups' outputs together ($n\approx60{,}000$) gives a
-% % higher, but misleading, read of CometKiwi $\rho=$0.278 [0.270, 0.285], GEMBA-MQM $\rho=$0.356 [0.348, 0.363], MQM-APE $\rho=$0.289 [0.281, 0.297], RATE $\rho=$0.437 [0.430, 0.444]. Every one of these
-% % pooled values exceeds every within-setup value for the two strongest interpreters
-% % (\S\ref{sec:analysis-mtmetrics}), so the pooled correlation is driven almost entirely by
-% % between-setup variation (a metric correctly ranking a weak MT baseline below a strong LLM
-% % interpreter).
-%
-% \subsection{\rv{Context-Aware Metrics}}
-% \label{sec:appendix-context-metrics}
-%
-% \begin{rvblock}
-% \paragraph{Setup.}
-% \label{sec:appendix-context-setup}
-% \rv{Context is the real preceding subtitle lines of each scenario's segment in OpenSubtitles. We score 59,995 translations from the 10 setups, of which 59,955 are shared with every metric of \S\ref{sec:analysis-mtmetrics} (Figure~\ref{fig:mt-metric-orthogonality}).}
-% % [old 2026-12-18] Context is the real preceding subtitle lines of each scenario's anchor segment, recovered from the extracted OpenSubtitles files. All 6,000 anchors were validated against these files. We score 59,995 translations from the 10 setups, and the rows shared with the metric comparison of \S\ref{sec:analysis-mtmetrics} (59,964, or 59,955 for ContextMQM after nine unparseable responses) give the numbers in the main text. The no-context CometKiwi scores reproduce the stored paper scores (mean absolute difference $3\times10^{-7}$).
-%
-%
-% \textbf{COMET variants.} We run the released checkpoints (unbabel-comet 2.2.7) with plain \texttt{</s>} concatenation of the context and pool the whole sequence. \rv{This follows Doc-COMET \citep{vernikos-etal-2022-embarrassingly}.}
-% % [old 2026-12-18] Cont-COMET instead retrains COMET on document context \citep{hu-etal-2023-exploring}, and Doc-COMET builds on the same concatenation idea \citep{vernikos-etal-2022-embarrassingly}.
-%  CometKiwi variants prepend the 2 or 4 previous source lines (src2, src4), the 2 previous lines on both the source and translation side (across2), or the LLM-written scenario description (desc). XCOMET-XL \citep{guerreiro-etal-2024-xcomet} runs with 2 previous source lines without a reference (QE) and in Doc-COMET style with the reference (ref).
-% % [old 2026-12-18]  The XCOMET-XL encoder runs in fp16, and its scores correlate with fp32 scores on CPU at $r\geq0.9996$. Cont-COMET could not be run, because its repository returns a 404 error and no checkpoint was released.
-%
-%
-% \textbf{ContextMQM.} Following \citet{agrawal-etal-2024-assessing}, we extend the GEMBA-MQM prompt of the main comparison with the 8 previous bilingual lines and an instruction to annotate only the current segment. The judge, system prompt, and thinking level (low) are those of the stored GEMBA-MQM run (Gemini 3.1 Pro, batch API).
-% \end{rvblock}
-%
-% \begin{table}[t]
-%   \centering
-%   \caption{\rv{Spearman $\rho$ between each metric and the checklist pass rate on the same 59,955 rows, pooled, with its correlation with each layer's pass rate. $\tau$ is Kendall's $\tau$ between the metric's and the checklist's ranking of the 10 setups.}}
-%   \label{tab:context-variants}
-%   \small
-%   \setlength{\tabcolsep}{4pt}
-%   \begin{tabular}{@{}lccccc@{}}
-%     \toprule
-%     \textbf{Metric} & $\rho$ & L1 & L2 & L3 & $\tau$ \\
-%     \midrule
-%     \multicolumn{6}{@{}l}{\emph{LLM judge (Gemini 3.1 Pro)}} \\
-%     GEMBA-MQM            & 0.356 & 0.444 & 0.350 & 0.303 & 0.378 \\
-%     ContextMQM           & \textbf{0.402} & 0.450 & 0.389 & 0.354 & \textbf{0.644} \\
-%     \midrule
-%     \multicolumn{6}{@{}l}{\emph{CometKiwi}} \\
-%     No context           & 0.278 & 0.340 & 0.277 & 0.224 & 0.200 \\
-%     Description          & 0.249 & 0.213 & 0.250 & 0.200 & 0.600 \\
-%     2 prev.\ both sides  & 0.233 & 0.180 & 0.233 & 0.205 & 0.156 \\
-%     2 prev.\ source      & 0.228 & 0.228 & 0.235 & 0.187 & 0.244 \\
-%     4 prev.\ source      & 0.185 & 0.178 & 0.186 & 0.159 & 0.333 \\
-%     \midrule
-%     \multicolumn{6}{@{}l}{\emph{XCOMET-XL}} \\
-%     QE, no context       & 0.221 & 0.285 & 0.218 & 0.181 & 0.200 \\
-%     QE, 2 prev.\ source  & 0.091 & 0.133 & 0.099 & 0.058 & 0.067 \\
-%     Ref, no context      & 0.336 & 0.344 & 0.334 & 0.300 & 0.333 \\
-%     Ref, 2 prev.\ lines  & 0.250 & 0.234 & 0.252 & 0.230 & 0.333 \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
-%
-% \begin{rvblock}
-% \paragraph{Results.}
-% Table~\ref{tab:context-variants} lists every variant, and Figure~\ref{fig:mt-metric-orthogonality} shows two of them within each setup. On the 59,995 translations scored by every variant, each COMET variant with context correlates less with the checklist than the same metric without context, and the paired bootstrap intervals of these drops ($-0.036$ to $-0.134$) all exclude zero. The order stays the same without Arabic--Bengali and without the rows whose Bengali context was stripped. Context lowers the CometKiwi correlation with L1 the most (0.340 to 0.178--0.228) and does not raise it on L3 (0.224 to 0.159--0.205). This matches the loss that \citet{hu-etal-2023-exploring} report for COMET without context training and the missing gain for reference-based COMET in chat \citep{agrawal-etal-2024-assessing}. At system level, the scenario description raises CometKiwi's ranking agreement with the checklist ($\tau$ from 0.200 to 0.600), even though its per-translation correlation falls.
-%
-% ContextMQM raises $\rho$ over GEMBA-MQM by $+0.046$ [0.040, 0.052] ($n=59{,}955$), and by $+0.048$ without Arabic--Bengali. The gain is $+0.006$ [0.002, 0.011] on L1, $+0.039$ [0.033, 0.045] on L2, and $+0.051$ [0.045, 0.057] on L3. ContextMQM is higher in all 12 directions and for 8 of 10 setups, and lower for Tiny Aya and SeamlessM4T v2. On a 500-row sample, scoring again without context gives $\rho=0.392$ against the stored 0.376, and 0.460 with context. Run-to-run noise ($+0.017$ [$-0.013$, $0.046$]) is far below the gain from context. Context leaves the judge's severity unchanged, with a mean normalized score of 0.832 without context and 0.844 with it. Within each of the six larger LLM setups, ContextMQM stays at or below $\rho=0.20$ and CometKiwi with context at or below 0.24.
-% % [old 2026-12-10] removed closer: Neither comes close to what the checklist measures for strong interpreters.
-% \end{rvblock}
-%
-% \subsection{\texorpdfstring{\rv{Direct Judging Without a Checklist}}{Direct Judging Without a Checklist}}
-% \label{sec:appendix-holistic}
-%
-% \begin{rvblock}
-% \textbf{Yes/no questions.} \rv{Clef judged}
-% % [old 2026-12-18] \textbf{Yes/no questions.} \rv{We ask whether the scenario context alone explains the gap between our checklist and the MT metrics, and Clef therefore judged}
-% every translation with the same input as the main grid (scenario context, source, translation, recipient reply, and
-% language checks) and two direct yes/no questions in place of the checklist. H1 is ``The translation lets the recipient
-% understand what the speaker meant, with the same intent and tone, in a way that is natural and socially appropriate
-% for this conversation'', and H2 is ``This is a good translation of the source message for this conversation''.
-% Seven of Gemini 3.1 Pro's translations exceed the judge's input length, which leaves 5,992.
-%
-% \rv{H1} correlates with CometKiwi at Spearman $\rho=0.34$, against 0.11 for our
-% checklist pass rate, and with GEMBA-MQM, MQM-APE, and RATE at 0.14--0.19, against 0.00--0.05. CometKiwi places 243 translations in its top quarter that our checklist fails (pass rate at most 0.6). H1 fails 10.7\% of them (H2 10.3\%), and 1.7\%
-% of the top-quarter translations that pass the checklist (H2 1.9\%). Across all 10 setups (59,935 translations), H1 ranks the setups with Kendall
-% $\tau=0.78$ against the checklist ranking (H2 0.73), and it fails 19.0\% of the 4,705 translations that CometKiwi
-% places in its top quarter and the checklist fails.
-%
-% \textbf{Direct 0--10 scores.} We also ask for a score from 0 to 10 with the same input and no checklist. The scale is anchored at both ends. A score of 0 means the translation fails to convey what the speaker meant, and 10 means it conveys what the speaker meant with the same intent and tone, naturally and appropriately for this conversation. Gemini 3.1 Pro returns the score as a number, with decimals allowed, through the batch API with low thinking effort and temperature 0. Clef returns a probability for a yes/no statement. We therefore give it ten statements of the form ``This translation deserves a score of at least $k$'' for $k=1,\dots,10$, and its score is the sum of the ten probabilities. We compare both with the checklist pass rate multiplied by 10. Both judges score all of Gemini 3.1 Pro's translations (5,992) and a sample of 50 scenarios per direction for all 10 setups (600 scenarios).
-% % [old 2026-12-18] (600 scenarios, seed 20261126), which gives \rv{the ranking of the 10 setups}. / On these, H1 passes 94.4\% and H2 93.5\%. H1 correlates
-%
-%
-% The two judges fail in different ways. Gemini 3.1 Pro gives 99.0\% of the translations a score of 8 or more (mean 9.83) and gives exactly 10 to 82.7\%, 9.5 to 9.0\%, and 9 to 6.1\%. Clef gives only 1.1\% a score of 8 or more (mean 6.58), and half of its scores lie between 6.1 and 7.2. Its probability for ``at least $k$'' falls only from 0.82 at $k=1$ to 0.58 at $k=9$, which keeps the sum in the middle of the scale. The checklist gives 61.6\% a score of 8 or more (mean 7.96).
-%
-% We compare the 243 top-quarter translations that our checklist fails with the other 1,255. Clef scores the failed ones 0.71 points lower and separates the two groups with an AUC of 0.72. Gemini 3.1 Pro scores them 0.15 points lower, with an AUC of 0.57. We also let each judgment flag its 243 lowest top-quarter translations, with ties split in proportion. Chance would catch 16\% of the failed translations, \rv{against 41\% for Clef's score, 27\% for Gemini's, 42\% for H1, and 39\% for H2, and every direct judgment therefore misses most of them even without a fixed threshold.}
-%
-% \rv{Both judges rank the 10 setups close to the checklist ranking on the 600 scenarios (Kendall $\tau=0.78$ for Clef and 0.73 for Gemini 3.1 Pro), and Gemini's pattern matches known issues with direct LLM scores, which cluster on a few values \citep{liu-2023-geval} and skew high in low-resource and non-Latin-script languages \citep{hada-etal-2024-large}.}
-% % [old 2026-12-10] removed closers: "With the same context and no checklist, the judge behaves like a lenient fidelity judge." and "A direct score separates strong setups from weak ones and misses most of the failures inside a strong setup's translations."; opener was "To test whether the scenario context alone explains ..., Clef judged"
-% % [old 2026-12-04, direct scoring]
-% % The two judges fail in opposite directions. Gemini 3.1 Pro gives 99.0\% of the translations a score of 8 or more (mean 9.83), and Clef gives only 1.1\% a score of 8 or more (mean 6.58), while the checklist gives 61.6\% a score of 8 or more (mean 7.96). Neither direct score separates the 243 top-quarter translations that our checklist fails. Clef scores them 0.71 points lower than the other top-quarter translations, and Gemini 3.1 Pro 0.15 points lower. Both judges rank the 10 setups close to the checklist ranking (Kendall $\tau=0.78$ for Clef and 0.73 for Gemini 3.1 Pro on the 600 scenarios). Both failure patterns match known issues with direct LLM scores, which cluster on a few values \citep{liu-2023-geval} and skew high in low-resource and non-Latin-script languages \citep{hada-etal-2024-large}. A direct score separates strong setups from weak ones and misses the failures inside a strong setup's translations.
-% \end{rvblock}
-%
