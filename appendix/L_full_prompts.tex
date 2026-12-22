@@ -119,11 +119,9 @@ Output ONLY the translation in {to_language}. Any bracketed clarifications must 
 Translation:
 \end{PromptBox}
 
-\begin{rvblock}
 The post-editing experiment (Appendix~\ref{sec:appendix-post-editing}) uses the prompt below. The context line appears in the two conditions with context, and the cultural context only in the last one.
-\end{rvblock}
 
-\begin{PromptBox}{\rv{Post-Editing Prompt}}
+\begin{PromptBox}{Post-Editing Prompt}
 [System] You are a post-editor for a live interpreter service. Two people who share no language are chatting; the translation you receive was produced by a machine translation system and will be shown to the recipient as-is.
 
 [User] Conversation context: {conversation_context}
@@ -155,7 +153,6 @@ Single-turn augmentation and checklist generation are one implemented call. The 
 constructs pragmatic metadata and role-play contexts as well as the three checklist layers and the
 flattened verification prompt.
 The \texttt{\{cultural\_context\_block\}} placeholder holds the pair-specific cultural context (\S\ref{sec:method-checklists}). The six documents are released with the benchmark.
-% [old 2026-12-02, qualifications moved to App E.1] \rv{The \texttt{\{cultural\_context\_block\}} placeholder holds the pair-specific cultural context. For each language pair, a locally run LLM agent (Qwen3.6-27B) drafted it from published literature on cultural and linguistic gaps between the two languages, citing the source of each statement, and one native speaker per language reviewed it. Each reviewer grew up in the culture, lives it daily, and works fluently in English, and is one of that language's human annotators (Appendix~\ref{sec:appendix-annotation-protocol}). The six documents are released with the benchmark.}
 
 \begin{PromptBox}{Single-Turn Data Augmentation and Checklist Generation Prompt}
 You are an expert evaluation data designer for cross-cultural interpreter-mediated communication.
@@ -261,7 +258,6 @@ name 2-3 concrete ways this specific utterance could fail in translation => name
 9)  Do not include the current source turn in conversation_context => 9)  Do not include any turn of the conversation in conversation_context
 17) layer_3 must include at least one criterion grounded in the Step 1 cultural failure points (D). => 17) layer_3 must include at least one criterion grounded in the Step 1 cultural failure points (D). [new line] 18) Every checklist item must judge the translated conversation as a whole across its turns, not any single turn: consistency of register and honorifics, consistent rendering of names and terms, coherent flow and references between turns, and whether the exchange keeps its overall communicative purpose.
 \end{PromptBox}
-% [rv-removed] 
 \subsection{Judge Prompt}
 
 \begin{PromptBox}{Judge Prompt}
@@ -287,12 +283,10 @@ Evaluate each criterion carefully based on:
 [EDITORIAL -- each checklist criterion is passed with this prompt as one yes/no question, and Clef returns the probability of yes for each.]
 \end{PromptBox}
 
-\rv{The LLM judges receive this prompt with the checklist and an output format added (Appendix~\ref{sec:appendix-judge-choice}).}
-% [old 2026-12-21] Clef receives this prompt without the verification checklist block, the reasoning request, and the two output-format lines; each criterion is passed as one schema field (Appendix~\ref{sec:appendix-clef}).
+The LLM judges receive this prompt with the checklist and an output format added (Appendix~\ref{sec:appendix-judge-choice}).
 
 \subsection{Multi-Turn Judge Prompt}
-Each multi-turn turn is judged with the prompt below, which adapts the single-turn Judge Prompt to one turn of a conversation: it adds the preceding turns, the turn index and speaker, and a consistency criterion. The conversation-level judgment uses a separate prompt, given after it, that takes the whole transcript and the conversation-level checklist. \rv{As in the single-turn Judge Prompt, each checklist criterion is passed as one yes/no question.}
-% [old 2026-12-21] Clef receives both prompts without the checklist block, the reasoning request, and the output-format lines (Appendix~\ref{sec:appendix-clef}).
+Each multi-turn turn is judged with the prompt below, which adapts the single-turn Judge Prompt to one turn of a conversation: it adds the preceding turns, the turn index and speaker, and a consistency criterion. The conversation-level judgment uses a separate prompt, given after it, that takes the whole transcript and the conversation-level checklist. As in the single-turn Judge Prompt, each checklist criterion is passed as one yes/no question.
 \begin{PromptBox}{Multi-Turn Judge Prompt (Turn)}
 You are an expert linguistic and cultural evaluator, judging one turn of an ongoing interpreted two-party conversation.
 
