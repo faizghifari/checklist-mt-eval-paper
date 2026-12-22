@@ -32,12 +32,12 @@ The LLM judges still pass most criteria without the translation, while Clef's ve
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.9\columnwidth]{figures/fig-selfpref-main.pdf}
-  \caption{Self-preference validation, one point per interpreter (pass rates in points).}
+  \includegraphics[width=\columnwidth]{figures/fig-selfpref-main.pdf}
+  \caption{Self-preference validation by interpreter.}
   \label{fig:selfpref-main}
 \end{figure}
 
-We investigate for any possibility of self-preference in the evaluation process, since Clef is post-trained from Qwen3.8-27B \citep{qwen3.8-2026} and Gemini 3.1 Pro is the checklist generator, while there are Qwen and Gemini models tested as interpreters.
-On identical translations, Clef's gap to the three LLM judges differs by only 0.7 points (95\% CI $[-0.5, +1.9]$) between Qwen3.5 Flash and Flash Lite, and neither Clef nor Gemini 3.1 Pro as judge favors its own family off the shared trend (Figure~\ref{fig:selfpref-main}a).
+We check the evaluation process for self-preference, since Clef is post-trained from Qwen3.8-27B \citep{qwen3.8-2026} and Gemini 3.1 Pro is the checklist generator, while there are Qwen and Gemini models tested as interpreters.
+On identical translations, Clef's gap to the three LLM judges differs by only 0.7 points (95\% CI $[-0.5, +1.9]$) between Qwen3.5 Flash and Gemini 3.1 Flash Lite, and neither Clef nor Gemini 3.1 Pro as judge favors its own family off the shared trend (Figure~\ref{fig:selfpref-main}a).
 % [old 2026-12-22] For the checklist generator, we had GPT-5.4 rewrite the checklists of 463 difficult scenarios with the same prompt. These checklists raise every setup by 18 to 28 points and keep most of the setup ranking intact (Kendall $\tau$ of 0.867 and 0.911 with Clef and Gemini 3.1 Pro as judge). Gemini 3.1 Pro also closes more of its remaining headroom than the other setups (Figure~\ref{fig:selfpref-main}b), which shows that Gemini-written checklists do not favor Gemini translations (Appendix~\ref{sec:appendix-selfpref}).
-For the checklist generator, we had GPT-5.4 rewrite the checklists of 462 difficult scenarios with the same prompt. These checklists raise every interpreter by 18 to 28 points and keep most of the ranking intact (Kendall $\tau$ of 0.867 and 0.911 with Clef and Gemini 3.1 Pro as judge). Gemini 3.1 Pro also closes more headroom than the average interpreter (Figure~\ref{fig:selfpref-main}b), which shows that Gemini-written checklists do not favor Gemini 3.1 Pro's own translations (Appendix~\ref{sec:appendix-selfpref}).
+For the checklist generator, we had GPT-5.4 rewrite the checklists of 462 difficult scenarios with the same prompt. This raises every interpreter by 18 to 28 points and keeps most of the ranking intact (Figure~\ref{fig:selfpref-main}b, Kendall $\tau$ of 0.867). Gemini 3.1 Pro recovers half of its failures, more than the average interpreter (42\%), which gives no sign that Gemini-written checklists favor its translations (Appendix~\ref{sec:appendix-selfpref}). Gemini 3.1 Flash Lite gains the least among the LLMs, partly due to the brackets it adds to 98\% of its translations (Table~\ref{tab:length-by-setup}).
