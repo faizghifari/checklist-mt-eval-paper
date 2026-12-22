@@ -20,7 +20,7 @@ In conversation, translation accuracy and communicative success are related but 
 
 This paper studies MT models in that interpreter role and builds an evaluation framework around the resulting gap.
 We call any system in this role an \emph{interpreter agent}, whether it is an LLM or a dedicated MT model.
-Each translated turn is evaluated against a scenario-specific 3-layer checklist covering semantic, pragmatic function, and cultural-social constraints, decomposing communicative success into small, checkable claims \citep{ribeiro-2020-checklist}.
+Each translated turn is evaluated against a scenario-specific 3-layer checklist with semantic, pragmatic, and cultural-social layers, decomposing communicative success into small, checkable claims \citep{ribeiro-2020-checklist}.
 A one-time, pair-specific cultural context of verifiable linguistic and cultural differences between the two languages grounds both the checklist generator and the generated scenario context, and a judge model then scores each criterion. The framework covers single-turn translation and multi-turn conversation.
 % [old 2026-12-10] ..., which then a judge model scores each criterion.
 We make four contributions:
