@@ -16,15 +16,15 @@ similarity, while learned quality-estimation metrics such as COMET and CometKiwi
 structures human error annotation at scale \citep{freitag-2021-mqm}, and LLM
 evaluators such as GEMBA, GEMBA-MQM, MQM-APE, and RATE extend these with generated judgments or
 rubrics \citep{kocmi-2023-gemba,kocmi-2023-gembamqm,lu-2024-mqmape,tian-2026-rate}.
-Context-aware metrics provide surrounding context for better translation evaluation. Doc-COMET adds the preceding sentences to a pretrained metric \citep{vernikos-etal-2022-embarrassingly}, and Cont-COMET retrains COMET with document context, because COMET without that training loses correlation with human judgments when context is added \citep{hu-etal-2023-exploring}. For chat translation \citep{farinha-etal-2022-findings}, Context-MQM gives an LLM judge the preceding turns of both speakers, which helps on segments that depend on earlier turns \citep{agrawal-etal-2024-assessing}.
-All of these metrics eventually still assess translation quality, and arguably cannot really tell whether the communication succeeds.
+Context-aware metrics provide surrounding context for better translation evaluation. Doc-COMET adds the preceding sentences to a pretrained metric \citep{vernikos-etal-2022-embarrassingly}, and Cont-COMET retrains COMET with document context \citep{hu-etal-2023-exploring}. For chat translation \citep{farinha-etal-2022-findings}, Context-MQM gives an LLM judge the preceding turns of both speakers, which helps on segments that depend on earlier turns \citep{agrawal-etal-2024-assessing}.
+All of these metrics still assess translation quality and cannot tell whether the communication succeeds.
 That distinction motivates extrinsic MT evaluation \citep{moghe-2023-extrinsic} and matters
 most in speech and real-time settings, where an interpreter agent has to keep a conversation moving \citep{sperber-2020-speechtranslation}. 
 The same need holds in multi-turn conversation, which LLM evaluation now studies beyond single prompts \citep{li-2026-beyondsingleturn}.
 % Speech-to-speech
 % systems such as SeamlessM4T \citep{seamlessm4t-2023} are built for that role but are still scored
 % with sentence-level metrics.
-We use a granular checklist as a proxy for communicative success in single-turn and multi-turn conversation.
+% [cut 2026-12-22, repeated in the next paragraph] We use a granular checklist as a proxy for communicative success in single-turn and multi-turn conversation.
 % [old 2026-12-10] We use a granular checklist as a proxy for communicative success, in single-turn and multi-turn conversation.
 
 % [rev 2026-12-04] separate "Context-Aware MT Evaluation" paragraph merged into MT Metrics above (user feedback).
@@ -41,7 +41,8 @@ checkable claims. That decomposition has precedents in behavioral NLP testing
 \citep{ribeiro-2020-checklist} and factuality evaluation
 \citep{min-2023-factscore,wei-2024-safe}, and was recently shown to be among the most reliable ways
 to use an LLM as a judge \citep{cho2026askdontjudgebinary}. 
-We extend these ideas to translation evaluation while extensively validating the judge and other LLM-generated components.
+In MT, LiTransProQA asks fixed questions about literary quality \citep{zhang-etal-2025-litransproqa}, AskQE generates questions from each source \citep{ki-etal-2025-askqe}, and CE-Judge generates a checklist per input \citep{mohammadkhani-beigy-2025-cejudge}.
+We extend these ideas to conversation, with per-scenario criteria on whether the message succeeds, while extensively validating the judge and other LLM-generated components.
 
 \paragraph{Low-Resource, Culturally-Grounded, and Non-Literal MT.}
 Resource inequality shapes NLP research
