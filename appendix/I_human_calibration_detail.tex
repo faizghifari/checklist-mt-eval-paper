@@ -1,59 +1,34 @@
 \section{Human Validation Details}
 \label{sec:appendix-human-annotation}
 
-% This appendix supplements \S\ref{sec:judge-validation-uncertainty} with the annotation protocol,
-% per-language/per-layer breakdown, and the bias-corrected uncertainty method. Adversarial and
-% cross-judge validation detail is in Appendix~\ref{sec:appendix-judge-validation-detail}.
-
-% [moved 2026-12-18 from Appendix D]
 \subsection{Checklist Function Construction and Coherence}
 \label{sec:appendix-function-construction}
-\rv{Labels on one scenario's checklist do not carry over to other scenarios, so we pool criteria into functions.} Following Evalet \citep{evalet-2025}, we pool every criterion the judge scored on every translation in each target language, embed them with LaBSE, and cluster them with spherical $k$-means separately per layer (10, 18, and 24 clusters for L1, L2, and L3, plus one residual cluster). An LLM labels each cluster as one yes/no question, a \emph{function}. This gives 53 clusters per target language, of which 39--41 remain active (Appendix~\ref{sec:appendix-function-results}). Mean cohesion within a function is 0.73--0.79. Human validation samples criteria by function (Appendix~\ref{sec:appendix-annotation-protocol}), with extra samples for about 14 loosely cohesive functions per language.
 
-Functions are the only unit that recurs across scenarios. A function covers a median of 461 scenarios (up to 1,257), while flat scoring and per-scenario clustering give units that each cover a single scenario. Grouping criteria into functions moves the pass rate by only 2.0 points on average from flat scoring, against 5.4 points \rv{for per-scenario clustering. Functions make calibration across scenarios possible} without changing the scores. Judge disagreement within a function comes almost entirely from loosely cohesive clusters and is close to zero once members have cosine similarity of at least 0.85.
+Every scenario has its own criteria, so labels on one scenario do not carry over to another. We therefore group criteria that ask the same question into functions, which recur across scenarios and let labels on a sample calibrate all of them. A function covers a median of 461 scenarios (up to 1,257).
+
+Following Evalet \citep{evalet-2025}, we embed the judged criteria of each target language with LaBSE and cluster them with spherical $k$-means per layer (10, 18, and 24 clusters for L1, L2, and L3, plus one residual cluster). An LLM then labels each cluster as one yes/no question, the \emph{function}. Of the 53 functions per language, 39--41 remain active (Appendix~\ref{sec:appendix-function-results}). The functions are coherent, with a mean cohesion of 0.73--0.79, and scoring by function moves the pass rate by only 2.0 points on average. Judge disagreement within a function comes almost entirely from loosely cohesive clusters, so we sample extra criteria for about 14 such functions per language.
 
 \subsection{Annotation Protocol}
 \label{sec:appendix-annotation-protocol}
 
-For each function, we sample translations the judge marked as met and as not met, spread evenly over source directions and the 10 interpreters, with extra samples for loosely cohesive functions (Appendix~\ref{sec:appendix-function-construction}).
-% [old 2026-12-02]
-% For each \texttt{(function, Judge verdict)} cell (met/not-met scored separately), we sample $K$
-% exemplars round-robin across source direction and all 10 interpreter setups, with adaptive extra
-% sampling on cohesion-flagged functions (Appendix~\ref{sec:appendix-function-construction}).
-Indonesian, Bengali, and Korean each have 3 native-speaker annotators, and Arabic has 2. Each annotator grew up in the culture of their language, uses it daily, and works fluently in English. One annotator per language also reviewed the pair-specific cultural context used by the checklist generator (\S\ref{sec:method-checklists}). Participants
-were recruited through an open call circulated primarily within academic communities. \rv{The protocol was approved by the KAIST Institutional Review Board (KAISTIRB-2026-208).}
-% [old 2026-12-18] The protocol received approval from an institutional review board, with details withheld for anonymous review.
+\textbf{Annotators.} Indonesian, Bengali, and Korean each have 3 native-speaker annotators, and Arabic has 2. Each annotator grew up in the culture of their language, uses it daily, and works fluently in English. One annotator per language also reviewed the pair-specific cultural context used by the checklist generator (\S\ref{sec:method-checklists}).
 
-Participation was voluntary, informed consent was documented through agreement and consent forms,
-participants could withdraw at any time, and each annotator received 50,000 KRW for at most
-five hours of work. The full annotation guideline is included in the supplementary material.
+\textbf{Tasks.} Every annotator first completes \textbf{Task A} (checklist quality), which rates each function's \emph{Meaningfulness} (1--5) and \emph{Answerability} (from the target text and an English gloss alone, or needing the source) with no translations shown. \textbf{Task B} (judge calibration) then rates \emph{Satisfied} (yes/no) and \emph{Confidence} on criteria of real translations, with the interpreter and the judge's verdict hidden. Annotators treat the reference as an aid and reserve \emph{Unsure} for cases that require the source.
 
-Each
-per-target pool ($\sim$540--580 rows) splits into a shared overlap subset ($\sim$35\%, rated by
-every annotator, giving Fleiss'/Cohen's $\kappa$) and a disjoint remainder split across
-annotators. Every annotator completes two sheets. \textbf{Task A} (checklist quality) rates each
-function's \emph{Meaningfulness} (1--5) and \emph{Answerability} (from target text + English gloss
-alone, or needing the source) with no translations shown.
-\textbf{Task B} (judge calibration) rates \emph{Satisfied} (yes/no) and \emph{Confidence} on
-sampled exemplars, with model identity and the judge verdict hidden until after the annotator answers. 
-% The Judge at annotation time was Gemini 3.1 Pro, so its verdicts define the sampling cells, which favors Gemini 3.1 Pro in the comparison of \S\ref{sec:judge-validation-human}.
-The instructions require Task~A before Task~B, treat the reference as an aid, and reserve \emph{Unsure} for cases requiring the source.
-% [rev 2026-11-25] user decision: keep all human labels, disclose that the sample predates the Bengali repair.
-% Counts: outputs/evalet/by_target/{arb,ben}_annotation_targets.jsonl vs outputs/bengali_fix/removed_stripped.json.
-% [removed 2026-12-02, user] Task B sample drawn before the Bengali source repair (413/545 Arabic, 444/558 Bengali exemplars from replaced segments).
+\textbf{Samples.} For each function, we sample translations that the judge marked as met and as not met, spread evenly over source directions and the 10 interpreters. Each language has about 540--580 sampled criteria. About 35\% are rated by every annotator to measure their agreement, and the rest are split across annotators.
+
+\textbf{Ethics.} Participants were recruited through an open call circulated primarily within academic communities. Participation was voluntary, informed consent was documented through agreement and consent forms, and participants could withdraw at any time. Each annotator received 50,000 KRW for at most five hours of work. The protocol was approved by the KAIST Institutional Review Board (KAISTIRB-2026-208), and the full annotation guideline is included in the supplementary material.
 
 \subsection{Checklist Meaningfulness}
 \label{sec:appendix-checklist-meaningfulness}
 
-Annotators use the 1--5 scale \rv{with different strictness, and their mean ratings differ widely} within a language (Table~\ref{tab:meaningfulness}). We therefore compare annotators with Spearman correlation, which ignores these offsets. Korean has the lowest pooled mean because one annotator rates far more strictly than any other, while its Spearman range overlaps the other languages. Korean annotators also mark the most functions as needing the source.
-
-\begin{table}[htbp]
+\begin{table}[t]
   \centering
-  \caption{Task~A ratings per target language. Mean Meaningfulness ratings are per annotator, Spearman is pairwise between annotators on the same 53 functions, and Source is the share of answerability ratings marked as needing the source.}
+  \caption{Task~A ratings per target language, with the mean Meaningfulness of each annotator, the pairwise Spearman correlation between annotators, and the share of ratings marked as needing the source.}
   \label{tab:meaningfulness}
   \small
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lccc@{}}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
     \toprule
     \textbf{Target} & \textbf{Mean rating} & \textbf{Spearman} & \textbf{Source (\%)} \\
     \midrule
@@ -62,54 +37,26 @@ Annotators use the 1--5 scale \rv{with different strictness, and their mean rati
     Indonesian & 3.26, 3.79, 4.89 & 0.34--0.48 & 22.8 \\
     Korean & 3.68, 3.23, 2.40 & 0.25--0.45 & 42.8 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular*}
 \end{table}
-% [old 2026-12-02]
-% Per-annotator mean Meaningfulness is Arabic 3.91/3.91 (2 annotators), Bengali 4.77/3.51/4.53, Indonesian
-% 3.26/3.79/4.89, and Korean 3.68/3.23/2.40. Pairwise Spearman correlation between annotators on the
-% same 53 functions is Arabic 0.22, Bengali 0.36--0.57, Indonesian 0.34--0.48, and Korean 0.25--0.45.
-% Annotators marked 17.9\% (Arabic), 21.4\% (Bengali), 22.8\% (Indonesian), and 42.8\% (Korean) of their Task~A
-% answerability ratings as needing the source.
-% 
-% We report Spearman because annotators use the 1--5 scale at different average severity, which lowers Pearson
-% correlation without reflecting disagreement on which functions matter (e.g.\ Bengali's userA--userB pair at
-% Pearson $0.01$ and Spearman $0.37$). The same severity effect explains Korean's lowest pooled mean (3.1): its
-% third annotator is the most severe rater of any language (mean 2.40, against 3.68 and 3.23 for the other two),
-% while its Spearman range overlaps the other languages.
+
+Annotators of the same language tend to rank the functions in a similar order, but they use the 1--5 scale with different strictness (Table~\ref{tab:meaningfulness}). We therefore compare them with Spearman correlation, which ignores these offsets. The low Korean mean comes mostly from one strict annotator.
 
 \subsection{Human--Judge Agreement by Language and Layer}
 \label{sec:appendix-human-calibration-detail}
 
-Clef's agreement with the annotators falls from L1 to L3 in every language (Table~\ref{tab:human-calibration}). GPT-5.4 and DeepSeek V4 Pro judged 3,364 and 3,033 of the 3,477 labels. On the 800 criteria labeled by two or three annotators, each judge agrees with the annotators within 0.4 points of its agreement on all labels.
-
 \input{tables/human_calibration}
-% [old 2026-12-02]
-% Table~\ref{tab:human-calibration} breaks \S\ref{sec:judge-validation-human}'s pooled Clef and Gemini agreement figures down by target language and layer (the 3,477 of 3,485 valid Task~B verdicts that map to a judged criterion, 11 annotators).
-% In Table~\ref{tab:judge-reliability}, agreement and $\kappa$ use the 3,477 verdicts that map to a judged criterion (3,364 for GPT-5.4 and 3,033 for DeepSeek V4 Pro), and Krippendorff's $\alpha$ uses the 800 items labeled by two or three annotators, on which the annotators alone reach $\alpha=0.25$ and 72.5\% pairwise agreement. On these 800 items the judges agree with the annotators at nearly the same rates as on all verdicts (Clef 72.3\%, Gemini 3.1 Pro 75.4\%, GPT-5.4 68.9\%, DeepSeek V4 Pro 77.1\%).
-% GPT-5.4 agrees with the annotators less often than Gemini 3.1 Pro in every language on the 3,364 labels it judged (Arabic 74.7\%, Bengali 67.0\%, Indonesian 65.6\%, Korean 71.8\%).
 
-\textbf{Human--human agreement.} In the three languages with three annotators, annotators agree with each other on 68.6--77.2\% of the shared criteria, close to their agreement with the judges. Their $\kappa$ is much lower (Fleiss' $\kappa$ 0.09--0.28) because about 80\% of the labels \rv{are yes, and two annotators already agree} about two thirds of the time by chance.
-% [old 2026-12-02]
-% \textbf{Human--human agreement.} On the shared overlap subset (Appendix~\ref{sec:appendix-annotation-protocol}),
-% raw pairwise human--human agreement is 68--77\% (Indonesian 70.0\%, Bengali 68.6\%, Korean
-% 77.2\%, mean over all annotator pairs), comparable to the human--judge figures above. Fleiss'
-% $\kappa$ is much lower (Indonesian 0.093, Bengali 0.125, Korean 0.280), because with 79--80\% of Task~B
-% items receiving a ``Satisfied: yes'' verdict from most annotators, chance agreement itself is
-% already high ($p_e\approx0.67$--$0.68$), so $\kappa$ is deflated even though raw agreement is
-% reasonable.
-
-\textbf{Why agreement is not higher.} Labels that annotators mark as Unsure agree less with Clef in Bengali, Indonesian, and Korean (Table~\ref{tab:sure-unsure}), which fits annotators who cannot check the translation against the source. Arabic is the exception, where Unsure labels agree slightly more. Functions that annotators rate as needing the source in Task~A also agree less in Indonesian and Korean, but not in Bengali and Arabic.
-
-\begin{table}[htbp]
+\begin{table}[t]
   \centering
   \caption{Agreement (\%) with the annotators by their stated confidence. Unsure is the share of labels marked Unsure.}
   \label{tab:sure-unsure}
   \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lccccc@{}}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
     \toprule
     & & \multicolumn{2}{c}{\textbf{Clef}} & \multicolumn{2}{c}{\textbf{Gemini 3.1 Pro}} \\
-    \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+    \cmidrule(lr){3-4}\cmidrule(l){5-6}
     \textbf{Target} & \textbf{Unsure} & \textbf{Sure} & \textbf{Unsure} & \textbf{Sure} & \textbf{Unsure} \\
     \midrule
     Arabic & 17.0 & 75.7 & 79.2 & 88.2 & 89.6 \\
@@ -119,76 +66,25 @@ Clef's agreement with the annotators falls from L1 to L3 in every language (Tabl
     \midrule
     All & 12.2 & 73.9 & 59.0 & 76.4 & 68.2 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular*}
 \end{table}
-% [old 2026-12-02]
-% \textbf{Why agreement is not higher.} Two further splits explain most of the gap referenced in
-% \S\ref{sec:judge-validation-uncertainty}. Splitting by the annotator's own stated Confidence,
-% annotators mark Unsure on 8.4\% of Indonesian ratings ($n=84/995$), 11.3\% of Korean
-% ($n=103/912$), 13.7\% of Bengali ($n=131/954$), and 17.0\% of Arabic ($n=106/624$). Unsure rows
-% agree with Gemini noticeably less than Sure rows in three of four languages (Indonesian 61.9\%
-% vs.\ 70.4\%, Bengali 58.8\% vs.\ 74.7\%, Korean 63.1\% vs.\ 77.3\%), and Arabic is the exception, where
-% Unsure rows agree \emph{more} than Sure rows (89.6\% vs.\ 88.2\%, on a much smaller Unsure sample).
-% Splitting by the Task~A answerability flag, Indonesian and Korean show
-% the expected pattern (Indonesian 71.9\% on ``Target only'' functions vs.\ 66.9\% on ``Mixed'', and
-% Korean 83.1\% vs.\ 70.5\% on ``Needs source''), but the effect is small-to-absent for Bengali and
-% Arabic. Per-annotator severity differences in the underlying
-% Task~A ratings (\S\ref{sec:appendix-checklist-meaningfulness}) are a further contributing factor. For Clef, Unsure rows agree at 59.0\% against 73.9\% for Sure rows.
 
-\subsection{Cascade to All Scenarios}
-\label{sec:appendix-cascade}
-% [rev 2026-10-16] moved here from \S7.3 (page budget)
-% [rev 2026-10-16 v7] moved to \S7.1 \input{tables/cascade_shift}
-% [2026-12-02] moved back from \S7.1
+The judges agree with the annotators about as well as the annotators agree with each other, which is on 68.6--77.2\% of the shared criteria in the three languages with three annotators. The annotators' $\kappa$ is much lower (Fleiss' $\kappa$ 0.09--0.28) because about 80\% of the labels are yes, and two annotators already agree about two thirds of the time by chance. Clef's agreement is highest on L1 in every language (Table~\ref{tab:human-calibration}). GPT-5.4 and DeepSeek V4 Pro judged 3,364 and 3,033 of the 3,477 labels.
+
+Part of the disagreement comes from annotators not seeing the source. Labels marked as Unsure agree less with both judges in every language except Arabic (Table~\ref{tab:sure-unsure}), and functions rated as needing the source in Task~A also agree less with Clef in Indonesian and Korean.
+
 \input{tables/cascade_shift}
 
-The calibration design propagates each \texttt{(function, Clef verdict)} agreement rate to \emph{every}
-instance of that function dataset-wide, including scenarios no annotator ever read, as
-$\hat p_{\text{true met}} = a(f,\text{met})$ if the judge said met, else $1-a(f,\neg\text{met})$,
-with an empirical-Bayes Beta-Binomial fit shrinking small-$n$ functions toward their layer mean.
-
-Calibration changes the layer profile without changing the ranking (\rv{Table~\ref{tab:cascade-shift} and} Figure~\ref{fig:cascade-layer-shift}). After calibration L1 and L2 are level, L3 stays the lowest layer for 9 of the 10 interpreters (SeamlessM4T v2 is the exception), and the ranking of the 10 interpreters is unchanged (Kendall $\tau=1$).
-% [old 2026-12-02]
-% Layer~1 shifts slightly downward in every language ($-3.9$ to $-8.1$ points), where Clef credits more than the annotators do, and Layers~2/3 carry the larger upward shifts ($+10.2$ to $+29.3$ points; Figure~\ref{fig:cascade-layer-shift}).
-% \rv{After calibration the pooled L1/L2/L3 pass rates are 82.2/83.4/75.1\% (Clef 88.0/65.4/53.8\% before calibration, on the function instances the calibration uses), so L1 and L2 become level, and L3 stays the lowest layer for 9 of the 10 setups. SeamlessM4T v2 is the exception, with calibrated L1 below L3. The 10-setup ranking is unchanged after calibration (Kendall $\tau=1$).}
-
-\begin{figure}[htbp]
+\begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/fig-cascade-layer-shift.pdf}
   \caption{Change in Clef's pass rate after calibration to the annotators, by target language and layer.}
   \label{fig:cascade-layer-shift}
 \end{figure}
 
-The calibration assumes that the judge's agreement with the annotators is a property of the function. To test this, we predict each annotated label from the other labels of its function. The mean absolute error is 0.22--0.27 per language, below the 0.30--0.32 obtained on simulated labels for which the assumption \rv{holds by construction.}
-% [old 2026-12-18] assumption \rv{holds by construction, and the function is therefore a sound unit for calibration.}
-% [old 2026-12-02]
-% A leave-one-out holdout check gives MAE
-% $0.273/0.224/0.231/0.232$ for Indonesian/Korean/Bengali/Arabic, between a simulated no-noise
-% bookend ($\approx$0) and default-noise bookend ($\approx$0.30--0.32), so the cascade assumption is
-% moderately supported by real annotation.
-%  Full and per-layer detail is in
-% \texttt{human\_calibration/cascade\_report.md}.
+\subsection{Calibration over All Scenarios}
+\label{sec:appendix-cascade}
 
-% \subsection{Bias-Corrected Uncertainty: Method and Full Numbers}
-% \label{sec:appendix-stats-judge-certainty}
+Calibrating Clef to the annotators keeps the ranking of the 10 interpreters (Kendall $\tau=1$), and L3 stays the lowest layer for 9 of them, with SeamlessM4T v2 as the exception. The pass rates rise in every language (Table~\ref{tab:cascade-shift}), and the rise in L2 brings it level with L1 (Figure~\ref{fig:cascade-layer-shift}).
 
-% \input{tables/appendix_judge_certainty}
-
-% Test-side $\hat p$ comes from $\sim$144k criterion verdicts (frontier model + 2 baselines, all 12
-% directions). Calibration-side sensitivity/specificity use a proxy-gold label from two neutral
-% judges (Grok, DeepSeek V4 Pro): $\hat q_1=0.869$ [0.862, 0.877], $\hat q_0=0.924$ [0.911, 0.935].
-% The Rogan--Gladen correction $\hat\theta=\frac{\hat p+\hat q_0-1}{\hat q_1+\hat q_0-1}$
-% \citep{lee-2025-correctly-report} is applied per model (Table~\ref{tab:appendix-judge-certainty}):
-% model ranking is preserved, corrected intervals are $\approx$4$\times$ wider, and both baselines'
-% accuracy moves up $\sim$10 points -- the judge under-credits rather than over-credits.
-
-% Applying the same correction to the frontier model saturates at $\hat\theta=1.000$ in 10 of 12
-% directions -- an artifact of the proxy-gold judges sharing LLM-typical biases with Gemini near
-% ceiling, not a substantive 100\%-accuracy finding, and precisely why the human-calibration track
-% above exists. We withhold a corrected frontier number from the main text until real human labels
-% replace the proxy gold. Substituting the current pooled human sample
-% ($\hat q_0=0.633$, Indonesian+Korean+Bengali pooled) instead saturates $\hat\theta=1.000$ for
-% \emph{all three} models, not just the frontier -- reported as a preliminary checkpoint pending
-% Arabic's third annotator, not a resolution.
-
-% [moved 2026-12-18] fig:function-ranked-bars now in Appendix F.3
+For each function $f$, we estimate how often the annotators agree with Clef when it says met and when it says not met, and apply these rates to every scenario. The probability that a criterion is truly met is $\hat p = a(f,\text{met})$ if Clef says met, and $1-a(f,\neg\text{met})$ otherwise. An empirical-Bayes Beta-Binomial fit shrinks functions with few labels toward their layer mean. This assumes that agreement is a property of the function. To test it, we predict each label from the other labels of its function. The mean absolute error is 0.22--0.27 per language, below the 0.30--0.32 obtained on simulated labels for which the assumption holds by construction.
