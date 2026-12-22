@@ -3,20 +3,19 @@
 % sources: single-turn interpreter-agent-eval/outputs/analysis/paper_canonical_clef/singleturn_agreement.json;
 % multi-turn outputs/multiturn/stage4_judge_compare/{report.md,summary.csv};
 % ablation outputs/analysis/paper_canonical_clef/prompt_ablation{,_gemini}/summary.json + prompt_ablation_gemini/agreement.json
-\begin{table}[htbp]
+\begin{table}[t]
   \centering
-  \caption{Clef 27B against Gemini 3.1 Pro \rv{in the single-turn and multi-turn experiments, with criterion-level} $\kappa$ and AUROC, and one effect under each judge (points). Multi-turn $\kappa$ and AUROC cover L1--L3 criteria. $^\dagger$Flash Lite with history. \rvcut{ablation row}}
+  \caption{Clef against Gemini 3.1 Pro by experiment, with criterion-level $\kappa$ and AUROC, and one effect under each judge (interpreters with L1 $>$ L2 $>$ L3, or points). $^\dagger$Flash Lite with history.}
   \label{tab:clef-vs-llm}
-  \setlength{\tabcolsep}{2pt}
   \small
-  \begin{tabular}{@{}lcclcc@{}}
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcclcc@{}}
     \toprule
-    \textbf{Experiment} & \textbf{Kappa} & \textbf{AUC} & \textbf{Effect} & \textbf{\shortstack{Gemini\\3.1 Pro}} & \textbf{Clef} \\
+    \textbf{Experiment} & \textbf{$\kappa$} & \textbf{AUROC} & \textbf{Effect} & \textbf{\shortstack{Gemini\\3.1 Pro}} & \textbf{Clef} \\
     \midrule
-    Single-turn & .62 & .91 & L1$>$L2$>$L3 & 10/10 & 10/10 \\
-    Multi-turn (turn) & .60 & .90 & History & $+5.1$ & $+4.2$ \\
-    Multi-turn (conv.) & .46 & .84 & Conv.$-$turn$^\dagger$ & $+8.3$ & $+3.8$ \\
-    % [removed 2026-12-04] ablation row (old subset, no Gemini re-judge)
+    Single-turn & 0.62 & 0.91 & L1$>$L2$>$L3 & 10/10 & 10/10 \\
+    Turn level & 0.60 & 0.90 & History & $+5.1$ & $+4.2$ \\
+    Conv.\ level & 0.46 & 0.84 & Conv.$-$turn$^\dagger$ & $+8.3$ & $+3.8$ \\
     \bottomrule
-  \end{tabular}
+  \end{tabular*}
 \end{table}
