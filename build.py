@@ -23,13 +23,14 @@ def prepare(mode, d):  # every change is made on the copy; the paper source stay
         (d / "main.tex").write_text(t[:i] + "\\author{Anonymous ACL submission}" + t[j:], encoding="utf-8")
         edit(d / "main.tex", [("\\usepackage[preprint]{acl}", "\\pdfsuppressptexinfo=-1 % figure metadata holds the author's name\n\\pdfinfoomitdate=1 % the build date shows the time zone\n\\usepackage[review]{acl}"),
                               ("\\input{sections/07b_conclusion}\n\\clearpage\n", "\\input{sections/07b_conclusion}\n")])
-        edit(d / "appendix/I_human_calibration_detail.tex", [("the KAIST Institutional Review Board (KAISTIRB-2026-208)", "an institutional review board, with details withheld for anonymous review")])
+        edit(d / "appendix/I_human_calibration_detail.tex", [("the KAIST Institutional Review Board (KAISTIRB-2026-208)", "an institutional review board, with details withheld for anonymous review"),
+              ("received 50,000 KRW for", "received an amount about equal to 37 USD for")])  # 1,339 KRW per USD on 2026-12-29
 def check_anonymous(pdf):  # looks in the page text and in every decompressed PDF stream (links, metadata, embedded figures)
     raw = pdf.read_bytes(); parts = [raw, subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, check=True).stdout]
     for m in re.finditer(rb"stream\r?\n", raw):
         try: parts.append(zlib.decompressobj().decompress(raw[m.end():]))
         except zlib.error: pass
-    hits = {m.group(0) for p in parts for m in re.finditer(rb"(?i)faiz|haznitrama|ghifari|alice oh|kaist|2026-208|PTEX\.InfoDict|/CreationDate", p)}
+    hits = {m.group(0) for p in parts for m in re.finditer(rb"(?i)faiz|haznitrama|ghifari|alice oh|kaist|2026-208|KRW|PTEX\.InfoDict|/CreationDate", p)}
     assert not hits, f"identifying details in {pdf}: {hits}"
 def build(mode):
     d = OUT / mode
