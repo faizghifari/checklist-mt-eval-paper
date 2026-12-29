@@ -44,6 +44,7 @@ Gemini 3.1 Flash Lite with history leads in every pair (75.1--80.1\%). Over the 
 
 Dynamic conversations are produced live by the simulated users (\S\ref{sec:method-multiturn}) for Gemini 3.1 Flash Lite and Qwen3.5 Flash, with 73 to 89 conversations per interpreter and pair (500 each, 336 guided and 164 free), as shown in Figure~\ref{fig:multiturn-dynamic}. 
 We strip a leaked end-of-turn token from 1,572 Arabic simulated-user turns before checklist generation and judging. 
+In dynamic mode without reference translation, Gemini 3.1 Flash Lite and Qwen3.5 Flash score 4.4 and 4.6 points higher at conversation level than at turn level, and guided and free conversations differ by at most 1.6 points.
 Free conversations score higher than guided ones at conversation level in 5 of the 12 combinations, and no guided--free difference is significant, including the largest ones.
 
 % [moved 2026-12-21] subsection "Clef and Gemini 3.1 Pro on Multi-Turn" now in appendix/J_judge_validation_detail.tex after the single-turn comparison
